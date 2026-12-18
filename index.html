@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>마미키트 (MommyKit) — 예비맘 주차별 케어</title>
+<meta name="description" content="출산 예정일만 입력하면 오늘 주수와 할 일, 시기별 영양제, 임신·출산 준비물 체크리스트, 임신축하박스·무료체험 소식을 한 화면에서 확인할 수 있어요.">
+<meta name="theme-color" content="#FBF7EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121511" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="마미키트 (MommyKit)">
+<meta property="og:description" content="예비맘의 한 주를 한 화면에. 주수·할 일·영양제·준비물·혜택 소식.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236E8F66'/%3E%3Ctext x='32' y='44' font-family='-apple-system,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='white'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="header" id="header">
+  <div class="header-in">
+    <a class="brand" href="#main" aria-label="마미키트 홈">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <span class="brand-text">
+        <strong data-brand>마미키트</strong>
+        <small data-brand-en>MommyKit</small>
+      </span>
+    </a>
+
+    <nav class="topnav" aria-label="주요 메뉴">
+      <button class="topnav-btn on" type="button" data-tab="week" aria-controls="panel-week" aria-selected="true">
+        <span aria-hidden="true">🤰</span><span>내 주수·할 일</span>
+      </button>
+      <button class="topnav-btn" type="button" data-tab="supplements" aria-controls="panel-supplements" aria-selected="false">
+        <span aria-hidden="true">💊</span><span>영양제 가이드</span>
+      </button>
+      <button class="topnav-btn" type="button" data-tab="checklist" aria-controls="panel-checklist" aria-selected="false">
+        <span aria-hidden="true">✅</span><span>준비물 체크</span>
+      </button>
+      <button class="topnav-btn" type="button" data-tab="events" aria-controls="panel-events" aria-selected="false">
+        <span aria-hidden="true">🎁</span><span>공구·체험·이벤트</span>
+      </button>
+    </nav>
+
+    <div class="header-side">
+      <span class="hdr-pill" id="hdrWeek">주수 미설정</span>
+      <button class="hdr-edit" type="button" id="hdrEdit" aria-controls="profileCard">내 정보</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= 1. 내 주수·할 일 ================= -->
+  <section class="panel on" id="panel-week" aria-labelledby="tabWeek">
+    <h1 class="sr-only" id="tabWeek">내 주수와 할 일</h1>
+
+    <div class="card profile" id="profileCard">
+      <div class="profile-head">
+        <div>
+          <p class="eyebrow">내 출산 예정일</p>
+          <p class="profile-summary" id="profileSummary">아직 입력하지 않았어요</p>
+        </div>
+        <button class="btn btn-ghost" type="button" id="profileToggle" aria-expanded="false" aria-controls="profileBody">설정하기</button>
+      </div>
+
+      <div class="profile-body" id="profileBody" hidden>
+        <div class="seg mini" role="tablist" aria-label="입력 방식">
+          <button class="seg-btn on" type="button" id="modeDue" role="tab" aria-selected="true">예정일로 입력</button>
+          <button class="seg-btn" type="button" id="modeWeek" role="tab" aria-selected="false">주수로 입력</button>
+        </div>
+
+        <form id="profileForm" novalidate>
+          <div class="form-grid" id="dueModeBox">
+            <label class="field">
+              <span class="field-label">출산 예정일</span>
+              <input class="input" type="date" id="dueInput" autocomplete="off">
+              <span class="field-hint">병원에서 받은 초음파 기준 예정일을 넣어 주세요.</span>
+            </label>
+          </div>
+
+          <div class="form-grid" id="weekModeBox" hidden>
+            <label class="field">
+              <span class="field-label">현재 주수</span>
+              <span class="inline-inputs">
+                <input class="input" type="number" id="weekInput" inputmode="numeric" min="0" max="42" step="1" placeholder="예: 20">
+                <span class="unit">주</span>
+                <input class="input" type="number" id="dayInput" inputmode="numeric" min="0" max="6" step="1" placeholder="0">
+                <span class="unit">일</span>
+              </span>
+              <span class="field-hint">예정일을 몰라도 오늘 주수로 시작할 수 있어요. 예정일은 자동으로 계산돼요.</span>
+            </label>
+          </div>
+
+          <p class="form-error" id="profileError" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="saveProfile">저장하기</button>
+            <button class="btn btn-ghost" type="button" id="cancelProfile">닫기</button>
+            <button class="btn btn-text danger" type="button" id="resetProfile">입력 지우기</button>
+          </div>
+          <p class="privacy-note">입력한 예정일과 체크 상태는 <strong>이 브라우저에만</strong> 저장돼요. 서버로 보내지 않아요.</p>
+        </form>
+      </div>
+    </div>
+
+    <div class="week-empty card" id="heroEmpty" hidden>
+      <div class="empty-emoji" aria-hidden="true">🌱</div>
+      <h2>출산 예정일을 알려 주세요</h2>
+      <p>예정일을 입력하면 오늘 주수와 D-day, 이번 주에 챙길 일을 바로 계산해 드려요.</p>
+      <button class="btn btn-primary" type="button" id="emptySetupBtn">예정일 입력하기</button>
+    </div>
+
+    <div class="grid-main" id="weekContent" hidden>
+      <div class="col">
+        <article class="card hero" aria-labelledby="heroTitle">
+          <h2 class="sr-only" id="heroTitle">현재 임신 주수</h2>
+          <div class="hero-top">
+            <div>
+              <p class="eyebrow" id="heroWeekLabel">현재 임신 주수</p>
+              <p class="hero-week"><span class="num" id="heroWeek">—</span><span class="unit" id="heroWeekUnit">주</span><span class="day" id="heroDay">—</span></p>
+            </div>
+            <div class="hero-dday">
+              <p class="eyebrow" id="heroDdayLabel">출산까지</p>
+              <span class="dday-pill" id="heroDday">D-—</span>
+            </div>
+          </div>
+
+          <div class="hero-progress">
+            <div class="prog-top">
+              <span>임신 진행률 <strong id="heroPct">0%</strong></span>
+              <span><b id="heroDays">0</b> / 280일</span>
+            </div>
+            <div class="prog" role="progressbar" aria-label="임신 진행률" aria-valuemin="0" aria-valuemax="280" aria-valuenow="0" id="heroTrack">
+              <i id="heroBar" style="width:0%"></i>
+            </div>
+          </div>
+
+          <div class="baby">
+            <span class="baby-emoji" id="fruitEmoji" aria-hidden="true">🌱</span>
+            <div class="baby-text">
+              <p class="baby-line">
+                <strong id="fruitName">태아 크기</strong>
+                <span aria-hidden="true">·</span><span id="fruitSize">—</span>
+                <span aria-hidden="true">·</span><span id="fruitWeight">—</span>
+              </p>
+              <p class="baby-tip" id="fruitTip">예정일을 입력하면 지금 크기를 보여 드려요.</p>
+            </div>
+          </div>
+
+          <p class="hero-due" id="dueText">출산 예정일을 입력해 주세요</p>
+        </article>
+
+        <article class="card" aria-labelledby="taskTitle">
+          <div class="card-head">
+            <h2 id="taskTitle">주차별 할 일</h2>
+            <span class="card-sub" id="taskCount"></span>
+          </div>
+          <div class="chips" id="taskFilters" role="group" aria-label="할 일 범위">
+            <button class="chip on" type="button" data-range="now">이번 주</button>
+            <button class="chip" type="button" data-range="soon">앞으로 4주</button>
+            <button class="chip" type="button" data-range="all">전체</button>
+            <button class="chip" type="button" data-range="done">완료</button>
+          </div>
+          <div class="task-list" id="taskList"></div>
+          <p class="empty small" id="taskEmpty" hidden>해당하는 할 일이 없어요. 범위를 바꿔 보세요.</p>
+          <p class="card-foot">체크한 항목은 이 브라우저에 저장돼요.</p>
+        </article>
+      </div>
+
+      <aside class="col">
+        <article class="card" aria-labelledby="examTitle">
+          <div class="card-head">
+            <h2 id="examTitle">주요 검사 일정</h2>
+            <span class="card-sub">예정일 기준 자동 계산</span>
+          </div>
+          <ol class="timeline" id="examList"></ol>
+          <p class="card-foot">병원·지역마다 검사 시기와 항목이 달라요. 진료 일정은 담당 의료진에게 확인해 주세요.</p>
+        </article>
+
+        <article class="card soft" aria-labelledby="nowTitle">
+          <div class="card-head">
+            <h2 id="nowTitle">이번 주 챙길 것</h2>
+          </div>
+          <ul class="check-bullets" id="nowChecks"></ul>
+        </article>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 2. 영양제 가이드 ================= -->
+  <section class="panel" id="panel-supplements" aria-labelledby="tabSupp" hidden>
+    <h1 class="sr-only">시기별 영양제 가이드</h1>
+
+    <div class="card supp-intro">
+      <div class="card-head">
+        <h2 id="tabSupp">시기별 영양제 가이드</h2>
+        <span class="badge badge-sage" id="phaseNow">현재: —</span>
+      </div>
+      <p class="lead" id="suppLead">지금 필요한 영양제와 복용 팁을 시기별로 정리했어요.</p>
+      <div class="chips" id="phaseChips" role="group" aria-label="시기 선택">
+        <button class="chip" type="button" data-phase="prep">임신 준비</button>
+        <button class="chip" type="button" data-phase="early">초기 0~13주</button>
+        <button class="chip" type="button" data-phase="mid">중기 14~27주</button>
+        <button class="chip" type="button" data-phase="late">후기 28~40주</button>
+        <button class="chip" type="button" data-phase="post">수유기</button>
+      </div>
+      <p class="tiny muted" id="phaseNote"></p>
+    </div>
+
+    <div class="supp-layout">
+      <div class="supp-timeline" id="suppList"></div>
+      <aside class="col">
+        <article class="card" aria-labelledby="mixTitle">
+          <div class="card-head"><h2 id="mixTitle">함께 먹을 때 주의할 점</h2></div>
+          <ul class="mix-list" id="interactionList"></ul>
+        </article>
+        <article class="card warn-soft" aria-labelledby="suppWarnTitle">
+          <div class="card-head"><h2 id="suppWarnTitle">꼭 기억해 주세요</h2></div>
+          <ul class="check-bullets">
+            <li>영양제는 <strong>의약품이 아니에요.</strong> 복용량·제품 변경은 담당 의료진과 상의해 주세요.</li>
+            <li>같은 성분이 여러 제품에 들어 있을 수 있어요. <strong>엽산·비타민D 중복</strong>을 먼저 확인하세요.</li>
+            <li>임신 중 <strong>비타민A(레티놀) 고함량</strong> 제품과 이소트레티노인은 피해야 해요.</li>
+            <li>입덧·변비·속쓰림이 심하면 참지 말고 진료 때 알려 주세요.</li>
+          </ul>
+          <p class="source">권장량 참고: 2020 한국인 영양소 섭취기준(보건복지부)</p>
+        </article>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= 3. 준비물 체크리스트 ================= -->
+  <section class="panel" id="panel-checklist" aria-labelledby="tabChk" hidden>
+    <h1 class="sr-only">임신·출산·육아 준비물 체크리스트</h1>
+
+    <div class="seg big" role="tablist" aria-label="체크리스트 종류">
+      <button class="seg-btn on" type="button" id="chkTabGov" role="tab" aria-selected="true" data-view="gov">
+        <span aria-hidden="true">🌱</span> 임신·정부지원
+      </button>
+      <button class="seg-btn" type="button" id="chkTabBaby" role="tab" aria-selected="false" data-view="baby">
+        <span aria-hidden="true">🍼</span> 출산·신생아 준비물
+      </button>
+    </div>
+
+    <article class="card chk-hero">
+      <div class="card-head">
+        <h2 id="tabChk">임신·출산 준비 체크리스트</h2>
+        <span class="card-sub" id="chkSub"></span>
+      </div>
+      <div class="chk-stats">
+        <span class="chk-pct" id="chkPct">0%</span>
+        <span class="chk-done" id="chkDone">완료 0 / 0</span>
+        <span class="chk-left" id="chkLeft">남은 0개</span>
+      </div>
+      <div class="prog"><i id="chkBar" style="width:0%"></i></div>
+      <p class="tiny muted">체크는 이 브라우저에 저장돼요. 항목을 누르면 체크/해제돼요.</p>
+    </article>
+
+    <div class="toolbar">
+      <label class="search">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="search" id="chkSearch" placeholder="지원 이름으로 찾기 (예: 출생신고, 국민행복카드)" aria-label="체크리스트 검색">
+      </label>
+      <div class="chips" id="chkCats" role="group" aria-label="분류 필터"></div>
+      <label class="switch-row">
+        <input type="checkbox" id="chkUndone">
+        <span>미완료만 보기</span>
+      </label>
+    </div>
+    <p class="count-line" id="chkCount"></p>
+
+    <div class="chk-list" id="chkList"></div>
+    <p class="empty small" id="chkEmpty" hidden>조건에 맞는 항목이 없어요.</p>
+
+    <article class="card warn-card" id="chkWarn" hidden>
+      <button class="warn-head" type="button" id="chkWarnBtn" aria-expanded="false" aria-controls="chkWarnBody">
+        <span class="warn-icon" aria-hidden="true">🚫</span>
+        <span class="warn-title"><strong>구매 전에 한 번 더 생각할 품목</strong><span>안전 이슈로 권하지 않는 품목과 대안이에요</span></span>
+        <span class="warn-arrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="warn-body" id="chkWarnBody" hidden></div>
+    </article>
+
+    <p class="panel-foot">준비물 목록은 일반적인 기준으로 정리한 예시예요. 출생 계절·주거 환경·수유 방식에 따라 필요한 것이 달라요. 제품 링크는 추후 제휴 링크로 연결될 수 있어요.</p>
+  </section>
+
+  <!-- ================= 4. 공구·체험·이벤트 ================= -->
+  <section class="panel" id="panel-events" aria-labelledby="tabEv" hidden>
+    <h1 class="sr-only">공구·무료체험·이벤트</h1>
+
+    <article class="card ev-hero">
+      <div class="card-head">
+        <h2 id="tabEv">이번 주 혜택 소식</h2>
+        <span class="card-sub" id="evCount"></span>
+      </div>
+      <p class="lead">임신축하박스, 무료 체험단, 브랜드 공동구매 일정을 모았어요.</p>
+      <div class="ev-sum">
+        <span class="ev-chip"><b id="evOpen">0</b> 신청 가능</span>
+        <span class="ev-chip"><b id="evSoon">0</b> 이번 주 마감</span>
+        <span class="ev-updated" id="evUpdated"></span>
+      </div>
+      <p class="notice" id="evNotice" hidden></p>
+    </article>
+
+    <div class="toolbar">
+      <div class="chips" id="evFilters" role="group" aria-label="소식 종류">
+        <button class="chip on" type="button" data-type="all">전체</button>
+        <button class="chip" type="button" data-type="welcome">임신축하박스</button>
+        <button class="chip" type="button" data-type="tester">무료 체험</button>
+        <button class="chip" type="button" data-type="event">이벤트·혜택</button>
+        <button class="chip" type="button" data-type="groupbuy">공동구매</button>
+      </div>
+      <label class="switch-row">
+        <input type="checkbox" id="evOnlyOpen">
+        <span>신청 가능한 것만</span>
+      </label>
+    </div>
+
+    <div class="ev-list" id="evList"></div>
+    <p class="empty small" id="evEmpty" hidden>조건에 맞는 소식이 없어요.</p>
+
+    <p class="panel-foot">이 목록은 <code>data/events.json</code>에서 불러와요. 회차·기간·조건은 바뀔 수 있으니 신청 전에 공식 페이지에서 꼭 확인해 주세요. 마미키트는 각 브랜드와 운영이 별개예요.</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer-brand"><span aria-hidden="true">🌱</span> <span data-brand>마미키트</span> <span class="footer-en">MommyKit</span></p>
+  <p>일반적인 임신·육아 정보를 정리한 참고용 도구예요. 진단·처방·복용 변경은 담당 의료진과 상의해 주세요.</p>
+  <p>입력한 예정일과 체크 상태는 이 브라우저에만 저장되고 서버로 전송되지 않아요.</p>
+  <p class="copyright">© <span id="footerYear">2026</span> <span data-brand>마미키트</span></p>
+</footer>
+
+<nav class="bnav" aria-label="주요 메뉴">
+  <button class="bnav-btn on" type="button" data-tab="week" aria-controls="panel-week" aria-selected="true">
+    <span class="bnav-icon" aria-hidden="true">🤰</span><span class="bnav-label">주수·할 일</span>
+  </button>
+  <button class="bnav-btn" type="button" data-tab="supplements" aria-controls="panel-supplements" aria-selected="false">
+    <span class="bnav-icon" aria-hidden="true">💊</span><span class="bnav-label">영양제</span>
+  </button>
+  <button class="bnav-btn" type="button" data-tab="checklist" aria-controls="panel-checklist" aria-selected="false">
+    <span class="bnav-icon" aria-hidden="true">✅</span><span class="bnav-label">준비물</span>
+  </button>
+  <button class="bnav-btn" type="button" data-tab="events" aria-controls="panel-events" aria-selected="false">
+    <span class="bnav-icon" aria-hidden="true">🎁</span><span class="bnav-label">혜택</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript">이 앱은 자바스크립트로 주수와 체크리스트를 계산해요. 브라우저에서 자바스크립트를 켜 주세요.</div>
+</noscript>
+
+<script src="app.js" defer></script>
+</body>
+</html>
