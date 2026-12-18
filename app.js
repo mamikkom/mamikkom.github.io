@@ -216,8 +216,8 @@
   var GOV_STAGES = ["임신 초기", "임신 중기", "임신 후기", "출산 후"];
   var GOV_STAGE_EMOJI = { "임신 초기": "🌱", "임신 중기": "🌿", "임신 후기": "🌳", "출산 후": "🍼" };
   var GOV_ITEMS = [
-    { id: "g01", stage: "임신 초기", n: "임신확인서 발급", essential: true, note: "회사 제출, 각종 지원 신청에 필요해요." },
-    { id: "g02", stage: "임신 초기", n: "국민행복카드 신청", essential: true, note: "임신·출산 진료비 바우처를 받는 카드예요.", link: "https://www.bokjiro.go.kr" },
+    { id: "g01", stage: "임신 초기", n: "임신확인서 발급", note: "회사 제출, 각종 지원 신청에 필요해요." },
+    { id: "g02", stage: "임신 초기", n: "국민행복카드 신청", note: "임신·출산 진료비 바우처를 받는 카드예요.", link: "https://www.bokjiro.go.kr" },
     { id: "g03", stage: "임신 초기", n: "임신·출산 진료비 지원 확인", note: "국민행복카드로 병원비를 결제해요. 지원 금액과 사용 기간을 확인하세요." },
     { id: "g04", stage: "임신 초기", n: "보건소 임산부 등록", note: "엽산·철분제, 지역 보건 서비스와 교육 안내를 받아요." },
     { id: "g05", stage: "임신 초기", n: "엽산·철분제 보건소 지원 확인", note: "지역별 수령 시기와 수량이 달라요." },
@@ -227,12 +227,12 @@
     { id: "g09", stage: "임신 중기", n: "태아보험 검토 (선택)", note: "가입 가능 시기와 보장 공백을 비교해요. 선택 사항이에요." },
     { id: "g10", stage: "임신 중기", n: "육아용품 대여·중고 지원 확인", note: "지자체·육아종합지원센터의 대여 사업을 확인해요." },
     { id: "g11", stage: "임신 중기", n: "임산부 배려 제도 확인", note: "지하철 배려석, 주차 배려 등 지역별 제도를 확인해요." },
-    { id: "g12", stage: "임신 후기", n: "산모·신생아 건강관리 지원 신청", essential: true, note: "출산 예정일 40일 전부터 신청할 수 있어요. 소득 기준과 본인부담을 확인하세요.", link: "https://www.bokjiro.go.kr" },
+    { id: "g12", stage: "임신 후기", n: "산모·신생아 건강관리 지원 신청", note: "출산 예정일 40일 전부터 신청할 수 있어요. 소득 기준과 본인부담을 확인하세요.", link: "https://www.bokjiro.go.kr" },
     { id: "g13", stage: "임신 후기", n: "출산축하금·출산장려금 확인", note: "지자체마다 금액과 신청 시기가 달라요." },
     { id: "g14", stage: "임신 후기", n: "배우자 출산휴가 확인", note: "회사 규정과 사용 기간을 인사팀에 확인해요." },
     { id: "g15", stage: "임신 후기", n: "출산전후휴가·육아휴직 신청", note: "필요 서류와 급여 신청 일정을 미리 확인해요." },
     { id: "g16", stage: "임신 후기", n: "출산가방 준비", note: "35주 전후로 미리 싸 두면 마음이 편해요." },
-    { id: "g17", stage: "출산 후", n: "출생신고", essential: true, note: "출생 후 14일 이내에 신고해요.", link: "https://www.gov.kr" },
+    { id: "g17", stage: "출산 후", n: "출생신고", note: "출생 후 14일 이내에 신고해요.", link: "https://www.gov.kr" },
     { id: "g18", stage: "출산 후", n: "부모급여·아동수당 신청", note: "출생신고 후 신청해요. 첫 달은 직접 신청해야 할 수 있어요.", link: "https://www.bokjiro.go.kr" },
     { id: "g19", stage: "출산 후", n: "건강보험 자격·피부양자 확인", note: "출산 후 가족 관계와 보험료를 확인해요.", link: "https://www.nhis.or.kr" },
     { id: "g20", stage: "출산 후", n: "신생아 예방접종 일정 확인", note: "B형간염·BCG 등 접종 시기를 소아과에 확인해요." }
@@ -245,142 +245,229 @@
   var BABY_CAT_EMOJI = { "산모 용품": "🤱", "의류": "👕", "침구": "🛏️", "수유 용품": "🍼", "위생 용품": "🧼", "목욕": "🛁", "세탁·정리": "🧺", "외출": "🚼", "장난감·놀이": "🧸", "기타": "📦" };
   var BABY_ITEMS = [
     /* 산모 용품 */
-    { id: "b01", cat: "산모 용품", n: "수유 브라", note: "모유수유 계획이면 준비해요. 분유 수유라면 생략할 수 있어요." },
-    { id: "b02", cat: "산모 용품", n: "수유 나시", note: "브라와 나시 중 편한 쪽으로 1~2개." },
-    { id: "b03", cat: "산모 용품", n: "수유 패드", essential: true, note: "수유 초기에는 모유수유 여부와 상관없이 필요할 수 있어요." },
-    { id: "b04", cat: "산모 용품", n: "유두 보호크림", note: "아기 입에 닿아도 되는 성분인지 확인하세요." },
-    { id: "b05", cat: "산모 용품", n: "수유 쿠션", note: "신생아 때는 C자형, 아기가 크면 D자형이 편해요." },
-    { id: "b06", cat: "산모 용품", n: "유축기", note: "출산 후 필요할 때 사도 늦지 않아요. 보건소 대여도 확인해 보세요." },
-    { id: "b07", cat: "산모 용품", n: "모유 저장팩", note: "유축할 계획이면 준비해요." },
-    { id: "b08", cat: "산모 용품", n: "맘스 안심팬티", note: "조리원에서 패드를 제공하는지 먼저 확인하세요." },
-    { id: "b09", cat: "산모 용품", n: "산모 패드", essential: true, note: "병원 제공 여부를 확인하고 1팩 정도 준비해요." },
-    { id: "b10", cat: "산모 용품", n: "입는 오버나이트", note: "출산 직후 많은 양의 생리혈에 대비해요." },
-    { id: "b11", cat: "산모 용품", n: "주름 빨대", essential: true, note: "누워서 물을 마실 때 편해요. 개별 포장이 위생적이에요." },
-    { id: "b12", cat: "산모 용품", n: "가슴팩 (쿨링·온열)", note: "젖몸살이 심할 때 완화에 도움이 돼요." },
-    { id: "b13", cat: "산모 용품", n: "임산부 바디필로우", note: "옆으로 누울 때 허리와 배를 받쳐 줘요." },
-    { id: "b14", cat: "산모 용품", n: "튼살 오일·크림", note: "무향·저자극 제품으로 꾸준히 발라요." },
-    { id: "b15", cat: "산모 용품", n: "손목 보호대", note: "손목 통증이 있을 때 진료 후 사용해요." },
-    { id: "b16", cat: "산모 용품", n: "임부팬티", note: "배를 덮지 않는 낮은 디자인이 편해요." },
-    { id: "b17", cat: "산모 용품", n: "수유 티셔츠", note: "수유 계획에 맞춰 1~2벌." },
-    { id: "b18", cat: "산모 용품", n: "디데이 달력", note: "예정일과 검사 일정을 눈에 보이게 적어 두면 좋아요." },
+    { id: "b01", tier: "standard", cat: "산모 용품", n: "수유 브라", note: "모유수유 계획이면 준비해요. 분유 수유라면 생략할 수 있어요." },
+    { id: "b02", tier: "maximal", cat: "산모 용품", n: "수유 나시", note: "브라와 나시 중 편한 쪽으로 1~2개." },
+    { id: "b03", tier: "maximal", cat: "산모 용품", n: "수유 패드", note: "수유 초기에는 모유수유 여부와 상관없이 필요할 수 있어요." },
+    { id: "b04", tier: "standard", cat: "산모 용품", n: "유두 보호크림", note: "아기 입에 닿아도 되는 성분인지 확인하세요." },
+    { id: "b05", tier: "standard", cat: "산모 용품", n: "수유 쿠션", note: "신생아 때는 C자형, 아기가 크면 D자형이 편해요." },
+    { id: "b06", tier: "standard", cat: "산모 용품", n: "유축기", note: "출산 후 필요할 때 사도 늦지 않아요. 보건소 대여도 확인해 보세요." },
+    { id: "b07", tier: "standard", cat: "산모 용품", n: "모유 저장팩", note: "유축할 계획이면 준비해요." },
+    { id: "b08", tier: "minimal", cat: "산모 용품", n: "맘스 안심팬티", note: "조리원에서 패드를 제공하는지 먼저 확인하세요." },
+    { id: "b09", tier: "minimal", cat: "산모 용품", n: "산모 패드", note: "병원 제공 여부를 확인하고 1팩 정도 준비해요." },
+    { id: "b10", tier: "minimal", cat: "산모 용품", n: "입는 오버나이트", note: "출산 직후 많은 양의 생리혈에 대비해요." },
+    { id: "b11", tier: "minimal", cat: "산모 용품", n: "주름 빨대", note: "누워서 물을 마실 때 편해요. 개별 포장이 위생적이에요." },
+    { id: "b12", tier: "maximal", cat: "산모 용품", n: "가슴팩 (쿨링·온열)", note: "젖몸살이 심할 때 완화에 도움이 돼요." },
+    { id: "b13", tier: "standard", cat: "산모 용품", n: "임산부 바디필로우", note: "옆으로 누울 때 허리와 배를 받쳐 줘요." },
+    { id: "b14", tier: "standard", cat: "산모 용품", n: "튼살 오일·크림", note: "무향·저자극 제품으로 꾸준히 발라요." },
+    { id: "b15", tier: "maximal", cat: "산모 용품", n: "손목 보호대", note: "손목 통증이 있을 때 진료 후 사용해요." },
+    { id: "b16", tier: "minimal", cat: "산모 용품", n: "임부팬티", note: "배를 덮지 않는 낮은 디자인이 편해요." },
+    { id: "b17", tier: "maximal", cat: "산모 용품", n: "수유 티셔츠", note: "수유 계획에 맞춰 1~2벌." },
+    { id: "b18", tier: "maximal", cat: "산모 용품", n: "디데이 달력", note: "예정일과 검사 일정을 눈에 보이게 적어 두면 좋아요." },
 
     /* 의류 */
-    { id: "b20", cat: "의류", n: "배냇저고리 2벌", note: "병원에서 주는 경우가 많아 많이 필요하지 않아요." },
-    { id: "b21", cat: "의류", n: "실내 바디슈트 4~6벌", note: "출생 계절에 맞는 소재로 준비해요." },
-    { id: "b22", cat: "의류", n: "손싸개", note: "피부 보호용이에요. 50일 전후로는 벗겨 주세요." },
-    { id: "b23", cat: "의류", n: "양말 4켤레", note: "딸꾹질할 때 자주 씌워요." },
-    { id: "b24", cat: "의류", n: "신생아 모자", note: "체온 조절과 외출 시 필요해요." },
-    { id: "b25", cat: "의류", n: "턱받이", note: "2~3개월 이후부터 본격적으로 사용해요." },
-    { id: "b26", cat: "의류", n: "내복", note: "겨울 출생이거나 냉방이 강한 집이라면 준비해요." },
-    { id: "b27", cat: "의류", n: "속싸개", note: "목욕타올이나 천 기저귀로 대체할 수 있어요." },
-    { id: "b28", cat: "의류", n: "겉싸개", note: "추운 계절 외출 시 필요해요." },
-    { id: "b29", cat: "의류", n: "우주복", note: "외출 시 입혀요. 출생 계절에 맞춰 준비해요." },
-    { id: "b30", cat: "의류", n: "스와들 파우치", note: "모로반사 대비용이에요. 아기마다 호불호가 갈려요." },
+    { id: "b20", tier: "minimal", cat: "의류", n: "배냇저고리 2벌", note: "병원에서 주는 경우가 많아 많이 필요하지 않아요." },
+    { id: "b21", tier: "minimal", cat: "의류", n: "실내 바디슈트 4~6벌", note: "출생 계절에 맞는 소재로 준비해요." },
+    { id: "b22", tier: "minimal", cat: "의류", n: "손싸개", note: "피부 보호용이에요. 50일 전후로는 벗겨 주세요." },
+    { id: "b23", tier: "minimal", cat: "의류", n: "양말 4켤레", note: "딸꾹질할 때 자주 씌워요." },
+    { id: "b24", tier: "minimal", cat: "의류", n: "신생아 모자", note: "체온 조절과 외출 시 필요해요." },
+    { id: "b25", tier: "maximal", cat: "의류", n: "턱받이", note: "2~3개월 이후부터 본격적으로 사용해요." },
+    { id: "b26", tier: "maximal", cat: "의류", n: "내복", note: "겨울 출생이거나 냉방이 강한 집이라면 준비해요." },
+    { id: "b27", tier: "minimal", cat: "의류", n: "속싸개", note: "목욕타올이나 천 기저귀로 대체할 수 있어요." },
+    { id: "b28", tier: "standard", cat: "의류", n: "겉싸개", note: "추운 계절 외출 시 필요해요." },
+    { id: "b29", tier: "standard", cat: "의류", n: "우주복", note: "외출 시 입혀요. 출생 계절에 맞춰 준비해요." },
+    { id: "b30", tier: "standard", cat: "의류", n: "스와들 파우치", note: "모로반사 대비용이에요. 아기마다 호불호가 갈려요." },
 
     /* 침구 */
-    { id: "b40", cat: "침구", n: "아기침대", essential: true, note: "수면 안전 기준을 확인하고 단단한 매트를 사용해요." },
-    { id: "b41", cat: "침구", n: "침대 패드", note: "침대 사이즈에 맞는 것을 골라요." },
-    { id: "b42", cat: "침구", n: "방수 패드 2장", note: "기저귀 갈이대와 침대용으로 나눠 준비해요." },
-    { id: "b43", cat: "침구", n: "방수 매트", note: "방수 패드 아래에 깔 두툼한 매트." },
-    { id: "b44", cat: "침구", n: "블랭킷", note: "외출·에어컨 바람 막기 등 다용도로 써요." },
-    { id: "b45", cat: "침구", n: "낮잠 패드", note: "외출할 때 휴대용으로 챙기기 좋아요." },
-    { id: "b46", cat: "침구", n: "모로반사 방지 이불 (선택)", note: "스와들 파우치로 대체할 수 있어요. 수면 안전 수칙을 우선해요." },
+    { id: "b40", tier: "standard", cat: "침구", n: "아기침대", note: "수면 안전 기준을 확인하고 단단한 매트를 사용해요." },
+    { id: "b41", tier: "standard", cat: "침구", n: "침대 패드", note: "침대 사이즈에 맞는 것을 골라요." },
+    { id: "b42", tier: "standard", cat: "침구", n: "방수 패드 2장", note: "기저귀 갈이대와 침대용으로 나눠 준비해요." },
+    { id: "b43", tier: "standard", cat: "침구", n: "방수 매트", note: "방수 패드 아래에 깔 두툼한 매트." },
+    { id: "b44", tier: "standard", cat: "침구", n: "블랭킷", note: "외출·에어컨 바람 막기 등 다용도로 써요." },
+    { id: "b45", tier: "maximal", cat: "침구", n: "낮잠 패드", note: "외출할 때 휴대용으로 챙기기 좋아요." },
+    { id: "b46", tier: "maximal", cat: "침구", n: "모로반사 방지 이불", note: "스와들 파우치로 대체할 수 있어요. 수면 안전 수칙을 우선해요." },
 
     /* 수유 용품 */
-    { id: "b50", cat: "수유 용품", n: "유리 젖병 2개", note: "브랜드별로 1~2개만 시작하고 아기에게 맞는 것으로 늘려요." },
-    { id: "b51", cat: "수유 용품", n: "젖꼭지", note: "젖병과 호환되는 규격인지 확인해요." },
-    { id: "b52", cat: "수유 용품", n: "젖병 소독기", note: "열탕·스팀·자외선 방식의 장단점을 비교해요." },
-    { id: "b53", cat: "수유 용품", n: "젖병 건조대", note: "부피가 크지 않은 제품이 편해요." },
-    { id: "b54", cat: "수유 용품", n: "젖병 솔·집게", note: "스펀지는 주기적으로 교체해요." },
-    { id: "b55", cat: "수유 용품", n: "젖병 세제", note: "성분 등급과 잔류 여부를 확인해요." },
-    { id: "b56", cat: "수유 용품", n: "분유 포트", note: "외출 시 정량 분유를 담아 가요." },
-    { id: "b57", cat: "수유 용품", n: "분유 제조기 (선택)", note: "세척이 번거롭지만 보챌 때 편해요." },
-    { id: "b58", cat: "수유 용품", n: "분유", note: "조리원에서 사용하는 브랜드를 확인한 뒤 소량으로 시작해요." },
-    { id: "b59", cat: "수유 용품", n: "쪽쪽이", note: "올실리콘 1개로 시작하고 아기가 물면 늘려요." },
-    { id: "b60", cat: "수유 용품", n: "휴대용 쪽쪽이 살균기 (선택)", note: "외출 시 위생 관리용이에요." },
-    { id: "b61", cat: "수유 용품", n: "치발기", note: "2~3개월부터 줘도 괜찮아요." },
-    { id: "b62", cat: "수유 용품", n: "수유 시트", note: "모유수유라면 자세 잡기에 도움이 돼요." },
-    { id: "b63", cat: "수유 용품", n: "수유등", note: "밤 수유와 수면 의식에 사용해요." },
-    { id: "b64", cat: "수유 용품", n: "백색소음기 (선택)", note: "수면 의식용이에요. 볼륨은 낮게." },
-    { id: "b65", cat: "수유 용품", n: "분유 쉐이커", note: "분유 제조기를 쓰지 않는다면 준비해요." },
-    { id: "b66", cat: "수유 용품", n: "엄마 턱받이", note: "수유할 때 옷을 보호해요." },
-    { id: "b67", cat: "수유 용품", n: "열탕소독용 냄비", note: "스테인리스 재질이 좋아요." },
-    { id: "b68", cat: "수유 용품", n: "보온병", note: "외출 시 따뜻한 물을 담아 가요." },
+    { id: "b50", tier: "minimal", cat: "수유 용품", n: "유리 젖병 2개", note: "브랜드별로 1~2개만 시작하고 아기에게 맞는 것으로 늘려요." },
+    { id: "b51", tier: "minimal", cat: "수유 용품", n: "젖꼭지", note: "젖병과 호환되는 규격인지 확인해요." },
+    { id: "b52", tier: "standard", cat: "수유 용품", n: "젖병 소독기", note: "열탕·스팀·자외선 방식의 장단점을 비교해요." },
+    { id: "b53", tier: "standard", cat: "수유 용품", n: "젖병 건조대", note: "부피가 크지 않은 제품이 편해요." },
+    { id: "b54", tier: "minimal", cat: "수유 용품", n: "젖병 솔·집게", note: "스펀지는 주기적으로 교체해요." },
+    { id: "b55", tier: "standard", cat: "수유 용품", n: "젖병 세제", note: "성분 등급과 잔류 여부를 확인해요." },
+    { id: "b56", tier: "maximal", cat: "수유 용품", n: "분유 포트", note: "외출 시 정량 분유를 담아 가요." },
+    { id: "b57", tier: "standard", cat: "수유 용품", n: "분유포트·분유 제조기", note: "세척이 번거롭지만 보챌 때 편해요." },
+    { id: "b58", tier: "minimal", cat: "수유 용품", n: "분유", note: "조리원에서 사용하는 브랜드를 확인한 뒤 소량으로 시작해요." },
+    { id: "b59", tier: "standard", cat: "수유 용품", n: "쪽쪽이", note: "올실리콘 1개로 시작하고 아기가 물면 늘려요." },
+    { id: "b60", tier: "maximal", cat: "수유 용품", n: "휴대용 쪽쪽이 살균기", note: "외출 시 위생 관리용이에요." },
+    { id: "b61", tier: "maximal", cat: "수유 용품", n: "치발기", note: "2~3개월부터 줘도 괜찮아요." },
+    { id: "b62", tier: "standard", cat: "수유 용품", n: "수유 시트", note: "모유수유라면 자세 잡기에 도움이 돼요." },
+    { id: "b63", tier: "maximal", cat: "수유 용품", n: "수유등", note: "밤 수유와 수면 의식에 사용해요." },
+    { id: "b64", tier: "maximal", cat: "수유 용품", n: "백색소음기", note: "수면 의식용이에요. 볼륨은 낮게." },
+    { id: "b65", tier: "maximal", cat: "수유 용품", n: "분유 쉐이커", note: "분유 제조기를 쓰지 않는다면 준비해요." },
+    { id: "b66", tier: "maximal", cat: "수유 용품", n: "엄마 턱받이", note: "수유할 때 옷을 보호해요." },
+    { id: "b67", tier: "maximal", cat: "수유 용품", n: "열탕소독용 냄비", note: "스테인리스 재질이 좋아요." },
+    { id: "b68", tier: "maximal", cat: "수유 용품", n: "보온병", note: "외출 시 따뜻한 물을 담아 가요." },
 
     /* 위생 용품 */
-    { id: "b70", cat: "위생 용품", n: "거즈손수건 20장", note: "얼굴과 입 주변처럼 예민한 곳에 사용해요." },
-    { id: "b71", cat: "위생 용품", n: "엠보손수건 10장", note: "엉덩이와 몸을 닦을 때 사용해요." },
-    { id: "b72", cat: "위생 용품", n: "천 기저귀 5장", note: "목욕타올·속싸개·이불 등 다용도로 써요." },
-    { id: "b73", cat: "위생 용품", n: "기저귀 1단계", essential: true, note: "조리원에서 쓰는 사이즈를 확인하고 소량만 준비해요." },
-    { id: "b74", cat: "위생 용품", n: "체온계", essential: true, note: "비접촉·귀 체온계의 사용 편의를 비교해요." },
-    { id: "b75", cat: "위생 용품", n: "온습도계", note: "거실과 아기방에 하나씩 두면 좋아요." },
-    { id: "b76", cat: "위생 용품", n: "신생아 손톱가위", note: "둥근 끝 제품으로 안전하게." },
-    { id: "b77", cat: "위생 용품", n: "신생아 면봉", note: "안전면봉·점착면봉을 구분해 사용해요." },
-    { id: "b78", cat: "위생 용품", n: "건티슈", note: "따뜻한 물에 적셔 쓰면 워머가 없어도 돼요." },
-    { id: "b79", cat: "위생 용품", n: "물티슈", essential: true, note: "성분 등급과 두께를 확인해요." },
-    { id: "b80", cat: "위생 용품", n: "지퍼백", note: "의류·소품 보관과 외출용으로 여러 사이즈." },
-    { id: "b81", cat: "위생 용품", n: "소독 스프레이", note: "전성분과 사용 대상(장난감·가구)을 확인해요." },
-    { id: "b82", cat: "위생 용품", n: "소독 티슈", note: "젖병·쪽쪽이에는 알코올 성분을 쓰지 않아요." },
-    { id: "b83", cat: "위생 용품", n: "기저귀 쓰레기통", note: "냄새 차단과 종량제 봉투 호환을 확인해요." },
-    { id: "b84", cat: "위생 용품", n: "콧물 흡입기", note: "신생아 때는 면봉·식염수 코세척이 더 쉬울 수 있어요." },
+    { id: "b70", tier: "minimal", cat: "위생 용품", n: "거즈손수건 20장", note: "얼굴과 입 주변처럼 예민한 곳에 사용해요." },
+    { id: "b71", tier: "standard", cat: "위생 용품", n: "엠보손수건 10장", note: "엉덩이와 몸을 닦을 때 사용해요." },
+    { id: "b72", tier: "maximal", cat: "위생 용품", n: "천 기저귀 5장", note: "목욕타올·속싸개·이불 등 다용도로 써요." },
+    { id: "b73", tier: "minimal", cat: "위생 용품", n: "기저귀 1단계", note: "조리원에서 쓰는 사이즈를 확인하고 소량만 준비해요." },
+    { id: "b74", tier: "minimal", cat: "위생 용품", n: "체온계", note: "비접촉·귀 체온계의 사용 편의를 비교해요." },
+    { id: "b75", tier: "standard", cat: "위생 용품", n: "온습도계", note: "거실과 아기방에 하나씩 두면 좋아요." },
+    { id: "b76", tier: "minimal", cat: "위생 용품", n: "신생아 손톱가위", note: "둥근 끝 제품으로 안전하게." },
+    { id: "b77", tier: "standard", cat: "위생 용품", n: "신생아 면봉", note: "안전면봉·점착면봉을 구분해 사용해요." },
+    { id: "b78", tier: "maximal", cat: "위생 용품", n: "건티슈", note: "따뜻한 물에 적셔 쓰면 워머가 없어도 돼요." },
+    { id: "b79", tier: "minimal", cat: "위생 용품", n: "물티슈", note: "성분 등급과 두께를 확인해요." },
+    { id: "b80", tier: "maximal", cat: "위생 용품", n: "지퍼백", note: "의류·소품 보관과 외출용으로 여러 사이즈." },
+    { id: "b81", tier: "maximal", cat: "위생 용품", n: "소독 스프레이", note: "전성분과 사용 대상(장난감·가구)을 확인해요." },
+    { id: "b82", tier: "maximal", cat: "위생 용품", n: "소독 티슈", note: "젖병·쪽쪽이에는 알코올 성분을 쓰지 않아요." },
+    { id: "b83", tier: "standard", cat: "위생 용품", n: "기저귀 쓰레기통", note: "냄새 차단과 종량제 봉투 호환을 확인해요." },
+    { id: "b84", tier: "standard", cat: "위생 용품", n: "콧물 흡입기", note: "신생아 때는 면봉·식염수 코세척이 더 쉬울 수 있어요." },
 
     /* 목욕 */
-    { id: "b90", cat: "목욕", n: "아기 욕조", essential: true, note: "미끄럼 방지와 배수 편의를 확인해요." },
-    { id: "b91", cat: "목욕", n: "헹굼용 욕조", note: "작은 대야로 대체할 수 있어요." },
-    { id: "b92", cat: "목욕", n: "목욕 의자", note: "바닥에서 씻을 때 허리를 보호해요." },
-    { id: "b93", cat: "목욕", n: "아기 수전", note: "엉덩이 세척용으로 필터 포함 여부를 확인해요." },
-    { id: "b94", cat: "목욕", n: "아기 비데", note: "세면대 두께와 설치 가능 여부를 먼저 확인해요." },
-    { id: "b95", cat: "목욕", n: "바디워시·샴푸", note: "저자극·약산성 제품으로." },
-    { id: "b96", cat: "목욕", n: "로션·크림", note: "무향·저자극으로 얼굴과 몸에 사용해요." },
-    { id: "b97", cat: "목욕", n: "수딩젤", note: "태열·열감이 있을 때 진정용으로." },
-    { id: "b98", cat: "목욕", n: "엉덩이 클렌저", note: "잔여물 제거용이에요. 물로 잘 닦이는 제품도 좋아요." },
-    { id: "b99", cat: "목욕", n: "탕온계", note: "목욕 물 온도를 맞출 때 유용해요." },
-    { id: "b100", cat: "목욕", n: "아기 오일", note: "건조한 계절에 대비해요." },
-    { id: "b101", cat: "목욕", n: "목욕타올", note: "천 기저귀로 대체할 수 있어요. 추운 계절엔 두꺼운 것으로." },
+    { id: "b90", tier: "minimal", cat: "목욕", n: "아기 욕조", note: "미끄럼 방지와 배수 편의를 확인해요." },
+    { id: "b91", tier: "maximal", cat: "목욕", n: "헹굼용 욕조", note: "작은 대야로 대체할 수 있어요." },
+    { id: "b92", tier: "standard", cat: "목욕", n: "목욕 의자", note: "바닥에서 씻을 때 허리를 보호해요." },
+    { id: "b93", tier: "standard", cat: "목욕", n: "아기 수전", note: "엉덩이 세척용으로 필터 포함 여부를 확인해요." },
+    { id: "b94", tier: "maximal", cat: "목욕", n: "아기 비데", note: "세면대 두께와 설치 가능 여부를 먼저 확인해요." },
+    { id: "b95", tier: "minimal", cat: "목욕", n: "바디워시·샴푸", note: "저자극·약산성 제품으로." },
+    { id: "b96", tier: "minimal", cat: "목욕", n: "로션·크림", note: "무향·저자극으로 얼굴과 몸에 사용해요." },
+    { id: "b97", tier: "maximal", cat: "목욕", n: "수딩젤", note: "태열·열감이 있을 때 진정용으로." },
+    { id: "b98", tier: "maximal", cat: "목욕", n: "엉덩이 클렌저", note: "잔여물 제거용이에요. 물로 잘 닦이는 제품도 좋아요." },
+    { id: "b99", tier: "standard", cat: "목욕", n: "탕온계", note: "목욕 물 온도를 맞출 때 유용해요." },
+    { id: "b100", tier: "maximal", cat: "목욕", n: "아기 오일", note: "건조한 계절에 대비해요." },
+    { id: "b101", tier: "minimal", cat: "목욕", n: "목욕타올", note: "천 기저귀로 대체할 수 있어요. 추운 계절엔 두꺼운 것으로." },
 
     /* 세탁·정리 */
-    { id: "b110", cat: "세탁·정리", n: "유아세탁세제", essential: true, note: "성분 등급과 세탁 횟수를 고려해 넉넉히 준비해요." },
-    { id: "b111", cat: "세탁·정리", n: "섬유유연제 (무향)", note: "신생아 시기에는 무향 제품을 권장해요." },
-    { id: "b112", cat: "세탁·정리", n: "아기세탁망", note: "작은 옷과 양말을 따로 세탁해요." },
-    { id: "b113", cat: "세탁·정리", n: "세탁비누", note: "똥·얼룩 애벌빨래용이에요." },
-    { id: "b114", cat: "세탁·정리", n: "애벌빨래판", note: "세면대에 고정하는 형태가 편해요." },
-    { id: "b115", cat: "세탁·정리", n: "욕조·욕실 세정제", note: "아기 욕조와 비데 청소용이에요." },
-    { id: "b116", cat: "세탁·정리", n: "기저귀 갈이대", note: "허리를 보호하고 수납 공간이 있는 제품이 편해요." },
-    { id: "b117", cat: "세탁·정리", n: "베이비장", note: "옷장·서랍 구조와 방 크기를 확인해요." },
-    { id: "b118", cat: "세탁·정리", n: "수납함", note: "베이비장 치수에 맞춰 사이즈를 정해요." },
-    { id: "b119", cat: "세탁·정리", n: "트롤리", note: "기저귀 갈이대 옆 소품 수납에 편해요." },
+    { id: "b110", tier: "minimal", cat: "세탁·정리", n: "유아세탁세제", note: "성분 등급과 세탁 횟수를 고려해 넉넉히 준비해요." },
+    { id: "b111", tier: "maximal", cat: "세탁·정리", n: "섬유유연제 (무향)", note: "신생아 시기에는 무향 제품을 권장해요." },
+    { id: "b112", tier: "minimal", cat: "세탁·정리", n: "아기세탁망", note: "작은 옷과 양말을 따로 세탁해요." },
+    { id: "b113", tier: "standard", cat: "세탁·정리", n: "세탁비누", note: "똥·얼룩 애벌빨래용이에요." },
+    { id: "b114", tier: "maximal", cat: "세탁·정리", n: "애벌빨래판", note: "세면대에 고정하는 형태가 편해요." },
+    { id: "b115", tier: "maximal", cat: "세탁·정리", n: "욕조·욕실 세정제", note: "아기 욕조와 비데 청소용이에요." },
+    { id: "b116", tier: "standard", cat: "세탁·정리", n: "기저귀 갈이대", note: "허리를 보호하고 수납 공간이 있는 제품이 편해요." },
+    { id: "b117", tier: "maximal", cat: "세탁·정리", n: "베이비장", note: "옷장·서랍 구조와 방 크기를 확인해요." },
+    { id: "b118", tier: "maximal", cat: "세탁·정리", n: "수납함", note: "베이비장 치수에 맞춰 사이즈를 정해요." },
+    { id: "b119", tier: "maximal", cat: "세탁·정리", n: "트롤리", note: "기저귀 갈이대 옆 소품 수납에 편해요." },
 
     /* 외출 */
-    { id: "b120", cat: "외출", n: "신생아 아기띠", essential: true, note: "신생아부터 사용 가능한지, 허리 지지대가 있는지 확인해요." },
-    { id: "b121", cat: "외출", n: "카시트", essential: true, note: "신생아용 인증과 설치 방식(ISOFIX 등)을 확인해요." },
-    { id: "b122", cat: "외출", n: "유모차 (디럭스)", note: "신생아는 안정성 때문에 디럭스를 많이 써요. 사용 기간이 짧아 중고·대여도 좋아요." },
-    { id: "b123", cat: "외출", n: "유모차 (휴대용)", note: "6개월 이후 구매해도 늦지 않아요." },
-    { id: "b124", cat: "외출", n: "휴대용 분유포트", note: "외출 시 분유 먹일 때 편해요." },
-    { id: "b125", cat: "외출", n: "기저귀 가방", note: "수납 칸과 무게를 확인해요." },
-    { id: "b126", cat: "외출", n: "아기 담요", note: "계절과 실내외 온도차에 대비해요." },
-    { id: "b127", cat: "외출", n: "유모차 시트 커버", note: "출생 계절에 맞춰 준비해요." },
+    { id: "b120", tier: "standard", cat: "외출", n: "신생아 아기띠", note: "신생아부터 사용 가능한지, 허리 지지대가 있는지 확인해요." },
+    { id: "b121", tier: "minimal", cat: "외출", n: "카시트", note: "신생아용 인증과 설치 방식(ISOFIX 등)을 확인해요." },
+    { id: "b122", tier: "maximal", cat: "외출", n: "유모차 (디럭스)", note: "신생아는 안정성 때문에 디럭스를 많이 써요. 사용 기간이 짧아 중고·대여도 좋아요." },
+    { id: "b123", tier: "maximal", cat: "외출", n: "유모차 (휴대용)", note: "6개월 이후 구매해도 늦지 않아요." },
+    { id: "b124", tier: "maximal", cat: "외출", n: "휴대용 분유포트", note: "외출 시 분유 먹일 때 편해요." },
+    { id: "b125", tier: "standard", cat: "외출", n: "기저귀 가방", note: "수납 칸과 무게를 확인해요." },
+    { id: "b126", tier: "standard", cat: "외출", n: "아기 담요", note: "계절과 실내외 온도차에 대비해요." },
+    { id: "b127", tier: "maximal", cat: "외출", n: "유모차 시트 커버", note: "출생 계절에 맞춰 준비해요." },
 
     /* 장난감·놀이 */
-    { id: "b130", cat: "장난감·놀이", n: "모빌", note: "시각·청각 자극용이에요. 안전한 고정을 확인해요." },
-    { id: "b131", cat: "장난감·놀이", n: "아기체육관", note: "신생아 때 초점 놀이, 이후 잡기 놀이로 써요." },
-    { id: "b132", cat: "장난감·놀이", n: "흑백 초점책", note: "신생아 시각 발달에 맞는 대비가 강한 책이에요." },
-    { id: "b133", cat: "장난감·놀이", n: "촉감책", note: "입에 닿으므로 세탁 가능한 소재인지 확인해요." },
-    { id: "b134", cat: "장난감·놀이", n: "사운드북", note: "소리가 너무 크지 않은 제품으로." },
-    { id: "b135", cat: "장난감·놀이", n: "딸랑이", note: "가볍고 잡기 쉬운 것으로 1~2개." },
-    { id: "b136", cat: "장난감·놀이", n: "애착인형", note: "세탁이 쉽고 소재 안전성이 확인된 제품으로." },
-    { id: "b137", cat: "장난감·놀이", n: "놀이매트", note: "뒤집기 시작할 때 필요해요. 두께와 소재를 확인해요." },
-    { id: "b138", cat: "장난감·놀이", n: "범보의자", note: "6개월 이후 허리를 가눌 수 있을 때 사용해요." },
+    { id: "b130", tier: "maximal", cat: "장난감·놀이", n: "모빌", note: "시각·청각 자극용이에요. 안전한 고정을 확인해요." },
+    { id: "b131", tier: "maximal", cat: "장난감·놀이", n: "아기체육관", note: "신생아 때 초점 놀이, 이후 잡기 놀이로 써요." },
+    { id: "b132", tier: "standard", cat: "장난감·놀이", n: "흑백 초점책", note: "신생아 시각 발달에 맞는 대비가 강한 책이에요." },
+    { id: "b133", tier: "maximal", cat: "장난감·놀이", n: "촉감책", note: "입에 닿으므로 세탁 가능한 소재인지 확인해요." },
+    { id: "b134", tier: "maximal", cat: "장난감·놀이", n: "사운드북", note: "소리가 너무 크지 않은 제품으로." },
+    { id: "b135", tier: "maximal", cat: "장난감·놀이", n: "딸랑이", note: "가볍고 잡기 쉬운 것으로 1~2개." },
+    { id: "b136", tier: "maximal", cat: "장난감·놀이", n: "애착인형", note: "세탁이 쉽고 소재 안전성이 확인된 제품으로." },
+    { id: "b137", tier: "maximal", cat: "장난감·놀이", n: "놀이매트", note: "뒤집기 시작할 때 필요해요. 두께와 소재를 확인해요." },
+    { id: "b138", tier: "maximal", cat: "장난감·놀이", n: "범보의자", note: "6개월 이후 허리를 가눌 수 있을 때 사용해요." },
 
     /* 기타 */
-    { id: "b140", cat: "기타", n: "베이비캠", note: "화질과 보안(2단계 인증·암호화)을 함께 비교해요." },
-    { id: "b141", cat: "기타", n: "하이체어", note: "이유식 시작 전에 준비해요. 신생아 세트는 선택." },
-    { id: "b142", cat: "기타", n: "아기 병풍", note: "수유·수면 공간을 나눌 때 사용해요." },
-    { id: "b143", cat: "기타", n: "개월수 사진 소품", note: "매달 같은 구도로 찍으면 성장 기록이 돼요." },
-    { id: "b144", cat: "기타", n: "가습기", note: "세척이 쉬운 제품으로. 물때 관리가 중요해요." },
-    { id: "b145", cat: "기타", n: "공기청정기", note: "필터 교체 주기와 소음을 확인해요." },
-    { id: "b146", cat: "기타", n: "안전게이트", note: "기어다니기 시작할 때 계단·주방 입구에 설치해요." },
-    { id: "b147", cat: "기타", n: "이름 후보 메모", note: "가족과 상의해 후보를 적어 두고 출생신고 전에 정해요." }
+    { id: "b140", tier: "maximal", cat: "기타", n: "베이비캠", note: "화질과 보안(2단계 인증·암호화)을 함께 비교해요." },
+    { id: "b141", tier: "maximal", cat: "기타", n: "하이체어", note: "이유식 시작 전에 준비해요." },
+    { id: "b142", tier: "maximal", cat: "기타", n: "아기 병풍", note: "수유·수면 공간을 나눌 때 사용해요." },
+    { id: "b143", tier: "maximal", cat: "기타", n: "개월수 사진 소품", note: "매달 같은 구도로 찍으면 성장 기록이 돼요." },
+    { id: "b144", tier: "standard", cat: "기타", n: "가습기", note: "세척이 쉬운 제품으로. 물때 관리가 중요해요." },
+    { id: "b145", tier: "standard", cat: "기타", n: "공기청정기", note: "필터 교체 주기와 소음을 확인해요." },
+    { id: "b146", tier: "maximal", cat: "기타", n: "안전게이트", note: "기어다니기 시작할 때 계단·주방 입구에 설치해요." },
+    { id: "b147", tier: "standard", cat: "기타", n: "이름 후보 메모", note: "가족과 상의해 후보를 적어 두고 출생신고 전에 정해요." }
   ];
+
+  /* ---------------------------------------------------------
+     5-2. 핵심 준비물 인기 BEST 3 (쿠팡 파트너스 제휴 링크)
+     --------------------------------------------------------- */
+  var BEST3_META = {
+    updatedAt: "2026-12-18",
+    disclosure: "이 서비스의 쿠팡 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+  };
+  var TIER_LABELS = { maximal: "전체(맥시멀)", standard: "보통", minimal: "미니멀" };
+  var TIER_ORDER = { minimal: 1, standard: 2, maximal: 3 };
+  var BEST3 = {
+    b50: [
+      { n: "더블하트 모유실감 3세대 PPSU 베이직 트윈팩 160ml + 젖꼭지 2입", why: "돌고 돌아 더블하트 — 7단계 젖꼭지로 월령별 교체가 촘촘한 국민 젖병", price: 42500, url: "https://link.coupang.com/a/jzMUrv2j5o" },
+      { n: "베베그로우 PPSU 노꼭지 젖병 트윈팩 크림+베이지 160ml 1세트", why: "국내 제조 PPSU·양쪽 에어밸브로 배앓이 걱정 줄인 가성비 트윈팩", price: 25080, url: "https://link.coupang.com/a/jzMVrxccea" },
+      { n: "헤겐 PPSU 젖병 + 젖꼭지 트윈팩 화이트 150ml 2개", why: "사각 몸통·배앓이 방지 설계로 프리미엄 라인을 찾는 분께", price: 56000, url: "https://link.coupang.com/a/jzMWyLklye" }
+    ],
+    b52: [
+      { n: "유팡 시그니처2 플러스 젖병 소독기 UP920A, 밀크화이트", why: "UV 젖병소독기 판매 1위 브랜드, 살균·건조 올인원", price: 319660, url: "https://link.coupang.com/a/jzMYzsPgOa" },
+      { n: "필립스아벤트 3 in 1 스팀 건조 일체형 젖병소독기 SCF293/00, 화이트", why: "후기 가장 많은 스팀 일체형, 좁은 주방에 딱", price: 126000, url: "https://link.coupang.com/a/jzMZGBzrau" },
+      { n: "해님 UV LED 젖병소독기 4세대 플러스 HN-04L, 화이트골드", why: "국내 제조 UV LED, 유팡보다 한 치수 작은 크기", price: 238000, url: "https://link.coupang.com/a/jzM0MfRwM8" }
+    ],
+    b57: [
+      { n: "보르르 출수형 분유포트, B31", why: "분유포트 맘카페 1순위 보르르의 버튼식 출수형", price: 169000, url: "https://link.coupang.com/a/jzM3JNEXn2" },
+      { n: "국민 분유포트 브라비 스마트 분유포트기", why: "10ml 단위 온도·수량 조절로 새벽 수유가 간편", price: 95000, url: "https://link.coupang.com/a/jzM4WffX2a" },
+      { n: "보아르 아가맘마 통유리 보온 퓨어 분유포트, VPT-006WH", why: "통유리 포트로 세척이 쉽고 가격 부담이 적은 실속형", price: 69000, url: "https://link.coupang.com/a/jzM57nvXjg" }
+    ],
+    b06: [
+      { n: "스펙트라 S2 Pro 전동식 유축기, 혼합색상, 1개", why: "흡입력·조용함으로 완모 후기가 많은 맘맘 랭킹 1위", price: 148000, url: "https://link.coupang.com/a/jzM729n284" },
+      { n: "스펙트라 웨어러블 2 전동식 모유착유기, 화이트", why: "손이 자유로운 핸즈프리 2세대, 집안일하며 유축", price: 140600, url: "https://link.coupang.com/a/jzM8YQu2j6" },
+      { n: "시밀레 프리티2 에코 휴대용 핸즈프리 전동식 유축기, 화이트", why: "휴대용 핸즈프리 중 후기 많은 가성비 모델", price: 128000, url: "https://link.coupang.com/a/jzM9U6OhC9" }
+    ],
+    b05: [
+      { n: "마더스베이비 유아용 와플 D자형 수유쿠션, 베이지", why: "맘맘 랭킹 1위 국민 수유쿠션, 허리벨트로 밀착 고정", price: 57850, url: "https://link.coupang.com/a/jzNbLzgJqu" },
+      { n: "베이비스텔라 양손프리 높은 수유쿠션 (하드쿠션 High), 베이지", why: "높이를 골라 허리 부담을 줄이는 높은형", price: 84900, url: "https://link.coupang.com/a/jzNcFR5E3U" },
+      { n: "이몽 EPP 달숨 바른자세 M자형 수유쿠션, 100수 토끼", why: "EPP 입자를 채워 꺼짐이 적은 바른자세 쿠션", price: 73000, url: "https://link.coupang.com/a/jzNdKA1qeq" }
+    ],
+    b40: [
+      { n: "리안 드림콧 아기침대, 퓨어 아이보리", why: "맘맘 랭킹 1위, 높낮이 조절되는 대표 원목 아기침대", price: 258000, url: "https://link.coupang.com/a/jzNfd0vEVU" },
+      { n: "벨라 원목 아기침대 + 코코넛 매트리스, 베어프렌즈(범퍼)", why: "매트리스·범퍼까지 세트로, 가격 부담이 적은 원목 침대", price: 142500, url: "https://link.coupang.com/a/jzNf9sRvlA" },
+      { n: "헬로디노 아기침대 휴대용 이동식 신생아 접이식 애기 침대, 아이보리", why: "접이식이라 조리원·본가 이동이 편한 휴대용", price: 94900, url: "https://link.coupang.com/a/jzNhcXWXN6" }
+    ],
+    b30: [
+      { n: "스와들미 기적의속싸개 벨크로형 1종", why: "첫 달 모로반사 잡는 대표 속싸개, 벨크로라 감기 쉬움", price: 18900, url: "https://link.coupang.com/a/jzNiRaoAqi" },
+      { n: "스와들업 신생아용 뱀부 라이트 속싸개 Stage 1 S", why: "대나무 원단으로 얇고 시원해 태열 있는 아기에게", price: 39800, url: "https://link.coupang.com/a/jzNjSr5Np6" },
+      { n: "엘라바 무소음 스트랩 수트", why: "벨크로 소리 없는 무소음 스트랩, 후기 분석 1위", price: 28400, url: "https://link.coupang.com/a/jzNkT1XkJ2" }
+    ],
+    b42: [
+      { n: "쁘리엘르 허밍 순면 유아 누비 방수 패드, 아이보리, 1개", why: "후기 5천 개 넘는 순면 누비 방수패드, 침대·갈이대 겸용", price: 11900, url: "https://link.coupang.com/a/jzNmLzxFSK" },
+      { n: "소베맘 기저귀교환대 전용 코튼 리버시블 방수패드, 곰돌이, 1개", why: "기저귀 갈이대에 딱 맞는 사이즈, 후기 분석 1위", price: 13900, url: "https://link.coupang.com/a/jzNnL8AHM4" },
+      { n: "아가짱 유아용 논슬립 순면 방수요, 곰돌이, 1개", why: "뒷면 실리콘 논슬립으로 패드가 말리지 않아요", price: 13900, url: "https://link.coupang.com/a/jzNoNoFtFQ" }
+    ],
+    b90: [
+      { n: "슈너글 아기욕조, 라떼", why: "맘맘 랭킹 1위, 후기 1만 개 육박하는 스테디셀러", price: 40900, url: "https://link.coupang.com/a/jzNqrj5yZE" },
+      { n: "오케이베이비 온다베이비 플러스 아기욕조, 크림", why: "받침대 일체형으로 허리 부담을 줄인 국민 욕조", price: 45900, url: "https://link.coupang.com/a/jzNrrSho0i" },
+      { n: "프롬유 샤워핸들, 아몬드", why: "샤워기 헤드로 물을 뿌리는 방식, 좁은 사회실에서 편해요", price: 53820, url: "https://link.coupang.com/a/jzNsnJHu2u" }
+    ],
+    b79: [
+      { n: "베베숲 오리진 유아물티슈 캡형, 50g, 100매, 10개", why: "베베숲 대표 라인, 두께·수분감으로 후기가 많은 기본템", price: 12900, url: "https://link.coupang.com/a/jzNAhgmUrk" },
+      { n: "Bebeen 120 유아물티슈 캡형, 50g, 120매, 10개", why: "120매 도톰한 캡형, 장당 가격이 저렴한 실속형", price: 12500, url: "https://link.coupang.com/a/jzNBcnQ5cG" },
+      { n: "깨끗한지 99% 초순수 저자극 엠보싱 도톰한 아기 물티슈 캡형, 10개, 70매, 75g", why: "초순수·99% 순수성분 강조한 고평량 엠보싱", price: 19550, url: "https://link.coupang.com/a/jzNB73pPgq" }
+    ],
+    b110: [
+      { n: "블랑101 유아 세탁 세제 시그니처, 1L, 1개", why: "맘맘 랭킹 1위 저자극 유아 세탁세제", price: 22470, url: "https://link.coupang.com/a/jzNDRFEwfs" },
+      { n: "레드루트 유아 세탁세제 무향 플러스 본품, 1L, 1개", why: "무향 제품 선호 시, 피부 저자극으로 후기 많은 2위", price: 17870, url: "https://link.coupang.com/a/jzNEHfxpEi" },
+      { n: "네이쳐러브메레 아기 오리지널 세탁세제 용기형 허브가든향, 1.8L, 1개", why: "후기 1만 개 가까운 가성비 스테디셀러", price: 8080, url: "https://link.coupang.com/a/jzNFyhpxM4" }
+    ],
+    b14: [
+      { n: "클라랑스 바디 파트너 예비맘 크림, 1개, 175ml", why: "맘맘 랭킹 2위 프리미엄, 임신선 예방 목적으로 후기 많은 크림", price: 75650, url: "https://link.coupang.com/a/jzNHlYb4Sa" },
+      { n: "일리윤 튼살크림, 330ml, 1개", why: "대용량으로 꾸준히 바르기 좋은 맘맘 3위", price: 26400, url: "https://link.coupang.com/a/jzNIjKf6LQ" },
+      { n: "아토팜 매터니티 케어 스트레치 마크 크림, 150ml, 1개", why: "저자극으로 맘카페 언급 많은 가성비 튼살크림", price: 15870, url: "https://link.coupang.com/a/jzNJekA0NU" }
+    ],
+    b76: [
+      { n: "마더케이 영유아 손톱깎이, 민트, 1개", why: "둥근 날끝의 손톱가위·핀셋 세트로 후기 1만 개 가까이 쌓인 스테디셀러", price: 8700, url: "https://link.coupang.com/a/jzNKYv2mqq" },
+      { n: "더블하트 유아용 손톱깎기, 흰색, 1개", why: "일자날·보호캡이 있어 손톱이 두꺼워진 뒤에도 쓰기 좋아요", price: 9700, url: "https://link.coupang.com/a/jzNLVnTOzk" },
+      { n: "말랑하니 아기 영유아 핀셋 네일케어 손톱깎이 4종세트, 1개, 밀크베이지", why: "가위·깎이·핀셋·파일 4종을 한 번에 담은 실속 세트", price: 9900, url: "https://link.coupang.com/a/jzNMUiHsaa" }
+    ],
+    b121: [
+      { n: "다이치 블리바 360 시즌2 i-SIZE 카시트 ISOFIX + 선바이저 + 베이스 세트, 블랙", why: "맘맘 랭킹 2위, 신생아부터 회전형으로 쓰는 인기 카시트", price: 489000, url: "https://link.coupang.com/a/jzNOHsVFsG" },
+      { n: "조이 아이스핀360 메쉬 신생아 카시트 회전형, 블랙", why: "맘맘 랭킹 3위 프리미엄 회전형, 통기성 메쉬 소재", price: 698000, url: "https://link.coupang.com/a/jzNPCYbiFg" },
+      { n: "폴레드 올에이지 360 회전확장형 카시트 고정형 + 락킹벨트, 멜로우베이지", why: "후기 5천 개 육박, 돌까지 아우르는 회전확장형", price: 379050, url: "https://link.coupang.com/a/jzNQwyrcSy" }
+    ],
+    b122: [
+      { n: "에어보스 뷰텍 디럭스 유모차, 로얄 네이비", why: "국민 디럭스 유모차, 양대면·신생아 모드로 가성비 좋은 입문", price: 283000, url: "https://link.coupang.com/a/jzNSmpWjsq" },
+      { n: "스토케 익스플로리 엑스 디럭스 유모차, 모던 그레이", why: "맘맘 랭킹 3위 프리미엄, 흔들림 없는 승차감", price: 1293290, url: "https://link.coupang.com/a/jzNTfRYfpk" },
+      { n: "에그 디럭스 브론즈에디션 유모차, 브론즈 헌터그린", why: "맘맘 랭킹 4위, 디자인과 수납력으로 인기 있는 프리미엄", price: 1851540, url: "https://link.coupang.com/a/jzNUcMR8jA" }
+    ],
+  };
 
   var BABY_WARN = [
     { n: "역류방지쿠션", alt: "질식·자세 위험 논란이 있어요. 사용한다면 보호자가 항상 곁에 있어요." },
@@ -819,6 +906,8 @@
     chkCat: "all",
     chkQuery: "",
     chkUndone: false,
+    chkTier: "maximal",
+    bestOpen: {},
     evType: "all",
     evOnlyOpen: false,
     events: null,
@@ -888,6 +977,7 @@
     var brand = $(".brand");
     if (brand) brand.addEventListener("click", function (e) { e.preventDefault(); setTab("week"); });
     var hash = (location.hash || "").replace("#", "");
+    if (hash === "prep") hash = "checklist";
     setTab(TABS.indexOf(hash) >= 0 ? hash : "week", { silent: true });
   }
 
@@ -1339,8 +1429,42 @@
   function chkItems() { return state.chkView === "gov" ? GOV_ITEMS : BABY_ITEMS; }
   function chkCats() { return state.chkView === "gov" ? GOV_STAGES : BABY_CATS; }
 
-  function updateChkStats() {
+  function tierRank(t) { return TIER_ORDER[t] || 3; }
+  function tierAllowed(it) { return tierRank(it.tier) <= (TIER_ORDER[state.chkTier] || 3); }
+  function tierItems() {
     var items = chkItems();
+    if (state.chkView === "gov") return items;
+    return items.filter(tierAllowed);
+  }
+  function fmtWon(n) {
+    var s = String(Math.round(n));
+    var out = "";
+    for (var i = 0; i < s.length; i++) {
+      if (i > 0 && (s.length - i) % 3 === 0) out += ",";
+      out += s.charAt(i);
+    }
+    return out;
+  }
+  function renderBest3(id, list, open) {
+    var rows = list.map(function (p, i) {
+      var url = safeUrl(p.url);
+      return '<div class="best3-item">' +
+        '<span class="best3-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<div class="best3-main">' +
+          '<strong class="best3-name">' + esc(p.n) + '</strong>' +
+          '<span class="best3-why">' + esc(p.why) + '</span>' +
+          '<span class="best3-price">참고가 ' + fmtWon(p.price) + '원 <small>(' + esc(BEST3_META.updatedAt) + ' 기준·실제 판매가와 다를 수 있어요)</small></span>' +
+        '</div>' +
+        (url ? '<a class="best3-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer sponsored">쿠팡 보기 <span aria-hidden="true">↗</span></a>' : "") +
+      '</div>';
+    }).join("");
+    return '<button class="best3-toggle' + (open ? " open" : "") + '" type="button" data-best3="' + esc(id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="best3-' + esc(id) + '">🔥 인기 BEST 3 <span class="best3-arrow" aria-hidden="true">▾</span></button>' +
+      '<div class="best3-panel" id="best3-' + esc(id) + '"' + (open ? "" : " hidden") + '>' + rows +
+      '<p class="best3-note">쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있는 링크예요. 가격은 ' + esc(BEST3_META.updatedAt) + ' 기준이에요.</p></div>';
+  }
+
+  function updateChkStats() {
+    var items = tierItems();
     var s = checkStats(items, state.checks);
     $("#chkPct").textContent = s.pct + "%";
     $("#chkDone").textContent = "완료 " + s.done + " / " + s.total;
@@ -1350,7 +1474,7 @@
 
   function renderChkFilters() {
     var cats = chkCats();
-    var items = chkItems();
+    var items = tierItems();
     var html = '<button class="chip' + (state.chkCat === "all" ? " on" : "") + '" type="button" data-cat="all">전체</button>';
     cats.forEach(function (cat) {
       var total = items.filter(function (i) { return (state.chkView === "gov" ? i.stage : i.cat) === cat; }).length;
@@ -1363,6 +1487,7 @@
     if (!$("#chkList")) return;
     var items = chkItems();
     var isGov = state.chkView === "gov";
+    var scoped = tierItems();
     updateChkStats();
     renderChkFilters();
 
@@ -1370,12 +1495,31 @@
     $("#chkTabBaby").classList.toggle("on", !isGov);
     $("#chkTabGov").setAttribute("aria-selected", isGov ? "true" : "false");
     $("#chkTabBaby").setAttribute("aria-selected", !isGov ? "true" : "false");
-    $("#chkSub").textContent = isGov ? "임신·정부지원 " + GOV_ITEMS.length + "개" : "출산·신생아 준비물 " + BABY_ITEMS.length + "개";
+    if (isGov) {
+      $("#chkSub").textContent = "임신·정부지원 " + GOV_ITEMS.length + "개";
+    } else {
+      $("#chkSub").textContent = "출산·신생아 준비물 " + scoped.length + "개" + (state.chkTier !== "maximal" ? " · 전체 " + BABY_ITEMS.length + "개" : "");
+    }
     $("#chkSearch").placeholder = isGov ? "지원 이름으로 찾기 (예: 출생신고, 국민행복카드)" : "품목으로 찾기 (예: 젖병, 기저귀, 아기띠)";
     $("#chkWarn").hidden = isGov;
 
+    var tierBox = $("#chkTiers");
+    if (tierBox) {
+      var tierList = ["maximal", "standard", "minimal"];
+      var tierIcon = { maximal: "✨", standard: "⚖️", minimal: "🪶" };
+      tierBox.innerHTML = tierList.map(function (t) {
+        var on = state.chkTier === t;
+        return '<button class="chip tier-chip' + (on ? " on" : "") + '" type="button" data-tier="' + t + '" aria-pressed="' + (on ? "true" : "false") + '">' + tierIcon[t] + ' ' + esc(TIER_LABELS[t]) + '</button>';
+      }).join("");
+    }
+    if ($("#chkTierBar")) $("#chkTierBar").hidden = isGov;
+    if ($("#chkAffil")) {
+      $("#chkAffil").hidden = isGov;
+      $("#chkAffil").textContent = isGov ? "" : BEST3_META.disclosure;
+    }
+
     var q = state.chkQuery.trim().toLowerCase();
-    var filtered = items.filter(function (it) {
+    var filtered = scoped.filter(function (it) {
       var cat = isGov ? it.stage : it.cat;
       if (state.chkCat !== "all" && cat !== state.chkCat) return false;
       if (state.chkUndone && state.checks[it.id]) return false;
@@ -1387,7 +1531,7 @@
     var groups = [];
     cats.forEach(function (cat) {
       var list = filtered.filter(function (it) { return (isGov ? it.stage : it.cat) === cat; });
-      if (list.length) groups.push({ cat: cat, list: list, total: items.filter(function (it) { return (isGov ? it.stage : it.cat) === cat; }).length });
+      if (list.length) groups.push({ cat: cat, list: list, total: scoped.filter(function (it) { return (isGov ? it.stage : it.cat) === cat; }).length });
     });
 
     var box = $("#chkList");
@@ -1402,12 +1546,15 @@
           var on = !!state.checks[it.id];
           var inputId = "chk-" + it.id;
           var link = safeUrl(it.link);
+          var best = (!isGov && BEST3[it.id]) ? BEST3[it.id] : null;
+          var open = !!(best && state.bestOpen[it.id]);
           return '<div class="chk-row' + (on ? " done" : "") + '">' +
             '<input class="chk-box" type="checkbox" id="' + inputId + '" data-check="' + esc(it.id) + '"' + (on ? " checked" : "") + '>' +
             '<div class="chk-body">' +
-              '<label class="chk-name" for="' + inputId + '">' + esc(it.n) + (it.essential ? '<span class="essential">필수</span>' : "") + '</label>' +
+              '<label class="chk-name" for="' + inputId + '">' + esc(it.n) + '</label>' +
               '<p class="chk-note">' + esc(it.note) + '</p>' +
               (link ? '<a class="chk-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">공식 안내 보기 <span aria-hidden="true">↗</span></a>' : "") +
+              (best ? renderBest3(it.id, best, open) : "") +
             '</div>' +
           '</div>';
         }).join("") +
@@ -1439,6 +1586,12 @@
     $("#chkTabBaby").addEventListener("click", function () {
       state.chkView = "baby"; state.chkCat = "all"; state.chkQuery = "";
       var s = $("#chkSearch"); if (s) s.value = "";
+      renderChecklist();
+    });
+    $("#chkTiers").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-tier]");
+      if (!btn) return;
+      state.chkTier = btn.getAttribute("data-tier");
       renderChecklist();
     });
     $("#chkCats").addEventListener("click", function (e) {
@@ -1481,6 +1634,14 @@
       if (state.chkUndone) renderChecklist();
     });
     $("#chkList").addEventListener("click", function (e) {
+      var b3 = e.target.closest("[data-best3]");
+      if (b3) {
+        var bid = b3.getAttribute("data-best3");
+        state.bestOpen[bid] = !state.bestOpen[bid];
+        renderChecklist();
+        return;
+      }
+      if (e.target.closest(".best3-panel")) return;
       if (e.target.closest("a, label, input")) return;
       var row = e.target.closest(".chk-row");
       if (!row) return;
@@ -1690,6 +1851,9 @@
     GOV_ITEMS: GOV_ITEMS,
     BABY_ITEMS: BABY_ITEMS,
     BABY_WARN: BABY_WARN,
+    BEST3: BEST3,
+    BEST3_META: BEST3_META,
+    TIER_LABELS: TIER_LABELS,
     FALLBACK_EVENTS: FALLBACK_EVENTS,
     gestation: gestation,
     ddayLabel: ddayLabel,
