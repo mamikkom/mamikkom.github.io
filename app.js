@@ -387,15 +387,16 @@
      --------------------------------------------------------- */
   var BEST3_META = {
     updatedAt: "2026-12-18",
+    label: "🔥 쿠팡 판매량 TOP 3 (2026.12.18 기준)",
     disclosure: "이 서비스의 쿠팡 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
   };
   var TIER_LABELS = { maximal: "전체(맥시멀)", standard: "보통", minimal: "미니멀" };
   var TIER_ORDER = { minimal: 1, standard: 2, maximal: 3 };
   var BEST3 = {
     b50: [
-      { n: "더블하트 모유실감 3세대 PPSU 베이직 트윈팩 160ml + 젖꼭지 2입", why: "돌고 돌아 더블하트 — 7단계 젖꼭지로 월령별 교체가 촘촘한 국민 젖병", price: 42500, url: "https://link.coupang.com/a/jzMUrv2j5o" },
       { n: "베베그로우 PPSU 노꼭지 젖병 트윈팩 크림+베이지 160ml 1세트", why: "국내 제조 PPSU·양쪽 에어밸브로 배앓이 걱정 줄인 가성비 트윈팩", price: 25080, url: "https://link.coupang.com/a/jzMVrxccea" },
-      { n: "헤겐 PPSU 젖병 + 젖꼭지 트윈팩 화이트 150ml 2개", why: "사각 몸통·배앓이 방지 설계로 프리미엄 라인을 찾는 분께", price: 56000, url: "https://link.coupang.com/a/jzMWyLklye" }
+      { n: "닥터브라운 옵션스 플러스 PPSU 와이드넥 젖병, 혼합색상, 150ml, 2개", why: "배앓이 방지 통기 시스템의 닥터브라운 — PPSU 와이드넥 150ml 2개입", price: 48800, url: "https://link.coupang.com/a/jzP8vCWwkC" },
+      { n: "더블하트 모유실감 3세대 PPSU 베이직 트윈팩 160ml + 젖꼭지 2입", why: "돌고 돌아 더블하트 — 7단계 젖꼭지로 월령별 교체가 촘촘한 국민 젖병", price: 42500, url: "https://link.coupang.com/a/jzMUrv2j5o" }
     ],
     b52: [
       { n: "유팡 시그니처2 플러스 젖병 소독기 UP920A, 밀크화이트", why: "UV 젖병소독기 판매 1위 브랜드, 살균·건조 올인원", price: 319660, url: "https://link.coupang.com/a/jzMYzsPgOa" },
@@ -1458,7 +1459,7 @@
         (url ? '<a class="best3-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer sponsored">쿠팡 보기 <span aria-hidden="true">↗</span></a>' : "") +
       '</div>';
     }).join("");
-    return '<button class="best3-toggle' + (open ? " open" : "") + '" type="button" data-best3="' + esc(id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="best3-' + esc(id) + '">🔥 인기 BEST 3 <span class="best3-arrow" aria-hidden="true">▾</span></button>' +
+    return '<button class="best3-toggle' + (open ? " open" : "") + '" type="button" data-best3="' + esc(id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="best3-' + esc(id) + '">' + esc(BEST3_META.label) + ' <span class="best3-arrow" aria-hidden="true">▾</span></button>' +
       '<div class="best3-panel" id="best3-' + esc(id) + '"' + (open ? "" : " hidden") + '>' + rows +
       '<p class="best3-note">쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있는 링크예요. 가격은 ' + esc(BEST3_META.updatedAt) + ' 기준이에요.</p></div>';
   }
