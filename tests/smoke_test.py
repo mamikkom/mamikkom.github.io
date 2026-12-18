@@ -212,6 +212,80 @@ TESTS = r"""
     evList: (__render["#evList"] || "").indexOf("베베숲") >= 0
   };
   out.header = __render["#hdrWeek.text"] || "";
+
+  /* ---- 준비 스타일 tier 데이터 ---- */
+  var tierCount = { minimal: 0, standard: 0, maximal: 0 }, badTier = [];
+  C.BABY_ITEMS.forEach(function(it){
+    if (!it.tier || !tierCount.hasOwnProperty(it.tier)) badTier.push(it.id);
+    else tierCount[it.tier]++;
+  });
+  out.tiers = {
+    counts: tierCount,
+    bad: badTier,
+    cumulativeMinimal: tierCount.minimal,
+    cumulativeStandard: tierCount.minimal + tierCount.standard,
+    cumulativeMaximal: tierCount.minimal + tierCount.standard + tierCount.maximal,
+    anyEssential: C.BABY_ITEMS.concat(C.GOV_ITEMS).filter(function(it){ return it.essential; }).length,
+    anyOptionWord: C.BABY_ITEMS.filter(function(it){ return it.n.indexOf("선택") >= 0 || it.note.indexOf("선택") >= 0; }).map(function(it){ return it.id; })
+  };
+
+  /* ---- BEST 3 데이터 ---- */
+  var b3keys = Object.keys(C.BEST3 || {});
+  var babyIds = {}; C.BABY_ITEMS.forEach(function(it){ babyIds[it.id] = it; });
+  var badBest = [];
+  b3keys.forEach(function(k){
+    var list = C.BEST3[k];
+    if (!babyIds[k]) badBest.push(k + ":unknown-item");
+    if (!list || list.length !== 3) { badBest.push(k + ":len"); return; }
+    list.forEach(function(p, i){
+      if (!p.n || !p.why) badBest.push(k + "[" + i + "].text");
+      if (typeof p.price !== "number" || p.price <= 0) badBest.push(k + "[" + i + "].price");
+      if (!/^https:\/\/link\.coupang\.com\//.test(String(p.url || ""))) badBest.push(k + "[" + i + "].url");
+    });
+  });
+  out.best3 = {
+    itemCount: b3keys.length,
+    productCount: b3keys.reduce(function(n, k){ return n + ((C.BEST3[k] || []).length); }, 0),
+    bad: badBest,
+    updatedAt: C.BEST3_META.updatedAt,
+    label: C.BEST3_META.label || "",
+    disclosure: C.BEST3_META.disclosure,
+    b50: (C.BEST3.b50 || []).map(function(p){ return p.n; })
+  };
+
+  /* ---- 준비물 체크: BEST 3 토글·고지 문구·tier 필터 렌더 ---- */
+  document.querySelector("#chkTabBaby")._ev.click[0]();
+  var htmlMax = __render["#chkList"] || "";
+  var maxRows = (htmlMax.match(/data-check=/g) || []).length;
+  var bestToggleHtml = __render["#chkTiers"] || "";
+  var tierClick = function(t){
+    document.querySelector("#chkTiers")._ev.click[0]({
+      target: { closest: function(sel){ return sel === "[data-tier]" ? { getAttribute: function(){ return t; } } : null; } }
+    });
+  };
+  tierClick("minimal");
+  var htmlMin = __render["#chkList"] || "";
+  out.tierUi = {
+    maxRows: maxRows,
+    minRows: (htmlMin.match(/data-check=/g) || []).length,
+    maxDone: __render["#chkDone.text"] || "",
+    minDone: __render["#chkDone.text"] || "",
+    minSub: __render["#chkSub.text"] || "",
+    hasBestToggle: htmlMax.indexOf('data-best3="b50"') >= 0,
+    hasBestLabel: htmlMax.indexOf('쿠팡 판매량 TOP 3') >= 0 && htmlMax.indexOf('(2026.12.18 기준)') >= 0,
+    bestCount: (htmlMax.match(/class="best3-toggle/g) || []).length,
+    sponsored: htmlMax.indexOf('rel="noopener noreferrer sponsored"') >= 0 && htmlMax.indexOf('target="_blank"') >= 0,
+    hasCoupangLink: htmlMax.indexOf("https://link.coupang.com/") >= 0,
+    hasDisclosure: (__render["#chkAffil.text"] || "") === C.BEST3_META.disclosure,
+    noEssentialBadge: htmlMax.indexOf('class="essential"') < 0,
+    noOptionWord: htmlMax.indexOf("(선택)") < 0,
+    tierChips: ["maximal", "standard", "minimal"].every(function(t){ return bestToggleHtml.indexOf('data-tier="' + t + '"') >= 0; }),
+    minHasAllToggles: false
+  };
+  /* minimal 목록에도 best3 토글이 있어야 함(b50, b52 등) */
+  out.tierUi.minHasAllToggles = htmlMin.indexOf('data-best3="b50"') >= 0;
+  tierClick("maximal");
+  out.tierUi.maxDoneAfter = __render["#chkDone.text"] || "";
   return JSON.stringify(out);
 })()
 """
@@ -458,7 +532,57 @@ def main():
     # URL 파라미터(주수 링크) 로드·갱신 검증
     check_url_persistence(ctx, ctx.eval("__dueISO"))
 
-    print("OK — app.js 실행, 핵심 계산, 데이터 무결성, 초기 렌더, events.json, URL 파라미터 확인")
+    # 준비 스타일 tier 데이터 검증
+    tiers = out["tiers"]
+    if tiers["bad"]:
+        fail("tier 값 누락/오류: %r" % (tiers["bad"],))
+    if not (25 <= tiers["cumulativeMinimal"] <= 30):
+        fail("minimal 개수 범위(25~30): %r" % (tiers["cumulativeMinimal"],))
+    if not (55 <= tiers["cumulativeStandard"] <= 65):
+        fail("standard 누적 개수 범위(55~65): %r" % (tiers["cumulativeStandard"],))
+    if tiers["cumulativeMaximal"] != 117:
+        fail("maximal 누적 개수 117 아님: %r" % (tiers["cumulativeMaximal"],))
+    if tiers["anyEssential"]:
+        fail("필수(essential) 속성이 남아 있음: %r" % (tiers["anyEssential"],))
+    if tiers["anyOptionWord"]:
+        fail("baby 항목 이름/비고에 '선택'이 남아 있음: %r" % (tiers["anyOptionWord"],))
+
+    # BEST 3 데이터 검증
+    b3 = out["best3"]
+    if b3["bad"]:
+        fail("BEST 3 데이터 오류: %r" % (b3["bad"],))
+    if not (15 <= b3["itemCount"] <= 20):
+        fail("BEST 3 품목 수(15~20) 범위 밖: %r" % (b3["itemCount"],))
+    if b3["productCount"] != b3["itemCount"] * 3:
+        fail("BEST 3 상품 수가 품목×3과 다름: %r" % (b3["productCount"],))
+    required_disclosure = "이 서비스의 쿠팡 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+    if b3["disclosure"] != required_disclosure:
+        fail("쿠팡 파트너스 고지 문구 불일치: %r" % (b3["disclosure"],))
+    if b3["label"] != "🔥 쿠팡 판매량 TOP 3 (2026.12.18 기준)":
+        fail("BEST 3 토글 문구 불일치: %r" % (b3["label"],))
+    b50n = b3["b50"]
+    if len(b50n) != 3 or "베베그로우" not in b50n[0] or "닥터브라운" not in b50n[1] or "더블하트" not in b50n[2]:
+        fail("b50 젖병 TOP 3 순서(베베그로우→닥터브라운→더블하트) 불일치: %r" % (b50n,))
+
+    # tier 필터·BEST 3 렌더 검증
+    tu = out["tierUi"]
+    if tu["maxRows"] != 117:
+        fail("맥시멀 목록 행 수: %r" % (tu["maxRows"],))
+    if tu["minRows"] != tiers["counts"]["minimal"]:
+        fail("미니멀 필터 행 수 불일치: %r vs %r" % (tu["minRows"], tiers["counts"]["minimal"]))
+    if ("0 / %d" % tiers["counts"]["minimal"]) not in tu["minDone"]:
+        fail("미니멀 진행률 문구 오류: %r" % (tu["minDone"],))
+    if ("보통 %.0f%%" % 0) and str(tiers["counts"]["minimal"]) not in tu["minSub"]:
+        fail("미니멀 부제 오류: %r" % (tu["minSub"],))
+    if ("0 / 117") not in tu["maxDoneAfter"]:
+        fail("맥시멀 복귀 후 진행률 오류: %r" % (tu["maxDoneAfter"],))
+    for k in ("hasBestToggle", "hasBestLabel", "sponsored", "hasCoupangLink", "hasDisclosure", "noEssentialBadge", "noOptionWord", "tierChips", "minHasAllToggles"):
+        if not tu[k]:
+            fail("tier/BEST3 렌더 검증 실패: %s (%r)" % (k, tu))
+    if tu["bestCount"] != b3["itemCount"]:
+        fail("BEST 3 토글 개수 불일치: %r vs %r" % (tu["bestCount"], b3["itemCount"]))
+
+    print("OK — app.js 실행, 핵심 계산, 데이터 무결성, 초기 렌더, events.json, URL 파라미터, tier 필터, BEST 3 확인")
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 
