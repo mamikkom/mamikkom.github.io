@@ -1,6 +1,6 @@
-# 마미키트 (MommyKit)
+# 마미꼼 (MamiKkom)
 
-예비맘을 위한 **공개형 정적 웹앱 프로토타입**입니다. 브랜드명 **마미키트(MommyKit)**는 임시 가칭입니다. 출산 예정일을 입력하면 오늘 주수·D-day·태아 크기·주차별 할 일이 자동으로 정리되고, 시기별 영양제, 임신·출산 준비물 체크리스트, 임신축하박스·무료체험·공구 소식을 한 화면에서 볼 수 있어요.
+예비맘을 위한 **공개형 정적 웹앱**입니다. 서비스명은 **마미꼼(MamiKkom)**입니다. 출산 예정일을 입력하면 오늘 주수·D-day·태아 크기·주차별 할 일이 자동으로 정리되고, 시기별 영양제, 임신·출산 준비물 체크리스트, 임신축하박스·무료체험·공구 소식을 한 화면에서 볼 수 있어요.
 
 - 순수 HTML / CSS / JavaScript — 빌드 없음, 외부 CDN·라이브러리 없음
 - GitHub Pages · Cloudflare Pages에 폴더째 올리면 바로 동작
@@ -40,7 +40,9 @@ python3 -m http.server 8000
 
 1. 이 폴더를 저장소에 올립니다.
 2. Settings → Pages → Build and deployment → Source를 **Deploy from a branch**로 두고, 브랜치와 `/ (root)`를 선택합니다.
-3. `https://<계정>.github.io/<저장소>/` 로 접속합니다.
+3. 저장소 이름을 `<계정>.github.io`로 두면 `https://<계정>.github.io/` 루트 주소로 바로 접속됩니다. (예: `mamikkom/mamikkom.github.io` → https://mamikkom.github.io/)
+
+현재 배포 주소: https://mamikkom.github.io/ (저장소: https://github.com/mamikkom/mamikkom.github.io)
 
 ### Cloudflare Pages
 
@@ -55,10 +57,10 @@ python3 -m http.server 8000
 
 ```js
 var CONFIG = {
-  brand: "마미키트",
-  brandEn: "MommyKit",
+  brand: "마미꼼",
+  brandEn: "MamiKkom",
   tagline: "예비맘의 한 주를 한 화면에",
-  storagePrefix: "mommykit.v1"
+  storagePrefix: "mamikkom.v1"
 };
 ```
 
@@ -134,9 +136,9 @@ var CONFIG = {
 
 | 키 | 내용 |
 | --- | --- |
-| `mommykit.v1.profile` | `{ due, source, savedAt }` — 출산 예정일 |
-| `mommykit.v1.tasks` | `{ [taskId]: true }` — 주차별 할 일 체크 |
-| `mommykit.v1.checks` | `{ [itemId]: true }` — 준비물·정부지원 체크 |
+| `mamikkom.v1.profile` | `{ due, source, savedAt }` — 출산 예정일 |
+| `mamikkom.v1.tasks` | `{ [taskId]: true }` — 주차별 할 일 체크 |
+| `mamikkom.v1.checks` | `{ [itemId]: true }` — 준비물·정부지원 체크 |
 
 - 브라우저·기기마다 따로 저장되며, 시크릿 모드나 저장 공간이 막힌 환경에서는 저장되지 않을 수 있습니다.
 - 사용자가 “입력 지우기”를 누르면 예정일만 지워지고 체크 상태는 남습니다.

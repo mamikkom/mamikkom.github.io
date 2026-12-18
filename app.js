@@ -1,5 +1,5 @@
 /* =========================================================
-   MommyKit (마미키트)
+   MamiKkom (마미꼼)
    정적 웹앱 — 순수 JavaScript, 외부 라이브러리 없음
    ---------------------------------------------------------
    · 브랜드명은 아래 CONFIG 한 곳에서 바꿉니다.
@@ -13,10 +13,10 @@
      0. 브랜드 설정 — 이름을 바꿀 때는 여기만 고치세요.
      --------------------------------------------------------- */
   var CONFIG = {
-    brand: "마미키트",
-    brandEn: "MommyKit",
+    brand: "마미꼼",
+    brandEn: "MamiKkom",
     tagline: "예비맘의 한 주를 한 화면에",
-    storagePrefix: "mommykit.v1"
+    storagePrefix: "mamikkom.v1"
   };
 
   var DAY = 86400000;
@@ -1559,7 +1559,7 @@
     fmtRange: fmtRange
   };
 
-  if (typeof window !== "undefined") window.MommyKitCore = Core;
+  if (typeof window !== "undefined") window.MamiKkomCore = Core;
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
     else boot();
