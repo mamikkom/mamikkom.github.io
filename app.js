@@ -4,7 +4,9 @@
    ---------------------------------------------------------
    · 브랜드명은 아래 CONFIG 한 곳에서 바꿉니다.
    · 혜택/이벤트 목록은 data/events.json 에서 불러옵니다.
-   · 사용자 입력(예정일·체크)은 localStorage 에만 저장합니다.
+   · 사용자 입력(예정일·체크)은 localStorage 에 저장하고,
+     예정일은 주소 쿼리(?due=YYYY-MM-DD 또는 ?lmp=YYYY-MM-DD)에도 담아
+     새로고침·인앱 브라우저에서도 주수가 유지되게 합니다(서버 전송 없음).
    ========================================================= */
 (function () {
   "use strict";
@@ -553,6 +555,94 @@
   }
 
   /* ---------------------------------------------------------
+     7-1. 주수 링크(URL) — 회원가입 없이 새로고침해도 예정일 유지
+     · 주소 쿼리에 due(출산예정일) 또는 lmp(마지막 생리 시작일)를 담습니다.
+     · 다른 쿼리·해시는 그대로 두고, 쓰지 않는 값은 비워 두지 않고 뺍니다.
+     --------------------------------------------------------- */
+  function lmpFromDueMs(dueMs) { return isoOf(dueMs - 280 * DAY); }
+
+  function makeProfileDue(dueISO) {
+    var ms = parseDate(dueISO);
+    if (ms === null) return null;
+    return {
+      due: isoOf(ms),
+      lmp: lmpFromDueMs(ms),
+      mode: "due",
+      source: "due",
+      savedAt: new Date().toISOString()
+    };
+  }
+
+  function makeProfileLmp(lmpISO) {
+    var ms = parseDate(lmpISO);
+    if (ms === null) return null;
+    return {
+      due: isoOf(ms + 280 * DAY),
+      lmp: isoOf(ms),
+      mode: "lmp",
+      source: "week",
+      savedAt: new Date().toISOString()
+    };
+  }
+
+  function normalizeProfile(p) {
+    if (!p || typeof p !== "object") return null;
+    var dueMs = parseDate(p.due);
+    if (dueMs === null) return null;
+    var lmpMs = parseDate(p.lmp);
+    var mode = p.mode === "lmp" ? "lmp" : (p.mode === "due" ? "due" : (p.source === "week" ? "lmp" : "due"));
+    return {
+      due: isoOf(dueMs),
+      lmp: lmpMs !== null ? isoOf(lmpMs) : lmpFromDueMs(dueMs),
+      mode: mode,
+      source: p.source || (mode === "lmp" ? "week" : "due"),
+      savedAt: p.savedAt || null
+    };
+  }
+
+  function profileFromSearch(search) {
+    if (typeof URLSearchParams === "undefined") return null;
+    var sp = new URLSearchParams(search || "");
+    var mode = String(sp.get("mode") || "").toLowerCase();
+    var dueMs = parseDate(sp.get("due"));
+    var lmpMs = parseDate(sp.get("lmp"));
+    if (mode === "lmp" && lmpMs !== null) return makeProfileLmp(isoOf(lmpMs));
+    if (dueMs !== null) return makeProfileDue(isoOf(dueMs));
+    if (lmpMs !== null) return makeProfileLmp(isoOf(lmpMs));
+    return null;
+  }
+
+  function searchWithProfile(search, profile) {
+    if (typeof URLSearchParams === "undefined") return search || "";
+    var sp = new URLSearchParams(search || "");
+    sp.delete("due");
+    sp.delete("lmp");
+    sp.delete("mode");
+    var p = normalizeProfile(profile);
+    if (p) {
+      if (p.mode === "lmp") sp.set("lmp", p.lmp);
+      else sp.set("due", p.due);
+    }
+    var qs = sp.toString();
+    return qs ? "?" + qs : "";
+  }
+
+  function syncProfileToUrl(profile) {
+    try {
+      if (!window.history || typeof window.history.replaceState !== "function") return;
+      var loc = window.location || {};
+      var next = (loc.pathname || "/") + searchWithProfile(loc.search || "", profile) + (loc.hash || "");
+      window.history.replaceState(null, "", next);
+    } catch (e) { /* file:// 등 */ }
+  }
+
+  function shareUrlForProfile(profile) {
+    var href = String((window.location && window.location.href) || "");
+    var base = href.split("#")[0].split("?")[0];
+    return base + searchWithProfile("", profile);
+  }
+
+  /* ---------------------------------------------------------
      8. 날짜 도우미
      --------------------------------------------------------- */
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -803,9 +893,17 @@
 
   /* ---------------- 프로필 ---------------- */
   function loadProfile() {
-    var p = readStore(K.profile, null);
-    if (p && typeof p === "object" && parseDate(p.due) !== null) return p;
-    return null;
+    return normalizeProfile(readStore(K.profile, null));
+  }
+
+  function loadInitialProfile() {
+    var fromUrl = null;
+    try { fromUrl = profileFromSearch(window.location.search || ""); } catch (e) { fromUrl = null; }
+    if (fromUrl) {
+      writeStore(K.profile, fromUrl);
+      return fromUrl;
+    }
+    return loadProfile();
   }
 
   function openProfile(open) {
@@ -878,8 +976,12 @@
       showProfileError("예정일이 1년 이상 지났어요. 날짜를 다시 확인해 주세요.");
       return;
     }
-    state.profile = { due: dueISO, source: dueModeOn ? "due" : "week", savedAt: new Date().toISOString() };
-    if (!writeStore(K.profile, state.profile)) toast("저장 공간을 사용할 수 없어 이번 화면에만 적용할게요");
+    var nextProfile = dueModeOn ? makeProfileDue(dueISO) : makeProfileLmp(isoOf(dueMs - 280 * DAY));
+    if (!nextProfile) { showProfileError("출산 예정일을 선택해 주세요."); return; }
+    state.profile = nextProfile;
+    var stored = writeStore(K.profile, state.profile);
+    syncProfileToUrl(state.profile);
+    if (!stored) toast("저장 공간을 쓸 수 없어 주소에 예정일을 담았어요");
     else toast("출산 예정일을 저장했어요");
     $("#profileError").hidden = true;
     renderAll();
@@ -891,9 +993,48 @@
     try { window.localStorage.removeItem(K.profile); } catch (e) { /* noop */ }
     state.profile = null;
     state.gest = null;
+    syncProfileToUrl(null);
     renderAll();
     openProfile(false);
     toast("예정일을 지웠어요");
+  }
+
+  function copyTextFallback(text) {
+    try {
+      var ta = document.createElement("textarea");
+      if (!ta || !document.body) return false;
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      if (typeof ta.select === "function") ta.select();
+      if (typeof ta.setSelectionRange === "function") ta.setSelectionRange(0, text.length);
+      var ok = typeof document.execCommand === "function" && document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyText(text) {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return copyTextFallback(text); });
+      }
+    } catch (e) { /* fallback */ }
+    return Promise.resolve(copyTextFallback(text));
+  }
+
+  function copyShareLink() {
+    if (!state.profile) { toast("먼저 출산 예정일을 입력해 주세요"); return; }
+    syncProfileToUrl(state.profile);
+    var url = shareUrlForProfile(state.profile);
+    copyText(url).then(function (ok) {
+      toast(ok ? "내 주수 링크를 복사했어요" : "복사하지 못했어요. 주소창의 링크를 복사해 주세요");
+    });
   }
 
   function initProfile() {
@@ -903,6 +1044,8 @@
     $("#modeDue").addEventListener("click", function () { setProfileMode("due"); });
     $("#modeWeek").addEventListener("click", function () { setProfileMode("week"); });
     $("#profileForm").addEventListener("submit", saveProfileFromForm);
+    var copyBtn = $("#copyShareLink");
+    if (copyBtn) copyBtn.addEventListener("click", copyShareLink);
     $("#emptySetupBtn").addEventListener("click", function () { openProfile(true); $("#profileCard").scrollIntoView({ behavior: "smooth", block: "start" }); });
     $("#hdrEdit").addEventListener("click", function () {
       setTab("week");
@@ -932,6 +1075,8 @@
   function updateProfileSummary() {
     var el = $("#profileSummary");
     var btn = $("#profileToggle");
+    var shareBtn = $("#copyShareLink");
+    if (shareBtn) shareBtn.hidden = !state.profile;
     if (!el) return;
     if (!state.profile || !state.gest) {
       el.textContent = "아직 입력하지 않았어요";
@@ -1491,7 +1636,10 @@
 
   function onStorage(e) {
     if (!e || !e.key) return;
-    if (e.key === K.profile) state.profile = loadProfile();
+    if (e.key === K.profile) {
+      state.profile = loadProfile();
+      syncProfileToUrl(state.profile);
+    }
     if (e.key === K.tasks) state.tasksDone = readStore(K.tasks, {});
     if (e.key === K.checks) state.checks = readStore(K.checks, {});
     renderAll();
@@ -1499,7 +1647,9 @@
 
   function boot() {
     applyBrand();
-    state.profile = loadProfile();
+    // 주소(URL)에 담긴 예정일을 먼저 읽고, 없으면 브라우저 저장소에서 읽습니다.
+    state.profile = loadInitialProfile();
+    if (state.profile) syncProfileToUrl(state.profile);
     state.tasksDone = readStore(K.tasks, {}) || {};
     state.checks = readStore(K.checks, {}) || {};
     state.today = todayUTC();
@@ -1555,6 +1705,12 @@
     safeUrl: safeUrl,
     parseDate: parseDate,
     isoOf: isoOf,
+    makeProfileDue: makeProfileDue,
+    makeProfileLmp: makeProfileLmp,
+    normalizeProfile: normalizeProfile,
+    profileFromSearch: profileFromSearch,
+    searchWithProfile: searchWithProfile,
+    shareUrlForProfile: shareUrlForProfile,
     fmtKo: fmtKo,
     fmtRange: fmtRange
   };

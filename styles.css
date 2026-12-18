@@ -227,6 +227,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 36px}
 .profile-head > div{min-width:0}
 .profile-summary{font-size:14.5px;font-weight:700;margin-top:2px;letter-spacing:-.02em}
 .profile-head .btn{flex:0 0 auto}
+.profile-share{margin-top:6px;padding:0;border:0;background:none;font-size:11.5px;font-weight:700;color:var(--sage-deep);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.profile-share:hover{color:var(--ink)}
 .profile-body{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .form-grid{display:grid;gap:12px;margin-top:12px;grid-template-columns:minmax(0,1fr);max-width:460px}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0;grid-column:1 / -1}
