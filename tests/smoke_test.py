@@ -253,6 +253,26 @@ TESTS = r"""
     b50: (C.BEST3.b50 || []).map(function(p){ return p.n; })
   };
 
+  /* ---- TOP 1 데이터 ---- */
+  var t1keys = Object.keys(C.TOP1 || {});
+  var badTop1 = [];
+  t1keys.forEach(function(k){
+    var p = C.TOP1[k];
+    if (!babyIds[k]) badTop1.push(k + ":unknown-item");
+    if (C.BEST3[k]) badTop1.push(k + ":dup-best3");
+    if (!p.n || !p.why) badTop1.push(k + ".text");
+    if (typeof p.price !== "number" || p.price <= 0) badTop1.push(k + ".price");
+    if (!/^https:\/\/link\.coupang\.com\/a\//.test(String(p.url || ""))) badTop1.push(k + ".url");
+  });
+  out.top1 = {
+    itemCount: t1keys.length,
+    bad: badTop1,
+    updatedAt: C.TOP1_META.updatedAt,
+    label: C.TOP1_META.label || "",
+    disclosure: C.TOP1_META.disclosure,
+    hasSamples: ["b09", "b02", "b120", "b143", "b146"].every(function(k){ return !!C.TOP1[k]; })
+  };
+
   /* ---- 준비물 체크: BEST 3 토글·고지 문구·tier 필터 렌더 ---- */
   document.querySelector("#chkTabBaby")._ev.click[0]();
   var htmlMax = __render["#chkList"] || "";
@@ -272,6 +292,10 @@ TESTS = r"""
     minDone: __render["#chkDone.text"] || "",
     minSub: __render["#chkSub.text"] || "",
     hasBestToggle: htmlMax.indexOf('data-best3="b50"') >= 0,
+    hasTop1Toggle: htmlMax.indexOf('data-top1="b09"') >= 0,
+    hasTop1Label: htmlMax.indexOf('쿠팡 판매량 1위') >= 0 && htmlMax.indexOf('(2026.12.21 기준)') >= 0,
+    top1Count: (htmlMax.match(/class="top1-toggle/g) || []).length,
+    top1Sponsored: htmlMax.indexOf('rel="noopener noreferrer sponsored"') >= 0,
     hasBestLabel: htmlMax.indexOf('쿠팡 판매량 TOP 3') >= 0 && htmlMax.indexOf('(2026.12.18 기준)') >= 0,
     bestCount: (htmlMax.match(/class="best3-toggle/g) || []).length,
     sponsored: htmlMax.indexOf('rel="noopener noreferrer sponsored"') >= 0 && htmlMax.indexOf('target="_blank"') >= 0,
@@ -283,7 +307,7 @@ TESTS = r"""
     minHasAllToggles: false
   };
   /* minimal 목록에도 best3 토글이 있어야 함(b50, b52 등) */
-  out.tierUi.minHasAllToggles = htmlMin.indexOf('data-best3="b50"') >= 0;
+  out.tierUi.minHasAllToggles = htmlMin.indexOf('data-best3="b50"') >= 0 && htmlMin.indexOf('data-top1="b09"') >= 0;
   tierClick("maximal");
   out.tierUi.maxDoneAfter = __render["#chkDone.text"] || "";
   return JSON.stringify(out);
@@ -565,6 +589,19 @@ def main():
         fail("b50 젖병 TOP 3 순서(베베그로우→닥터브라운→더블하트) 불일치: %r" % (b50n,))
 
     # tier 필터·BEST 3 렌더 검증
+    # TOP 1 데이터 검증
+    t1 = out["top1"]
+    if t1["bad"]:
+        fail("TOP 1 데이터 오류: %r" % (t1["bad"],))
+    if t1["itemCount"] != 96:
+        fail("TOP 1 품목 수(96) 불일치: %r" % (t1["itemCount"],))
+    if t1["disclosure"] != required_disclosure:
+        fail("TOP 1 고지 문구 불일치: %r" % (t1["disclosure"],))
+    if t1["updatedAt"] != "2026-12-21" or t1["label"] != "🏆 쿠팡 판매량 1위 (2026.12.21 기준)":
+        fail("TOP 1 메타 불일치: %r %r" % (t1["updatedAt"], t1["label"]))
+    if not t1["hasSamples"]:
+        fail("TOP 1 샘플 항목 누락")
+
     tu = out["tierUi"]
     if tu["maxRows"] != 117:
         fail("맥시멀 목록 행 수: %r" % (tu["maxRows"],))
@@ -576,13 +613,15 @@ def main():
         fail("미니멀 부제 오류: %r" % (tu["minSub"],))
     if ("0 / 117") not in tu["maxDoneAfter"]:
         fail("맥시멀 복귀 후 진행률 오류: %r" % (tu["maxDoneAfter"],))
-    for k in ("hasBestToggle", "hasBestLabel", "sponsored", "hasCoupangLink", "hasDisclosure", "noEssentialBadge", "noOptionWord", "tierChips", "minHasAllToggles"):
+    for k in ("hasBestToggle", "hasBestLabel", "hasTop1Toggle", "hasTop1Label", "top1Sponsored", "sponsored", "hasCoupangLink", "hasDisclosure", "noEssentialBadge", "noOptionWord", "tierChips", "minHasAllToggles"):
         if not tu[k]:
             fail("tier/BEST3 렌더 검증 실패: %s (%r)" % (k, tu))
     if tu["bestCount"] != b3["itemCount"]:
         fail("BEST 3 토글 개수 불일치: %r vs %r" % (tu["bestCount"], b3["itemCount"]))
+    if tu["top1Count"] != t1["itemCount"]:
+        fail("TOP 1 토글 개수 불일치: %r vs %r" % (tu["top1Count"], t1["itemCount"]))
 
-    print("OK — app.js 실행, 핵심 계산, 데이터 무결성, 초기 렌더, events.json, URL 파라미터, tier 필터, BEST 3 확인")
+    print("OK — app.js 실행, 핵심 계산, 데이터 무결성, 초기 렌더, events.json, URL 파라미터, tier 필터, BEST 3, TOP 1 확인")
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 
