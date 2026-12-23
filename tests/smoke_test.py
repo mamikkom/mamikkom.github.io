@@ -184,7 +184,7 @@ TESTS = r"""
       if (!f.key || !C.FRUIT_ART[f.key] || !f.title || !f.len || !f.wt || !f.cmpText || !svg ||
           f.cmpText.indexOf("undefined") >= 0 || f.cmpText.indexOf("NaN") >= 0 ||
           f.title.indexOf("undefined") >= 0 || svg.indexOf("undefined") >= 0 ||
-          f.title.slice(-6) !== "만 해졌어요") bad.push(w);
+          f.title.slice(-6) !== "만큼 컸어요") bad.push(w);
       weeks.push({ w: w, key: f.key, title: f.title, len: f.len, wt: f.wt, cmp: f.cmpText, kind: f.cmpKind });
     }
     var seen = {};
@@ -977,7 +977,7 @@ def main():
     hero17 = {
         "heroWeek": "17", "heroUnit": "주", "heroDay": "6일차",
         "heroStage": "임신 중기", "heroDday": "D-155", "heroPct": "45%", "heroDays": "125",
-        "fruitName": "서양배만 해졌어요", "fruitSize": "약 14cm", "fruitWeight": "약 180g",
+        "fruitName": "서양배만큼 컸어요", "fruitSize": "약 14cm", "fruitWeight": "약 180g",
         "sizeCompare": "신용카드(8.6cm)의 1.6배"
     }
     for k, want in hero17.items():
@@ -1001,10 +1001,10 @@ def main():
     if ha["parse"] != [14, 9.5, 0.1, 51]:
         fail("태아 길이 파싱: %r" % (ha["parse"],))
     f17 = ha["f17"]
-    if (f17["key"], f17["title"], f17["len"], f17["wt"], f17["cmpText"]) != ("pear", "서양배만 해졌어요", "약 14cm", "약 180g", "신용카드(8.6cm)의 1.6배"):
+    if (f17["key"], f17["title"], f17["len"], f17["wt"], f17["cmpText"]) != ("pear", "서양배만큼 컸어요", "약 14cm", "약 180g", "신용카드(8.6cm)의 1.6배"):
         fail("17주 과일 데이터: %r" % (f17,))
     f32 = ha["f32"]
-    if (f32["key"], f32["title"], f32["len"], f32["wt"], f32["cmpText"]) != ("celery", "셀러리 다발만 해졌어요", "약 42cm", "약 1.7kg", "2L 생수병(31cm)의 1.4배"):
+    if (f32["key"], f32["title"], f32["len"], f32["wt"], f32["cmpText"]) != ("celery", "셀러리 다발만큼 컸어요", "약 42cm", "약 1.7kg", "2L 생수병(31cm)의 1.4배"):
         fail("32주 과일 데이터: %r" % (f32,))
     if ha["f4"]["key"] != "seed" or ha["f8"]["key"] != "raspberry" or ha["f12"]["key"] != "lime" or ha["f24"]["key"] != "corn" or ha["f40"]["key"] != "pumpkin":
         fail("구간별 대표 SVG 매핑 오류: %r" % ([(x["w"], x["key"]) for x in ha["weeks"] if x["w"] in (4, 8, 12, 24, 40)],))
@@ -1030,7 +1030,7 @@ def main():
     })"""))
     if h5["stage"] != "임신 초기" or h5["stageHidden"]:
         fail("5주 단계 pill: %r" % (h5,))
-    if (h5["name"], h5["len"], h5["wt"], h5["cmp"]) != ("참깨만 해졌어요", "약 0.3cm", "1g 미만", "쌀알·콩알만 한 크기"):
+    if (h5["name"], h5["len"], h5["wt"], h5["cmp"]) != ("참깨만큼 컸어요", "약 0.3cm", "1g 미만", "쌀알·콩알만 한 크기"):
         fail("5주 히어로 과일 표시: %r" % (h5,))
     if "<svg" not in h5["icon"] or "#efd6a6" not in h5["icon"]:
         fail("5주 씨앗 SVG 누락")
@@ -1056,7 +1056,7 @@ def main():
     """))
     if h32["week"] != "32" or h32["day"] != "0일차" or h32["stage"] != "임신 후기":
         fail("32주 히어로 주수·단계: %r" % (h32,))
-    if h32["name"] != "셀러리 다발만 해졌어요" or h32["cmp"] != "2L 생수병(31cm)의 1.4배":
+    if h32["name"] != "셀러리 다발만큼 컸어요" or h32["cmp"] != "2L 생수병(31cm)의 1.4배":
         fail("32주 히어로 과일·비교: %r" % (h32,))
     if "#b9dd8a" not in h32["icon"] or "#b9dd8a" in w17["fruitIcon"]:
         fail("32주 셀러리 SVG가 17주 서양배와 구분되지 않음")
