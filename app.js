@@ -1166,7 +1166,7 @@
     return {
       fruit: wd.fruit,
       key: key,
-      title: name + "만 해졌어요",
+      title: name + "만큼 컸어요",
       len: withApprox(wd.len),
       wt: withApprox(wd.wt),
       lenCm: cm,
