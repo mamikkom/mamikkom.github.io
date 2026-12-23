@@ -79,6 +79,257 @@
   };
 
   /* ---------------------------------------------------------
+     1-b. 히어로 아기 크기 일러스트 — 인라인 SVG (공통 톤)
+        viewBox 0 0 100 100 · 그림자(#12947e 12%) · 볼터치(#f7a8b8) · 잎(#7cc47f)
+        "배" 등 화면에 쓰는 이름은 FRUIT_DISPLAY_NAME으로 다듬습니다.
+     --------------------------------------------------------- */
+  var FRUIT_ART = {
+    seed: '<ellipse cx="50" cy="88" rx="22" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M50 26c13 9 21 24 14 37-6 12-23 13-31 3-9-11-2-28 11-39 2-2 4-3 6-1z" fill="#efd6a6"/>' +
+      '<path d="M50 26c13 9 21 24 14 37-4 9-16 12-25 8 11-9 13-26 10-45z" fill="#f8e9cd" opacity=".85"/>' +
+      '<ellipse cx="39" cy="58" rx="6" ry="9" fill="#f8e9cd" opacity=".55"/>' +
+      '<path d="M53 27c1-8 6-14 13-16-1 9-5 15-13 16z" fill="#7cc47f"/>' +
+      '<path d="M53 27c1-8 6-14 13-16" fill="none" stroke="#4f9e5c" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<ellipse cx="40" cy="66" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".85"/>' +
+      '<ellipse cx="59" cy="64" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".85"/>',
+    bean: '<ellipse cx="50" cy="88" rx="24" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M30 40c10-14 34-16 44 0 8 13 4 32-8 40-12 8-28 5-34-6-4-7-3-13 3-17-5-6-7-11-5-17z" fill="#d9a066"/>' +
+      '<path d="M34 42c8-10 24-13 34-4-12-1-23 3-30 12-3-3-5-5-4-8z" fill="#ecc38f" opacity=".8"/>' +
+      '<ellipse cx="47" cy="62" rx="6" ry="9" fill="#b9804c" opacity=".35"/>' +
+      '<path d="M56 28c3-8 10-12 18-11-2 8-8 13-18 11z" fill="#7cc47f"/>' +
+      '<path d="M56 28c3-8 10-12 18-11" fill="none" stroke="#4f9e5c" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<ellipse cx="38" cy="62" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".8"/>' +
+      '<ellipse cx="62" cy="64" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".8"/>',
+    blueberry: '<ellipse cx="50" cy="88" rx="28" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<circle cx="36" cy="50" r="16" fill="#7d90e8"/>' +
+      '<circle cx="64" cy="48" r="15" fill="#6c80dc"/>' +
+      '<circle cx="50" cy="64" r="18" fill="#5f73d2"/>' +
+      '<ellipse cx="43" cy="56" rx="5" ry="7" fill="#fff" opacity=".25"/>' +
+      '<path d="M44 55l2-4 4 3 4-3 2 4" fill="none" stroke="#3d4fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>' +
+      '<path d="M54 36c3-9 11-13 18-12-1 9-8 14-18 12z" fill="#7cc47f"/>' +
+      '<path d="M54 36c3-9 11-13 18-12" fill="none" stroke="#4f9e5c" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<ellipse cx="42" cy="70" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/>' +
+      '<ellipse cx="58" cy="70" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/>',
+    raspberry: '<ellipse cx="50" cy="88" rx="26" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M50 86c-14 0-24-10-24-24 0-12 10-22 24-22s24 10 24 22c0 14-10 24-24 24z" fill="#e8607e"/>' +
+      '<circle cx="38" cy="46" r="8" fill="#f2829a"/><circle cx="50" cy="42" r="8" fill="#f2829a"/><circle cx="62" cy="46" r="8" fill="#f2829a"/>' +
+      '<circle cx="32" cy="58" r="7" fill="#ef7790"/><circle cx="68" cy="58" r="7" fill="#ef7790"/>' +
+      '<circle cx="40" cy="68" r="7" fill="#e25b7b"/><circle cx="60" cy="68" r="7" fill="#e25b7b"/>' +
+      '<circle cx="50" cy="76" r="7" fill="#dd5273"/>' +
+      '<ellipse cx="43" cy="50" rx="4" ry="5" fill="#fff" opacity=".25"/>' +
+      '<path d="M50 42V28" stroke="#4f9e5c" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<path d="M50 34c-5-6-11-8-17-6 4 6 10 8 17 6z" fill="#7cc47f"/>' +
+      '<path d="M50 34c5-6 11-8 17-6-4 6-10 8-17 6z" fill="#7cc47f"/>' +
+      '<ellipse cx="42" cy="70" rx="4" ry="2.5" fill="#f7a8b8" opacity=".7"/>' +
+      '<ellipse cx="58" cy="70" rx="4" ry="2.5" fill="#f7a8b8" opacity=".7"/>',
+    grape: '<ellipse cx="50" cy="88" rx="22" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M50 30V18" stroke="#9c6b46" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M51 26c4-8 12-11 19-9-2 8-9 12-19 9z" fill="#7cc47f"/>' +
+      '<circle cx="40" cy="40" r="11" fill="#a27ad6"/><circle cx="60" cy="40" r="11" fill="#9470cc"/>' +
+      '<circle cx="50" cy="52" r="11" fill="#9d76d2"/><circle cx="36" cy="56" r="10" fill="#9470cc"/><circle cx="64" cy="56" r="10" fill="#8a66c4"/>' +
+      '<circle cx="44" cy="68" r="11" fill="#9d76d2"/><circle cx="58" cy="68" r="11" fill="#9470cc"/><circle cx="50" cy="80" r="9" fill="#8a66c4"/>' +
+      '<ellipse cx="42" cy="46" rx="4" ry="5" fill="#fff" opacity=".25"/>' +
+      '<ellipse cx="44" cy="77" rx="4" ry="2.4" fill="#f7a8b8" opacity=".8"/><ellipse cx="57" cy="77" rx="4" ry="2.4" fill="#f7a8b8" opacity=".8"/>',
+    kumquat: '<ellipse cx="50" cy="86" rx="22" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<ellipse cx="50" cy="58" rx="25" ry="20" fill="#f7a83f"/>' +
+      '<ellipse cx="41" cy="49" rx="10" ry="6" fill="#ffcd7d" opacity=".85"/>' +
+      '<path d="M50 38V28" stroke="#9c6b46" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M51 30c4-7 11-10 18-8-2 7-9 11-18 8z" fill="#7cc47f"/>' +
+      '<ellipse cx="39" cy="64" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".85"/><ellipse cx="61" cy="64" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".85"/>',
+    fig: '<ellipse cx="50" cy="88" rx="24" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M50 24c13 0 24 14 24 31 0 16-10 27-24 27S26 71 26 55c0-17 11-31 24-31z" fill="#8f5cae"/>' +
+      '<path d="M50 40c9 0 16 8 16 18 0 9-7 16-16 16s-16-7-16-16c0-10 7-18 16-18z" fill="#c79ad8" opacity=".75"/>' +
+      '<path d="M50 24V14" stroke="#9c6b46" stroke-width="3.5" stroke-linecap="round"/>' +
+      '<path d="M51 20c4-7 11-9 17-7-2 7-8 10-17 7z" fill="#7cc47f"/>' +
+      '<ellipse cx="41" cy="48" rx="4" ry="5" fill="#fff" opacity=".25"/>' +
+      '<ellipse cx="43" cy="68" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/><ellipse cx="57" cy="68" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/>',
+    lime: '<ellipse cx="50" cy="88" rx="26" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<circle cx="50" cy="56" r="26" fill="#8ccf52"/>' +
+      '<circle cx="50" cy="56" r="26" fill="none" stroke="#74b93f" stroke-width="1.5"/>' +
+      '<ellipse cx="41" cy="45" rx="10" ry="6" fill="#c9ec9d" opacity=".85"/>' +
+      '<path d="M50 30V20" stroke="#9c6b46" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M51 24c4-7 11-10 18-8-2 7-9 11-18 8z" fill="#5fae4b"/>' +
+      '<ellipse cx="38" cy="63" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".85"/><ellipse cx="62" cy="63" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".85"/>',
+    pea: '<ellipse cx="50" cy="88" rx="28" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<g transform="rotate(-12 50 62)">' +
+        '<ellipse cx="50" cy="62" rx="34" ry="16" fill="#6fb455"/>' +
+        '<ellipse cx="50" cy="60" rx="30" ry="11" fill="#8fcc72"/>' +
+        '<circle cx="34" cy="59" r="9" fill="#c9ed9b"/><circle cx="50" cy="57" r="10" fill="#d6f2ad"/><circle cx="66" cy="59" r="9" fill="#c9ed9b"/>' +
+        '<ellipse cx="44" cy="54" rx="4" ry="2.6" fill="#fff" opacity=".45"/>' +
+      '</g>' +
+      '<path d="M24 48c-1-6 1-10 5-13" stroke="#4f9e5c" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+      '<path d="M28 40c4-7 11-10 18-8-2 7-9 11-18 8z" fill="#7cc47f"/>' +
+      '<ellipse cx="42" cy="72" rx="4" ry="2.4" fill="#f7a8b8" opacity=".75"/><ellipse cx="58" cy="72" rx="4" ry="2.4" fill="#f7a8b8" opacity=".75"/>',
+    lemon: '<ellipse cx="50" cy="88" rx="28" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M18 58c0-3 4-4 6-5 4-13 14-21 26-21s22 8 26 21c2 1 6 2 6 5s-4 4-6 5c-4 13-14 21-26 21s-22-8-26-21c-2-1-6-2-6-5z" fill="#f7d64d" stroke="#e7c23a" stroke-width="1.5"/>' +
+      '<ellipse cx="40" cy="46" rx="10" ry="6" fill="#fdf0a8" opacity=".9"/>' +
+      '<path d="M51 33V24" stroke="#9c6b46" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M51 30c4-7 11-10 18-8-2 7-9 11-18 8z" fill="#7cc47f"/>' +
+      '<ellipse cx="38" cy="64" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".85"/><ellipse cx="62" cy="64" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".85"/>',
+    apple: '<ellipse cx="50" cy="88" rx="26" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M50 34c-6-5-14-6-20-2-9 7-11 24-4 36 5 9 13 14 20 10 3-2 5-2 8 0 7 4 15-1 20-10 7-12 5-29-4-36-6-4-14-3-20 2z" fill="#f2696b"/>' +
+      '<ellipse cx="38" cy="48" rx="7" ry="10" fill="#fff" opacity=".28"/>' +
+      '<path d="M50 33c0-6 2-10 5-13" stroke="#9c6b46" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M52 26c4-7 11-10 18-8-2 7-9 11-18 8z" fill="#7cc47f"/>' +
+      '<ellipse cx="36" cy="64" rx="5" ry="3" fill="#f7a8b8" opacity=".85"/><ellipse cx="64" cy="64" rx="5" ry="3" fill="#f7a8b8" opacity=".85"/>',
+    avocado: '<ellipse cx="50" cy="88" rx="24" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M50 22c13 0 25 13 26 31 1 18-9 29-26 29S24 71 25 53c1-18 12-31 25-31z" fill="#6fa84a"/>' +
+      '<path d="M50 31c9 0 17 9 18 22 1 13-7 21-18 21s-19-8-18-21c1-13 9-22 18-22z" fill="#d7ea9f"/>' +
+      '<circle cx="50" cy="61" r="11" fill="#94603c"/>' +
+      '<ellipse cx="46" cy="57" rx="4" ry="3" fill="#b9805a" opacity=".8"/>' +
+      '<path d="M50 22V12" stroke="#9c6b46" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M51 18c4-7 11-9 17-7-2 7-8 10-17 7z" fill="#7cc47f"/>' +
+      '<ellipse cx="34" cy="66" rx="4" ry="2.6" fill="#f7a8b8" opacity=".8"/><ellipse cx="66" cy="66" rx="4" ry="2.6" fill="#f7a8b8" opacity=".8"/>',
+    pear: '<ellipse cx="50" cy="88" rx="26" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M50 23c9 0 15 8 15 17 0 5-2 9 1 14 5 9 8 18 4 26-3 7-11 12-20 12s-17-5-20-12c-4-8-1-17 4-26 3-5 1-9 1-14 0-9 6-17 15-17z" fill="#cfe46f" stroke="#b3d15c" stroke-width="1.5"/>' +
+      '<ellipse cx="44" cy="36" rx="5" ry="7" fill="#eef6b8" opacity=".85"/>' +
+      '<ellipse cx="38" cy="60" rx="6" ry="9" fill="#eef6b8" opacity=".6"/>' +
+      '<path d="M50 24c0-6 2-10 5-13" stroke="#9c6b46" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<path d="M54 15c6-6 14-8 21-6-2 8-9 13-17 12-2 0-3-3-4-6z" fill="#3e9b6e"/>' +
+      '<ellipse cx="38" cy="72" rx="5.5" ry="3.5" fill="#f7a8b8" opacity=".9"/><ellipse cx="62" cy="72" rx="5.5" ry="3.5" fill="#f7a8b8" opacity=".9"/>',
+    bellpepper: '<ellipse cx="50" cy="88" rx="26" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M50 34c8-4 19-2 23 6 6 10 6 26-2 36-6 8-15 8-21 4-6 4-15 4-21-4-8-10-8-26-2-36 4-8 15-10 23-6z" fill="#6bbf68"/>' +
+      '<path d="M50 40v34" stroke="#4ea65a" stroke-width="2" opacity=".55"/>' +
+      '<path d="M38 40c-4 10-4 24 0 34M62 40c4 10 4 24 0 34" stroke="#4ea65a" stroke-width="1.8" fill="none" opacity=".45"/>' +
+      '<ellipse cx="40" cy="50" rx="5" ry="8" fill="#fff" opacity=".28"/>' +
+      '<path d="M50 34c0-6 2-10 5-13" stroke="#4f9e5c" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+      '<ellipse cx="38" cy="68" rx="5" ry="3" fill="#f7a8b8" opacity=".85"/><ellipse cx="62" cy="68" rx="5" ry="3" fill="#f7a8b8" opacity=".85"/>',
+    mango: '<ellipse cx="50" cy="88" rx="26" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M27 52c0-17 14-29 31-27 15 2 23 14 21 29-2 18-15 32-31 30-12-2-21-16-21-32z" fill="#f9b84c"/>' +
+      '<path d="M57 27c10 3 17 12 16 24-9 2-18-3-22-12-2-5-1-9 6-12z" fill="#f08a52" opacity=".85"/>' +
+      '<ellipse cx="40" cy="46" rx="6" ry="9" fill="#fff" opacity=".3"/>' +
+      '<path d="M56 28c1-6 4-10 9-13" stroke="#9c6b46" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M60 22c4-7 11-10 18-8-2 7-9 11-18 8z" fill="#7cc47f"/>' +
+      '<ellipse cx="40" cy="66" rx="5" ry="3" fill="#f7a8b8" opacity=".85"/><ellipse cx="60" cy="68" rx="5" ry="3" fill="#f7a8b8" opacity=".85"/>',
+    banana: '<ellipse cx="50" cy="88" rx="28" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M22 34c1 22 14 40 36 45 11 2 20-2 25-9-12 4-27-1-37-12-6-7-10-15-12-25-4-2-9-2-12 1z" fill="#f8d84e" stroke="#e6c13b" stroke-width="1.5"/>' +
+      '<path d="M30 44c4 13 14 24 28 29" stroke="#fff" stroke-width="3" opacity=".4" fill="none" stroke-linecap="round"/>' +
+      '<path d="M22 34c0-5 2-9 5-12" stroke="#9c6b46" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+      '<ellipse cx="44" cy="66" rx="4" ry="2.4" fill="#f7a8b8" opacity=".8"/><ellipse cx="56" cy="72" rx="4" ry="2.4" fill="#f7a8b8" opacity=".8"/>',
+    carrot: '<ellipse cx="50" cy="88" rx="18" ry="4" fill="#12947e" opacity=".12"/>' +
+      '<path d="M50 88c-10-5-24-27-22-47 1-8 8-12 22-12s21 4 22 12c2 20-12 42-22 47z" fill="#f58a3c"/>' +
+      '<path d="M38 42c-1 14 4 28 12 40-8-6-16-24-16-40z" fill="#ffb072" opacity=".8"/>' +
+      '<path d="M50 30c-2-8-7-13-13-15 2 8 5 13 10 17zM50 30c2-8 7-13 13-15-2 8-5 13-10 17zM50 30c0-8 1-14 0-20-4 7-4 13 0 20z" fill="#7cc47f"/>' +
+      '<path d="M40 56h6M44 66h5" stroke="#d9722a" stroke-width="2" stroke-linecap="round" opacity=".6"/>' +
+      '<ellipse cx="42" cy="48" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".8"/><ellipse cx="58" cy="48" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".8"/>',
+    papaya: '<ellipse cx="50" cy="88" rx="26" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<circle cx="50" cy="57" r="29" fill="#8fc35c"/>' +
+      '<circle cx="50" cy="57" r="23" fill="#f7b45a"/>' +
+      '<circle cx="50" cy="58" r="12" fill="#f59c3f" opacity=".55"/>' +
+      '<circle cx="46" cy="53" r="2" fill="#5b4636"/><circle cx="54" cy="53" r="2" fill="#5b4636"/><circle cx="43" cy="60" r="2" fill="#5b4636"/><circle cx="50" cy="58" r="2" fill="#5b4636"/><circle cx="57" cy="60" r="2" fill="#5b4636"/><circle cx="47" cy="64" r="2" fill="#5b4636"/><circle cx="54" cy="64" r="2" fill="#5b4636"/>' +
+      '<path d="M50 28c2-6 6-10 12-12-1 6-5 11-12 12z" fill="#7cc47f"/>' +
+      '<ellipse cx="37" cy="68" rx="4" ry="2.5" fill="#f7a8b8" opacity=".85"/><ellipse cx="63" cy="68" rx="4" ry="2.5" fill="#f7a8b8" opacity=".85"/>',
+    grapefruit: '<ellipse cx="50" cy="88" rx="27" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<circle cx="50" cy="57" r="27" fill="#f5836b"/>' +
+      '<ellipse cx="40" cy="46" rx="10" ry="6" fill="#ffb59e" opacity=".8"/>' +
+      '<path d="M50 30V20" stroke="#9c6b46" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M51 25c4-7 11-10 18-8-2 7-9 11-18 8z" fill="#7cc47f"/>' +
+      '<ellipse cx="38" cy="64" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".8"/><ellipse cx="62" cy="64" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".8"/>',
+    corn: '<ellipse cx="50" cy="88" rx="22" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M33 46c-8 8-12 20-10 30 8-4 14-12 16-22zM67 46c8 8 12 20 10 30-8-4-14-12-16-22z" fill="#7cc47f"/>' +
+      '<ellipse cx="50" cy="55" rx="20" ry="31" fill="#f7d94c"/>' +
+      '<path d="M50 25v60M41 29c-4 16-4 36 0 52M59 29c4 16 4 36 0 52" stroke="#e4bf35" stroke-width="1.6" fill="none"/>' +
+      '<path d="M31 44h38M30 56h40M32 68h36" stroke="#e4bf35" stroke-width="1.6"/>' +
+      '<ellipse cx="40" cy="42" rx="4" ry="7" fill="#fff" opacity=".3"/>' +
+      '<ellipse cx="42" cy="68" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/><ellipse cx="58" cy="68" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/>',
+    cauliflower: '<ellipse cx="50" cy="88" rx="26" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M27 66c8 10 16 16 23 16s15-6 23-16c-8 4-15 2-23 0-8 2-15 4-23 0z" fill="#7cc47f"/>' +
+      '<circle cx="36" cy="46" r="15" fill="#f4f1e3"/><circle cx="64" cy="46" r="15" fill="#f4f1e3"/><circle cx="50" cy="38" r="16" fill="#f8f5ea"/>' +
+      '<circle cx="45" cy="58" r="16" fill="#f1edd9"/><circle cx="61" cy="58" r="15" fill="#f4f1e3"/>' +
+      '<path d="M50 76v8" stroke="#7cc47f" stroke-width="5" stroke-linecap="round"/>' +
+      '<ellipse cx="42" cy="66" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/><ellipse cx="59" cy="66" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/>',
+    lettuce: '<ellipse cx="50" cy="88" rx="26" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<circle cx="34" cy="54" r="15" fill="#9bd06e"/><circle cx="66" cy="54" r="15" fill="#8bc762"/>' +
+      '<circle cx="50" cy="40" r="16" fill="#a8d97c"/><circle cx="50" cy="62" r="18" fill="#96cf6b"/>' +
+      '<path d="M50 46c-8 4-12 12-10 22M50 46c8 4 12 12 10 22" stroke="#76b550" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>' +
+      '<ellipse cx="40" cy="44" rx="5" ry="7" fill="#fff" opacity=".25"/>' +
+      '<ellipse cx="41" cy="70" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/><ellipse cx="59" cy="70" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/>',
+    cabbage: '<ellipse cx="50" cy="88" rx="27" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<circle cx="50" cy="56" r="28" fill="#a9d47c"/>' +
+      '<path d="M50 28c-14 8-20 22-14 38M50 28c14 8 20 22 14 38M50 28v52M35 40c-4 8-5 18-2 28M65 40c4 8 5 18 2 28" stroke="#85ba5e" stroke-width="1.8" fill="none" opacity=".7"/>' +
+      '<ellipse cx="40" cy="44" rx="7" ry="5" fill="#fff" opacity=".25"/>' +
+      '<path d="M50 28V18" stroke="#9c6b46" stroke-width="3" stroke-linecap="round"/>' +
+      '<ellipse cx="40" cy="66" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/><ellipse cx="60" cy="66" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/>',
+    eggplant: '<ellipse cx="50" cy="88" rx="26" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M64 32c10 5 15 17 11 31-4 16-17 25-29 21-10-4-15-16-11-28 4-14 17-27 29-24z" fill="#7b5bb8"/>' +
+      '<path d="M66 34c-1-7 1-13 6-17 1 5 0 9-2 12 5-1 10 1 13 4-6 3-12 3-17 1z" fill="#6fbf73"/>' +
+      '<path d="M66 34c0-6 1-10 4-14" stroke="#9c6b46" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+      '<ellipse cx="45" cy="52" rx="7" ry="12" fill="#fff" opacity=".25" transform="rotate(24 45 52)"/>' +
+      '<ellipse cx="42" cy="70" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".85"/><ellipse cx="60" cy="70" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".85"/>',
+    pumpkin: '<ellipse cx="50" cy="88" rx="30" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<ellipse cx="50" cy="61" rx="30" ry="23" fill="#f0993f"/>' +
+      '<ellipse cx="50" cy="61" rx="19" ry="23" fill="#f6ab55" opacity=".55"/>' +
+      '<path d="M31 61c0-13 8-23 19-23s19 10 19 23-8 23-19 23-19-10-19-23z" fill="none" stroke="#dd842c" stroke-width="1.6" opacity=".55"/>' +
+      '<path d="M50 39c0-6 2-10 5-13" stroke="#5c9a52" stroke-width="5" stroke-linecap="round" fill="none"/>' +
+      '<path d="M54 29c4-6 11-9 17-7-2 7-8 10-17 7z" fill="#7cc47f"/>' +
+      '<ellipse cx="40" cy="52" rx="5" ry="8" fill="#fff" opacity=".28"/>' +
+      '<ellipse cx="39" cy="68" rx="5" ry="3" fill="#f7a8b8" opacity=".85"/><ellipse cx="61" cy="68" rx="5" ry="3" fill="#f7a8b8" opacity=".85"/>',
+    coconut: '<ellipse cx="50" cy="88" rx="27" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<circle cx="50" cy="58" r="27" fill="#a9744c"/>' +
+      '<circle cx="50" cy="58" r="27" fill="none" stroke="#8a5b3a" stroke-width="1.5"/>' +
+      '<circle cx="42" cy="46" r="2.5" fill="#7a4f31"/><circle cx="56" cy="44" r="2.5" fill="#7a4f31"/><circle cx="50" cy="54" r="2.8" fill="#7a4f31"/>' +
+      '<ellipse cx="39" cy="60" rx="7" ry="10" fill="#fff" opacity=".22"/>' +
+      '<path d="M50 31c2-7 7-12 14-14-1 7-5 13-12 15z" fill="#7cc47f"/>' +
+      '<ellipse cx="40" cy="68" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".8"/><ellipse cx="60" cy="68" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".8"/>',
+    celery: '<ellipse cx="50" cy="88" rx="26" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<rect x="30" y="42" width="12" height="46" rx="6" fill="#a9d47c"/>' +
+      '<rect x="58" y="42" width="12" height="46" rx="6" fill="#a9d47c"/>' +
+      '<rect x="44" y="36" width="12" height="52" rx="6" fill="#b9dd8a"/>' +
+      '<path d="M36 42c-5-5-8-11-8-17 6 2 11 7 13 14zM64 42c5-5 8-11 8-17-6 2-11 7-13 14zM50 36c0-7 3-13 8-17-1 7-3 13-8 17z" fill="#6fbf73"/>' +
+      '<path d="M50 52v30M36 56v26M64 56v26" stroke="#8cc35f" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>' +
+      '<ellipse cx="46" cy="70" rx="4" ry="2.5" fill="#f7a8b8" opacity=".85"/><ellipse cx="55" cy="70" rx="4" ry="2.5" fill="#f7a8b8" opacity=".85"/>',
+    pineapple: '<ellipse cx="50" cy="88" rx="24" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M50 30c-4-8-9-12-15-14 2 6 5 11 10 15-6-3-12-4-17-2 4 4 9 6 13 7-4 1-8 3-10 7 7 1 13-1 19-6 6 5 12 7 19 6-2-4-6-6-10-7 4-1 9-3 13-7-5-2-11-1-17 2 5-4 8-9 10-15-6 2-11 6-15 14z" fill="#6fbf73"/>' +
+      '<ellipse cx="50" cy="58" rx="21" ry="28" fill="#f4c84a"/>' +
+      '<path d="M32 48l36 24M68 48L32 72M36 38l28 20M64 38L36 58M40 76l20-14M60 76L40 62" stroke="#d9a92e" stroke-width="1.5" opacity=".6"/>' +
+      '<ellipse cx="40" cy="46" rx="4" ry="9" fill="#fff" opacity=".28"/>' +
+      '<ellipse cx="42" cy="70" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/><ellipse cx="58" cy="70" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/>',
+    melon: '<ellipse cx="50" cy="88" rx="28" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<circle cx="50" cy="57" r="28" fill="#d9e88a"/>' +
+      '<path d="M36 33c-7 14-7 34 0 48M50 29v56M64 33c7 14 7 34 0 48M42 31c-4 15-4 36 0 52M58 31c4 15 4 36 0 52" stroke="#fff" stroke-width="1.6" fill="none" opacity=".65"/>' +
+      '<ellipse cx="40" cy="45" rx="8" ry="5" fill="#fff" opacity=".35"/>' +
+      '<path d="M50 29V19" stroke="#9c6b46" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M51 24c4-7 11-10 18-8-2 7-9 11-18 8z" fill="#7cc47f"/>' +
+      '<ellipse cx="38" cy="64" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".75"/><ellipse cx="62" cy="64" rx="4.5" ry="2.8" fill="#f7a8b8" opacity=".75"/>',
+    greenonion: '<ellipse cx="50" cy="88" rx="22" ry="4.5" fill="#12947e" opacity=".12"/>' +
+      '<path d="M42 68c-3-16-3-32 1-46M50 66V20M58 68c3-16 3-32-1-46" stroke="#8fc35c" stroke-width="8" stroke-linecap="round" fill="none"/>' +
+      '<path d="M42 68c-3-16-3-32 1-46M50 66V20M58 68c3-16 3-32-1-46" stroke="#7cc47f" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>' +
+      '<ellipse cx="50" cy="74" rx="19" ry="14" fill="#f6f7ee"/>' +
+      '<ellipse cx="50" cy="74" rx="19" ry="14" fill="none" stroke="#d9dfc6" stroke-width="1.5"/>' +
+      '<path d="M44 66v4M56 66v4" stroke="#d9dfc6" stroke-width="2" stroke-linecap="round"/>' +
+      '<ellipse cx="42" cy="79" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/><ellipse cx="58" cy="79" rx="4.5" ry="2.6" fill="#f7a8b8" opacity=".85"/>',
+    watermelon: '<ellipse cx="50" cy="88" rx="27" ry="5" fill="#12947e" opacity=".12"/>' +
+      '<circle cx="50" cy="58" r="28" fill="#4fa863"/>' +
+      '<path d="M36 34c-6 14-6 34 0 48M50 30v56M64 34c6 14 6 34 0 48" stroke="#2e7d4a" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"/>' +
+      '<path d="M50 30c0-5 0-9-2-13" stroke="#9c6b46" stroke-width="3.5" stroke-linecap="round" fill="none"/>' +
+      '<ellipse cx="42" cy="46" rx="7" ry="5" fill="#fff" opacity=".25"/>' +
+      '<ellipse cx="38" cy="64" rx="5" ry="3" fill="#f7a8b8" opacity=".8"/><ellipse cx="62" cy="64" rx="5" ry="3" fill="#f7a8b8" opacity=".8"/>'
+  };
+
+  /* 주수별 과일 이름 → 일러스트 키 */
+  var FRUIT_ART_KEY = {
+    "양귀비씨": "seed", "참깨": "seed", "렌틸콩": "bean", "블루베리": "blueberry", "라즈베리": "raspberry",
+    "포도알": "grape", "금귤": "kumquat", "무화과": "fig", "라임": "lime", "완두콩": "pea",
+    "레몬": "lemon", "사과": "apple", "아보카도": "avocado", "배": "pear", "피망": "bellpepper",
+    "망고": "mango", "바나나": "banana", "당근": "carrot", "파파야": "papaya", "자몽": "grapefruit",
+    "옥수수": "corn", "콜리플라워": "cauliflower", "상추 한 통": "lettuce", "양배추": "cabbage", "가지": "eggplant",
+    "단호박": "pumpkin", "양상추": "lettuce", "코코넛": "coconut", "셀러리 다발": "celery", "파인애플": "pineapple",
+    "멜론": "melon", "꿀멜론": "melon", "로메인": "lettuce", "근대 한 단": "lettuce", "대파 다발": "greenonion",
+    "수박": "watermelon", "작은 호박": "pumpkin"
+  };
+  /* 화면에 보여 줄 이름 (제목용) */
+  var FRUIT_DISPLAY_NAME = { "배": "서양배" };
+
+  /* 생활 사물 비교 아이콘 (15×15 표시) */
+  var CMP_ICON = {
+    grain: '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><ellipse cx="7" cy="11" rx="4" ry="5.2" fill="#f1d6a3" transform="rotate(-20 7 11)"/><ellipse cx="13.5" cy="9" rx="3.4" ry="4.4" fill="#e6c184" transform="rotate(24 13.5 9)"/></svg>',
+    berry: '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="12" r="5.2" fill="#6f82dc"/><path d="M10 8c1-3 3-4 6-4-1 3-3 4-6 4z" fill="#7cc47f"/></svg>',
+    buds: '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="5" y="5" width="10" height="10" rx="3.2" fill="#f7fcfa" stroke="#12947e" stroke-width="1.5"/><circle cx="8" cy="10" r="1.1" fill="#12947e"/><circle cx="12" cy="10" r="1.1" fill="#12947e"/></svg>',
+    card: '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="14" height="9" rx="2" fill="none" stroke="#12947e" stroke-width="1.5"/><path d="M3.6 8.5h12.8" stroke="#12947e" stroke-width="1.5"/></svg>',
+    bottle: '<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M8 3h4M8.5 3v3.2c-1.5.8-2.5 2.2-2.5 4V16a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-5.8c0-1.8-1-3.2-2.5-4V3" fill="none" stroke="#12947e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 10.5h7.2" stroke="#c9e7df" stroke-width="1.5"/></svg>'
+  };
+
+  /* ---------------------------------------------------------
      2. 임신·출산 단계별 할 일 · 정부지원 (단일 원천)
         · 기존 주차별 할 일(TASKS)·주요 검사 일정(EXAMS)·임신·정부지원(GOV_ITEMS)을
           전수 대조해 같은 항목은 하나로 합쳤습니다.
@@ -855,6 +1106,97 @@
     return WEEK_DATA[week] || WEEK_DATA[40];
   }
 
+  /* --- 히어로 아기 크기: 길이 파싱 · 생활 사물 비교 · SVG 렌더 --- */
+  function parseLenCm(lenText) {
+    var cleaned = String(lenText == null ? "" : lenText).replace(/약/g, "").replace(/cm/g, "").replace(/\s/g, "");
+    var nums = cleaned.match(/\d+(?:\.\d+)?/g);
+    if (!nums || !nums.length) return 0;
+    if (nums.length > 1) return (parseFloat(nums[0]) + parseFloat(nums[1])) / 2;
+    return parseFloat(nums[0]);
+  }
+
+  function oneDecimal(x) {
+    return (Math.round(x * 10) / 10).toFixed(1);
+  }
+
+  /* 주수 크기(cm) → 한국 생활 사물 비교 pill (아이콘 종류 + 문구) */
+  function sizeCompare(cm) {
+    cm = Number(cm) || 0;
+    if (cm < 3) {
+      if (cm < 1.5) return { kind: "grain", text: "쌀알·콩알만 한 크기" };
+      return { kind: "berry", text: "블루베리 지름과 비슷해요" };
+    }
+    if (cm < 7) {
+      var buds = cm / 6;
+      if (buds >= 0.93 && buds <= 1.07) return { kind: "buds", text: "에어팟 케이스(6cm)와 비슷해요" };
+      return { kind: "buds", text: "에어팟 케이스(6cm)의 " + oneDecimal(buds) + "배" };
+    }
+    if (cm < 10) {
+      var card = cm / 8.6;
+      if (card >= 0.8 && card <= 1.2) return { kind: "card", text: "신용카드(8.6cm)와 비슷해요" };
+      return { kind: "card", text: "신용카드(8.6cm)의 " + oneDecimal(card) + "배" };
+    }
+    if (cm < 20) {
+      return { kind: "card", text: "신용카드(8.6cm)의 " + oneDecimal(cm / 8.6) + "배" };
+    }
+    if (cm < 32) {
+      var bottle = cm / 21;
+      if (bottle >= 0.93 && bottle <= 1.07) return { kind: "bottle", text: "500ml 생수병(21cm)과 비슷해요" };
+      return { kind: "bottle", text: "500ml 생수병(21cm)의 " + oneDecimal(bottle) + "배" };
+    }
+    var big = cm / 31;
+    if (big >= 0.93 && big <= 1.07) return { kind: "bottle", text: "2L 생수병(31cm)과 비슷해요" };
+    return { kind: "bottle", text: "2L 생수병(31cm)의 " + oneDecimal(big) + "배" };
+  }
+
+  function withApprox(v) {
+    var s = String(v == null ? "" : v);
+    if (!s) return "";
+    if (s.indexOf("약") === 0 || s.indexOf("미만") >= 0) return s;
+    return "약 " + s;
+  }
+
+  /* 주수(4~41) → 히어로 아기 크기 표시에 필요한 값 전부 */
+  function heroFruit(week) {
+    var wd = weekData(week);
+    var key = FRUIT_ART_KEY[wd.fruit] || "seed";
+    var cm = parseLenCm(wd.len);
+    var cmp = sizeCompare(cm);
+    var name = FRUIT_DISPLAY_NAME[wd.fruit] || wd.fruit;
+    return {
+      fruit: wd.fruit,
+      key: key,
+      title: name + "만 해졌어요",
+      len: withApprox(wd.len),
+      wt: withApprox(wd.wt),
+      lenCm: cm,
+      cmpKind: cmp.kind,
+      cmpText: cmp.text
+    };
+  }
+
+  function fruitSvgHtml(key) {
+    var inner = FRUIT_ART[key] || FRUIT_ART.seed;
+    return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + inner + "</svg>";
+  }
+
+  function renderFruit(week) {
+    var f = heroFruit(week);
+    var art = $("#fruitIcon");
+    if (art) art.innerHTML = fruitSvgHtml(f.key);
+    var nameEl = $("#fruitName");
+    if (nameEl) nameEl.textContent = f.title;
+    var lenEl = $("#fruitSize");
+    if (lenEl) lenEl.textContent = f.len;
+    var wtEl = $("#fruitWeight");
+    if (wtEl) wtEl.textContent = f.wt;
+    var cmpEl = $("#sizeCompare");
+    if (cmpEl) cmpEl.textContent = f.cmpText;
+    var icoEl = $("#sizeCompareIcon");
+    if (icoEl) icoEl.innerHTML = CMP_ICON[f.cmpKind] || CMP_ICON.card;
+    return f;
+  }
+
   function phaseKeyFor(g) {
     if (!g || !g.ok || g.state === "pre") return "prep";
     if (g.state === "post") return "post";
@@ -1206,7 +1548,7 @@
     syncProfileToUrl(state.profile);
     var url = shareUrlForProfile(state.profile);
     copyText(url).then(function (ok) {
-      toast(ok ? "주수 링크를 복사했어요 · 배우자에게 보내면 같은 주수로 열려요" : "복사하지 못했어요. 주소창의 링크를 복사해 주세요");
+      toast(ok ? "주수 링크를 복사했어요 (체크 기록은 각 기기에 저장돼요)" : "복사하지 못했어요. 주소창의 링크를 복사해 주세요");
     });
   }
 
@@ -1259,8 +1601,6 @@
       else if (g.state === "pre") el.textContent = fmtKo(g.due, true) + " · 아직 임신 전 일정이에요";
       else el.textContent = fmtKo(g.due, true) + " · " + g.week + "주 " + g.day + "일";
     }
-    var label = $("#heroWeekLabel");
-    if (label) label.textContent = hasHero ? (g.state === "post" ? "출산 후" : "현재 임신 주수") : "내 출산 예정일";
   }
 
   function renderHero() {
@@ -1269,11 +1609,21 @@
     var card = $("#profileCard");
     var g = state.gest;
     var hasHero = !!(state.profile && g && g.ok && g.state !== "pre");
+    var dueEl = $("#dueText");
+    var sizeBox = $("#sizeBox");
+    var stagePill = $("#heroStage");
 
     if (card) card.classList.toggle("is-empty", !hasHero);
 
     if (!hasHero) {
       if (content) content.hidden = true;
+      if (sizeBox) sizeBox.hidden = false;
+      if (stagePill) { stagePill.textContent = ""; stagePill.hidden = true; }
+      if (dueEl) {
+        dueEl.textContent = (state.profile && g && g.ok)
+          ? "출산 예정일 " + fmtKo(g.due, true)
+          : "출산 예정일을 입력해 주세요";
+      }
       if (empty) {
         if (state.profile && g && g.ok && g.state === "pre") {
           empty.hidden = false;
@@ -1292,10 +1642,8 @@
 
     var isPost = g.state === "post";
     var week = Math.max(4, Math.min(41, g.week));
-    var wd = weekData(week);
     var due = g.due;
 
-    $("#heroWeekLabel").textContent = isPost ? "출산 후" : "현재 임신 주수";
     if (isPost) {
       $("#heroWeek").textContent = String(g.days - 280);
       $("#heroWeekUnit").textContent = "일";
@@ -1304,6 +1652,11 @@
       $("#heroWeek").textContent = String(g.week);
       $("#heroWeekUnit").textContent = "주";
       $("#heroDay").textContent = g.day + "일차";
+    }
+    if (stagePill) {
+      var stageKey = isPost ? "" : (currentStageKey(g) || "");
+      stagePill.textContent = stageKey;
+      stagePill.hidden = isPost || !stageKey;
     }
     $("#heroDday").textContent = ddayLabel(g.dday);
 
@@ -1314,11 +1667,9 @@
     $("#heroBar").style.width = pct + "%";
     $("#heroTrack").setAttribute("aria-valuenow", passed);
 
-    $("#fruitEmoji").textContent = FRUIT_EMOJI[wd.fruit] || "🌱";
-    $("#fruitName").textContent = wd.fruit + " 크기";
-    $("#fruitSize").textContent = wd.len;
-    $("#fruitWeight").textContent = wd.wt;
-    $("#dueText").textContent = "출산 예정일 " + fmtKo(due, true) + (g.dday < 0 ? " · D+" + (-g.dday) : "");
+    if (sizeBox) sizeBox.hidden = isPost;
+    if (!isPost) renderFruit(week);
+    if (dueEl) dueEl.textContent = "출산 예정일 " + fmtKo(due, true);
   }
 
   /* ---------------- 1번 탭: 지금 주수 / 전체 단계별 ---------------- */
@@ -2058,6 +2409,14 @@
     gestation: gestation,
     ddayLabel: ddayLabel,
     weekData: weekData,
+    FRUIT_ART: FRUIT_ART,
+    FRUIT_ART_KEY: FRUIT_ART_KEY,
+    FRUIT_DISPLAY_NAME: FRUIT_DISPLAY_NAME,
+    CMP_ICON: CMP_ICON,
+    parseLenCm: parseLenCm,
+    sizeCompare: sizeCompare,
+    heroFruit: heroFruit,
+    fruitSvgHtml: fruitSvgHtml,
     phaseKeyFor: phaseKeyFor,
     phaseInfo: phaseInfo,
     planItemById: planItemById,
