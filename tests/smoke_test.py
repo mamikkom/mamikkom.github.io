@@ -187,7 +187,10 @@ TESTS = r"""
     week36: C.planItemsForWeek(36).map(function(it){ return it.id; }),
     missed24: (function(){ var m = C.planMissedItems(24, {}); var d = {}; m.forEach(function(it){ d[it.id] = 1; }); out.__missed24 = m; return m.length; })(),
     missed24afterDone: (function(){ var m = out.__missed24 || []; var d = {}; m.forEach(function(it){ d[it.id] = 1; }); return C.planMissedItems(24, d).length; })(),
-    weekLabel: [C.planWeekLabel(C.planItemById("e1")), C.planWeekLabel(C.planItemById("t35")), C.planWeekLabel(C.planItemById("g17"))]
+    weekLabel: [C.planWeekLabel(C.planItemById("e1")), C.planWeekLabel(C.planItemById("t35")), C.planWeekLabel(C.planItemById("g17"))],
+    placement: ["g06", "g08", "g09", "g10", "g13", "g14", "g15", "t14"].map(function(id){ var it = C.planItemById(id); return { id: id, stage: it.stage, w: it.w || null, n: it.n, d: it.d }; }),
+    midNote: (C.PHASES.filter(function(p){ return p.key === "mid"; })[0] || {}).note || "",
+    coffee: (C.INTERACTIONS.filter(function(x){ return x.t.indexOf("커피") >= 0; })[0] || {}).d || ""
   };
 
   /* ID 중복 / 이름 중복 / legacy 별칭 대상 존재 */
@@ -402,7 +405,7 @@ TESTS = r"""
     datedItems: C2.planItemsForWeek(5).filter(function(it){ return !C2.isHabitItem(it); }).length
   };
 
-  /* 전체 단계별 아코디언: 현재 주수 단계(5주 → 임신 초기)만 기본 펼침 */
+  /* 전체 단계별 아코디언: 기본 진입 시 5개 단계 모두 접힘 */
   document.querySelector("#viewAll")._ev.click[0]();
   var allHtml = __render["#planList"] || "";
   function expOf(html, key){
@@ -424,7 +427,7 @@ TESTS = r"""
     target: { closest: function(sel){ return sel === "[data-stage-toggle]" ? { getAttribute: function(k){ if (k === "data-stage-toggle") return "임신 후기"; if (k === "aria-expanded") return "false"; return null; } } : null; } }
   });
   var afterToggle = __render["#planList"] || "";
-  out.accordionToggle = { lateOpen: expOf(afterToggle, "임신 후기"), earlyStillOpen: expOf(afterToggle, "임신 초기") === "open" };
+  out.accordionToggle = { lateOpen: expOf(afterToggle, "임신 후기"), earlyStillClosed: expOf(afterToggle, "임신 초기") === "closed", midStillClosed: expOf(afterToggle, "임신 중기") === "closed" };
 
   document.querySelector("#planSearch")._ev.input[0]({ target: { value: "출생신고" } });
   var searchHtml2 = __render["#planList"] || "";
@@ -646,14 +649,49 @@ def main():
             fail("PLAN 데이터 오류 %s: %r" % (k, plan[k]))
     if plan["ongoing"] != ["t35", "t36"]:
         fail("ongoing 항목: %r" % plan["ongoing"])
-    if plan["postCount"] != 6:
-        fail("출산 후 항목 수(6): %r" % plan["postCount"])
-    for nm in ("출생신고", "첫만남이용권 신청", "부모급여 신청", "아동수당 신청"):
+    if plan["postCount"] != 8:
+        fail("출산 후 항목 수(8): %r" % plan["postCount"])
+    for nm in ("출생신고", "첫만남이용권 신청", "부모급여 신청", "아동수당 신청", "출산축하금·출산장려금 신청", "다자녀·한부모 가정 지원 (해당 가정만)"):
         if nm not in plan["postNames"]:
             fail("출산 후 항목 누락: %s (%r)" % (nm, plan["postNames"]))
-    for pid in ("t01", "t02", "t03", "g02", "g06", "t35", "t36"):
+    for pid in ("t01", "t02", "t03", "g02", "t35", "t36"):
         if pid not in plan["week5"]:
             fail("5주차 항목 누락: %s (%r)" % (pid, plan["week5"]))
+
+    # 시기·주차 교정 8건 + 철분 간격 2시간 통일
+    expect_place = {
+        "g06": ("출산 후", None),
+        "g13": ("출산 후", None),
+        "g08": ("임신 초기", [8, 16]),
+        "g09": ("임신 초기", [12, 22]),
+        "g10": ("임신 후기", [28, 36]),
+        "g14": ("임신 후기", [33, 40]),
+        "g15": ("임신 후기", [32, 36]),
+        "t14": ("임신 중기", [16, 20]),
+    }
+    placed = {p["id"]: p for p in plan["placement"]}
+    for pid, want in expect_place.items():
+        got = (placed[pid]["stage"], placed[pid]["w"])
+        if got != want:
+            fail("항목 시기·주차(%s): 기대 %r, 실제 %r" % (pid, want, got))
+    desc_checks = {
+        "g10": ["출산 직전~출산 후"],
+        "g09": ["22주"],
+        "g08": ["8~12주"],
+        "g06": ["해당 가정만"],
+        "g15": ["1개월 후"],
+        "g14": ["출산 후"],
+        "t14": ["18~20주", "28주 이후", "2시간 내 10회"],
+    }
+    for pid, words in desc_checks.items():
+        hay = (placed[pid]["n"] or "") + " " + (placed[pid]["d"] or "")
+        for wd in words:
+            if wd not in hay:
+                fail("항목 설명 보강 누락(%s·%s): %r" % (pid, wd, hay))
+    if "2시간 이상 간격" not in plan["coffee"]:
+        fail("INTERACTIONS 철분×커피 간격: %r" % plan["coffee"])
+    if "2시간 이상" not in plan["midNote"] or "1시간 이상" in plan["midNote"]:
+        fail("PHASES mid note 철분 간격: %r" % plan["midNote"])
     if "e5" not in plan["week24"] or "e4" not in plan["week24"]:
         fail("24주차 검사 항목 누락: %r" % (plan["week24"],))
     if plan["missed24"] <= 0 or plan["missed24afterDone"] != 0:
@@ -704,12 +742,12 @@ def main():
     if ns["datedItems"] < 1 or ns["habitItems"] < 1:
         fail("5주차 기한/습관 분류: %r" % (ns,))
     ac = out["accordion"]
-    if ac["early"] != "open" or ac["mid"] != "closed" or ac["late"] != "closed" or ac["post"] != "closed" or ac["ongoing"] != "closed":
-        fail("전체 단계별 아코디언 기본 상태(5주 → 임신 초기만 펼침): %r" % (ac,))
+    if any(ac[k] != "closed" for k in ("early", "mid", "late", "post", "ongoing")):
+        fail("전체 단계별 아코디언 기본 상태(5개 단계 모두 접힘): %r" % (ac,))
     if not ac["hasCompletedBadge"] or not ac["hasArrow"]:
         fail("아코디언 헤더 배지·화살표: %r" % (ac,))
     act = out["accordionToggle"]
-    if act["lateOpen"] != "open" or not act["earlyStillOpen"]:
+    if act["lateOpen"] != "open" or not act["earlyStillClosed"] or not act["midStillClosed"]:
         fail("아코디언 클릭 펼치기: %r" % (act,))
     acs = out["accordionSearch"]
     if not (acs["postOpen"] and acs["onlyPost"] and acs["bodyNotHidden"]):
