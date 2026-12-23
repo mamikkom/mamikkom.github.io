@@ -169,20 +169,73 @@ TESTS = r"""
     post: C.phaseKeyFor(post)
   };
 
-  out.tasks = {
-    now: C.filterTasks("now", 5, {}).map(function(t){ return t.id; }),
-    soon: C.filterTasks("soon", 5, {}).length,
-    done: C.filterTasks("done", 5, { t01: 1, t04: 1 }).map(function(t){ return t.id; }),
-    all: C.filterTasks("all", 5, {}).length
-  };
   out.fruit = C.weekData(5).fruit;
   out.fruitClamp = C.weekData(55).fruit;
 
-  var win = C.examWindow(C.EXAMS[0], C.parseDate("2027-08-15"));
-  out.exam = { start: C.isoOf(win.start), end: C.isoOf(win.end), spanDays: (win.end - win.start) / 86400000, now: C.examState(C.EXAMS[0], 12), past: C.examState(C.EXAMS[0], 20) };
+  /* ---- 1번 탭 단일 원천: PLAN_ITEMS ---- */
+  out.plan = {
+    count: C.PLAN_ITEMS.length,
+    stages: C.PLAN_ITEMS.filter(function(it){ return !it.ongoing && C.PLAN_STAGES.indexOf(it.stage) < 0; }).map(function(it){ return it.id + ":" + it.stage; }),
+    badCat: C.PLAN_ITEMS.filter(function(it){ return !C.PLAN_CAT_EMOJI[it.cat]; }).map(function(it){ return it.id; }),
+    badWeek: C.PLAN_ITEMS.filter(function(it){ return it.w && (it.w[0] < 4 || it.w[1] > 41 || it.w[0] > it.w[1]); }).map(function(it){ return it.id; }),
+    noWeekNotPost: C.PLAN_ITEMS.filter(function(it){ return !it.w && it.stage !== "출산 후"; }).map(function(it){ return it.id; }),
+    ongoing: C.PLAN_ITEMS.filter(function(it){ return it.ongoing; }).map(function(it){ return it.id; }),
+    postCount: C.planPostItems().length,
+    postNames: C.planPostItems().map(function(it){ return it.n; }),
+    week5: C.planItemsForWeek(5).map(function(it){ return it.id; }),
+    week24: C.planItemsForWeek(24).map(function(it){ return it.id; }),
+    week36: C.planItemsForWeek(36).map(function(it){ return it.id; }),
+    missed24: (function(){ var m = C.planMissedItems(24, {}); var d = {}; m.forEach(function(it){ d[it.id] = 1; }); out.__missed24 = m; return m.length; })(),
+    missed24afterDone: (function(){ var m = out.__missed24 || []; var d = {}; m.forEach(function(it){ d[it.id] = 1; }); return C.planMissedItems(24, d).length; })(),
+    weekLabel: [C.planWeekLabel(C.planItemById("e1")), C.planWeekLabel(C.planItemById("t35")), C.planWeekLabel(C.planItemById("g17"))]
+  };
+
+  /* ID 중복 / 이름 중복 / legacy 별칭 대상 존재 */
+  var ids = {}, dup = [];
+  C.PLAN_ITEMS.concat(C.BABY_ITEMS).forEach(function(x){ if (ids[x.id]) dup.push(x.id); ids[x.id] = 1; });
+  var names = {}, dupNames = [];
+  C.PLAN_ITEMS.forEach(function(it){
+    var k = String(it.n).replace(/\s+/g, "").toLowerCase();
+    if (names[k]) dupNames.push(it.id + ":" + it.n);
+    names[k] = 1;
+  });
+  var aliasBad = [];
+  Object.keys(C.LEGACY_PLAN_ALIAS).forEach(function(k){
+    C.LEGACY_PLAN_ALIAS[k].forEach(function(t){ if (!C.planItemById(t)) aliasBad.push(k + ">" + t); });
+  });
+  /* 예전 주차별 할 일 36개 id가 모두 새 PLAN에서 이어지는지 */
+  var legacyTaskCovered = [];
+  for (var ti = 1; ti <= 36; ti++) {
+    var tid = "t" + (ti < 10 ? "0" : "") + ti;
+    if (!C.planItemById(tid) && !C.LEGACY_PLAN_ALIAS[tid]) legacyTaskCovered.push(tid);
+  }
+  var legacyGovCovered = [];
+  for (var gi = 1; gi <= 20; gi++) {
+    var gid = "g" + (gi < 10 ? "0" : "") + gi;
+    if (!C.planItemById(gid) && !C.LEGACY_PLAN_ALIAS[gid]) legacyGovCovered.push(gid);
+  }
+  out.integrity = {
+    dup: dup, dupNames: dupNames, aliasBad: aliasBad,
+    legacyTaskCovered: legacyTaskCovered, legacyGovCovered: legacyGovCovered,
+    badCat: C.BABY_ITEMS.filter(function(i){ return ["산모 용품","의류","침구","수유 용품","위생 용품","목욕","세탁·정리","외출","장난감·놀이","기타"].indexOf(i.cat) < 0; }).map(function(i){ return i.id; }),
+    counts: { plan: C.PLAN_ITEMS.length, baby: C.BABY_ITEMS.length, phases: C.PHASES.length, events: C.FALLBACK_EVENTS.events.length }
+  };
+
+  /* 예전 저장 데이터 → 새 PLAN 이어받기 */
+  var migrated = C.migrateLegacyPlan(
+    { t01: 1, t05: 1, t07: 1, t22: 1, t25: 1, t33: 1, t20: 1, t21: 1 },
+    { g03: 1, g04: 1, g18: 1, b01: 1 }
+  );
+  out.migrate = {
+    t01: !!migrated.t01, g01: !!migrated.g01, e1: !!migrated.e1, g16: !!migrated.g16, g17: !!migrated.g17,
+    e5: !!migrated.e5, g02: !!migrated.g02, g04: !!migrated.g04, g18: !!migrated.g18, g22: !!migrated.g22,
+    noBaby: !migrated.b01, keys: Object.keys(migrated).length
+  };
 
   var st = C.checkStats(C.BABY_ITEMS, { b01: 1, b02: 1 });
   out.stats = { total: st.total, done: st.done, pct: st.pct };
+  var ps = C.checkStats(C.PLAN_ITEMS, { g01: 1, e1: 1 });
+  out.planStats = { total: ps.total, done: ps.done, pct: ps.pct };
 
   out.status = {
     open: C.eventStatus({ start: "2026-12-01", end: "2026-12-30" }, T).key,
@@ -194,26 +247,42 @@ TESTS = r"""
     sample: C.eventStatus({ sample: true }, T).key
   };
 
-  var ids = {}, dup = [];
-  C.TASKS.concat(C.GOV_ITEMS, C.BABY_ITEMS).forEach(function(x){ if (ids[x.id]) dup.push(x.id); ids[x.id] = 1; });
-  out.integrity = {
-    dup: dup,
-    badWeeks: C.TASKS.filter(function(t){ return t.w[0] < 4 || t.w[1] > 41 || t.w[0] > t.w[1]; }).map(function(t){ return t.id; }),
-    badCat: C.BABY_ITEMS.filter(function(i){ return ["산모 용품","의류","침구","수유 용품","위생 용품","목욕","세탁·정리","외출","장난감·놀이","기타"].indexOf(i.cat) < 0; }).map(function(i){ return i.id; }),
-    badStage: C.GOV_ITEMS.filter(function(i){ return ["임신 초기","임신 중기","임신 후기","출산 후"].indexOf(i.stage) < 0; }).map(function(i){ return i.id; }),
-    counts: { tasks: C.TASKS.length, gov: C.GOV_ITEMS.length, baby: C.BABY_ITEMS.length, phases: C.PHASES.length, events: C.FALLBACK_EVENTS.events.length }
-  };
-
   out.rendered = {
-    taskList: (__render["#taskList"] || "").indexOf("엽산 복용") >= 0,
-    examList: (__render["#examList"] || "").indexOf("기형아") >= 0,
+    nowList: (__render["#nowList"] || "").indexOf("엽산 복용") >= 0,
+    nowNote: (__render["#nowNote.text"] || ""),
+    planList: (__render["#planList"] || "").indexOf("임신확인서") >= 0 && (__render["#planList"] || "").indexOf("출생신고") >= 0 && (__render["#planList"] || "").indexOf("첫만남이용권") >= 0,
+    planStages: ["임신 초기","임신 중기","임신 후기","출산 후"].every(function(s){ return (__render["#planList"] || "").indexOf(">" + s + "<") >= 0; }),
     suppList: (__render["#suppList"] || "").indexOf("철분") >= 0,
-    chkList: (__render["#chkList"] || "").indexOf("임신확인서") >= 0,
-    evList: (__render["#evList"] || "").indexOf("베베숲") >= 0
+    chkList: (__render["#chkList"] || "").indexOf("유리 젖병") >= 0,
+    evList: (__render["#evList"] || "").indexOf("베베숲") >= 0,
+    missedBoxHiddenAt5: document.querySelector("#missedBox").hidden === true,
+    postHint: __render["#postHint.text"] || ""
   };
   out.header = __render["#hdrWeek.text"] || "";
 
-  /* ---- 준비 스타일 tier 데이터 ---- */
+  /* 보기 전환: 전체 단계별 */
+  document.querySelector("#viewAll")._ev.click[0]();
+  out.viewToggle = {
+    nowPanelHidden: document.querySelector("#weekNowPanel").hidden,
+    allPanelHidden: document.querySelector("#weekAllPanel").hidden
+  };
+  document.querySelector("#viewNow")._ev.click[0]();
+  out.viewToggleBack = {
+    nowPanelHidden: document.querySelector("#weekNowPanel").hidden,
+    allPanelHidden: document.querySelector("#weekAllPanel").hidden
+  };
+
+  /* 전체 단계별 검색 필터 */
+  document.querySelector("#planSearch")._ev.input[0]({ target: { value: "출생신고" } });
+  var searchHtml = __render["#planList"] || "";
+  out.search = {
+    hit: searchHtml.indexOf("출생신고") >= 0,
+    miss: searchHtml.indexOf("엽산 복용") < 0,
+    count: (searchHtml.match(/class="plan-row/g) || []).length
+  };
+  document.querySelector("#planSearch")._ev.input[0]({ target: { value: "" } });
+
+  /* 3번 탭: 준비물 단독(117종) + 3단계 필터 */
   var tierCount = { minimal: 0, standard: 0, maximal: 0 }, badTier = [];
   C.BABY_ITEMS.forEach(function(it){
     if (!it.tier || !tierCount.hasOwnProperty(it.tier)) badTier.push(it.id);
@@ -225,11 +294,11 @@ TESTS = r"""
     cumulativeMinimal: tierCount.minimal,
     cumulativeStandard: tierCount.minimal + tierCount.standard,
     cumulativeMaximal: tierCount.minimal + tierCount.standard + tierCount.maximal,
-    anyEssential: C.BABY_ITEMS.concat(C.GOV_ITEMS).filter(function(it){ return it.essential; }).length,
+    anyEssential: C.BABY_ITEMS.filter(function(it){ return it.essential; }).length,
     anyOptionWord: C.BABY_ITEMS.filter(function(it){ return it.n.indexOf("선택") >= 0 || it.note.indexOf("선택") >= 0; }).map(function(it){ return it.id; })
   };
 
-  /* ---- BEST 3 데이터 ---- */
+  /* BEST 3 데이터 */
   var b3keys = Object.keys(C.BEST3 || {});
   var babyIds = {}; C.BABY_ITEMS.forEach(function(it){ babyIds[it.id] = it; });
   var badBest = [];
@@ -253,7 +322,7 @@ TESTS = r"""
     b50: (C.BEST3.b50 || []).map(function(p){ return p.n; })
   };
 
-  /* ---- TOP 1 데이터 ---- */
+  /* TOP 1 데이터 */
   var t1keys = Object.keys(C.TOP1 || {});
   var badTop1 = [];
   t1keys.forEach(function(k){
@@ -273,8 +342,7 @@ TESTS = r"""
     hasSamples: ["b09", "b02", "b120", "b143", "b146"].every(function(k){ return !!C.TOP1[k]; })
   };
 
-  /* ---- 준비물 체크: BEST 3 토글·고지 문구·tier 필터 렌더 ---- */
-  document.querySelector("#chkTabBaby")._ev.click[0]();
+  /* 준비물 체크: BEST 3/TOP 1 토글·고지 문구·tier 필터 렌더 */
   var htmlMax = __render["#chkList"] || "";
   var maxRows = (htmlMax.match(/data-check=/g) || []).length;
   var bestToggleHtml = __render["#chkTiers"] || "";
@@ -306,10 +374,16 @@ TESTS = r"""
     tierChips: ["maximal", "standard", "minimal"].every(function(t){ return bestToggleHtml.indexOf('data-tier="' + t + '"') >= 0; }),
     minHasAllToggles: false
   };
-  /* minimal 목록에도 best3 토글이 있어야 함(b50, b52 등) */
   out.tierUi.minHasAllToggles = htmlMin.indexOf('data-best3="b50"') >= 0 && htmlMin.indexOf('data-top1="b09"') >= 0;
   tierClick("maximal");
   out.tierUi.maxDoneAfter = __render["#chkDone.text"] || "";
+
+  /* 3번 탭에 정부지원(체크박스)이 남아있지 않은지: chkList에 g 항목 없음 */
+  out.cleanChecklist = {
+    noGovItems: (htmlMax.indexOf('data-check="g') < 0) && (htmlMax.indexOf('data-check="t') < 0),
+    hasBabyItems: htmlMax.indexOf('data-check="b50"') >= 0
+  };
+
   return JSON.stringify(out);
 })()
 """
@@ -511,19 +585,62 @@ def main():
 
     if out["pre"]["state"] != "pre":
         fail("임신 전 상태 계산: %r" % out["pre"])
-    if out["tasks"]["all"] != 36:
-        fail("할 일 전체 개수: %r" % out["tasks"]["all"])
-    if out["exam"]["spanDays"] != 20:
-        fail("검사 기간 계산: %r" % out["exam"])
-    if out["stats"]["total"] != 117 or out["stats"]["done"] != 2:
-        fail("체크 집계: %r" % out["stats"])
+
+    plan = out["plan"]
+    if plan["count"] != 46:
+        fail("PLAN_ITEMS 개수(46): %r" % plan["count"])
+    for k in ("stages", "badCat", "badWeek", "noWeekNotPost"):
+        if plan[k]:
+            fail("PLAN 데이터 오류 %s: %r" % (k, plan[k]))
+    if plan["ongoing"] != ["t35", "t36"]:
+        fail("ongoing 항목: %r" % plan["ongoing"])
+    if plan["postCount"] != 6:
+        fail("출산 후 항목 수(6): %r" % plan["postCount"])
+    for nm in ("출생신고", "첫만남이용권 신청", "부모급여 신청", "아동수당 신청"):
+        if nm not in plan["postNames"]:
+            fail("출산 후 항목 누락: %s (%r)" % (nm, plan["postNames"]))
+    for pid in ("t01", "t02", "t03", "g02", "g06", "t35", "t36"):
+        if pid not in plan["week5"]:
+            fail("5주차 항목 누락: %s (%r)" % (pid, plan["week5"]))
+    if "e5" not in plan["week24"] or "e4" not in plan["week24"]:
+        fail("24주차 검사 항목 누락: %r" % (plan["week24"],))
+    if plan["missed24"] <= 0 or plan["missed24afterDone"] != 0:
+        fail("놓친 항목 계산: %r / %r" % (plan["missed24"], plan["missed24afterDone"]))
+    if plan["weekLabel"] != ["11~13주", "임신 기간 내내", "출산 후"]:
+        fail("주차 라벨: %r" % (plan["weekLabel"],))
+
     integrity = out["integrity"]
-    for k in ("dup", "badWeeks", "badCat", "badStage"):
+    for k in ("dup", "dupNames", "aliasBad", "legacyTaskCovered", "legacyGovCovered", "badCat"):
         if integrity[k]:
             fail("데이터 무결성 %s: %r" % (k, integrity[k]))
+    if integrity["counts"]["plan"] != 46 or integrity["counts"]["baby"] != 117:
+        fail("항목 수: %r" % integrity["counts"])
+
+    mig = out["migrate"]
+    for k in ("t01", "g01", "e1", "g16", "g17", "e5", "g02", "g04", "g18", "g22", "noBaby"):
+        if not mig[k]:
+            fail("예전 체크 이어받기 실패 %s: %r" % (k, mig))
+    if mig["keys"] != 10:
+        fail("예전 체크 이어받기 개수: %r" % mig["keys"])
+
+    if out["stats"]["total"] != 117 or out["stats"]["done"] != 2:
+        fail("준비물 체크 집계: %r" % out["stats"])
+    if out["planStats"]["total"] != 46 or out["planStats"]["done"] != 2:
+        fail("단계별 체크 집계: %r" % out["planStats"])
+
     for k, v in out["rendered"].items():
-        if not v:
+        if isinstance(v, bool) and not v:
             fail("렌더 출력 누락: %s" % k)
+    if "출생신고" not in out["rendered"]["postHint"]:
+        fail("출산 후 안내 문구: %r" % out["rendered"]["postHint"])
+    if not (out["viewToggle"]["nowPanelHidden"] and not out["viewToggle"]["allPanelHidden"]):
+        fail("전체 단계별 전환 실패: %r" % out["viewToggle"])
+    if not (not out["viewToggleBack"]["nowPanelHidden"] and out["viewToggleBack"]["allPanelHidden"]):
+        fail("지금 주수 전환 실패: %r" % out["viewToggleBack"])
+    if not out["search"]["hit"] or not out["search"]["miss"] or out["search"]["count"] < 1:
+        fail("전체 단계별 검색 필터: %r" % out["search"])
+    if not out["cleanChecklist"]["noGovItems"] or not out["cleanChecklist"]["hasBabyItems"]:
+        fail("3번 탭 정리 확인: %r" % out["cleanChecklist"])
 
     # data/events.json 검증 및 app.js 미리보기 데이터와의 일치 확인
     events_path = os.path.join(ROOT, "data", "events.json")
@@ -552,6 +669,30 @@ def main():
     fallback_ids = json.loads(ctx.eval("JSON.stringify(MamiKkomCore.FALLBACK_EVENTS.events.map(function(e){return e.id;}))"))
     if fallback_ids != [ev["id"] for ev in data["events"]]:
         fail("app.js FALLBACK_EVENTS가 data/events.json과 달라요. 미리보기 데이터를 함께 갱신하세요.")
+
+    # 22주차로 바꿔 '놓친 이전 항목' 접기 상자가 렌더되는지 확인
+    ctx_m = run_app(prefill=False)
+    m = json.loads(ctx_m.eval(r"""
+    (function(){
+      var now = new Date();
+      var t = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      var due = MamiKkomCore.isoOf(t + (280 - 22 * 7 - 3) * 86400000);
+      document.querySelector('#dueInput').value = due;
+      document.querySelector('#profileForm')._ev.submit[0]({ preventDefault: function(){} });
+      var h = __render['#missedList'] || '';
+      return JSON.stringify({
+        hidden: document.querySelector('#missedBox').hidden,
+        summary: __render['#missedSummary.text'] || '',
+        rows: (h.match(/data-plan=/g) || []).length,
+        nowTitle: __render['#nowTitle.text'] || '',
+        postHint: __render['#postHint.text'] || ''
+      });
+    })()
+    """))
+    if m["hidden"] or "놓친 이전 항목" not in m["summary"] or m["rows"] < 1:
+        fail("놓친 이전 항목 접기 표시(22주): %r" % (m,))
+    if m["nowTitle"] != "이번 주 챙길 일" or "출생신고" not in m["postHint"]:
+        fail("22주 지금 주수 화면: %r" % (m,))
 
     # URL 파라미터(주수 링크) 로드·갱신 검증
     check_url_persistence(ctx, ctx.eval("__dueISO"))
@@ -588,7 +729,6 @@ def main():
     if len(b50n) != 3 or "베베그로우" not in b50n[0] or "닥터브라운" not in b50n[1] or "더블하트" not in b50n[2]:
         fail("b50 젖병 TOP 3 순서(베베그로우→닥터브라운→더블하트) 불일치: %r" % (b50n,))
 
-    # tier 필터·BEST 3 렌더 검증
     # TOP 1 데이터 검증
     t1 = out["top1"]
     if t1["bad"]:
@@ -609,7 +749,7 @@ def main():
         fail("미니멀 필터 행 수 불일치: %r vs %r" % (tu["minRows"], tiers["counts"]["minimal"]))
     if ("0 / %d" % tiers["counts"]["minimal"]) not in tu["minDone"]:
         fail("미니멀 진행률 문구 오류: %r" % (tu["minDone"],))
-    if ("보통 %.0f%%" % 0) and str(tiers["counts"]["minimal"]) not in tu["minSub"]:
+    if str(tiers["counts"]["minimal"]) not in tu["minSub"]:
         fail("미니멀 부제 오류: %r" % (tu["minSub"],))
     if ("0 / 117") not in tu["maxDoneAfter"]:
         fail("맥시멀 복귀 후 진행률 오류: %r" % (tu["maxDoneAfter"],))
@@ -621,7 +761,7 @@ def main():
     if tu["top1Count"] != t1["itemCount"]:
         fail("TOP 1 토글 개수 불일치: %r vs %r" % (tu["top1Count"], t1["itemCount"]))
 
-    print("OK — app.js 실행, 핵심 계산, 데이터 무결성, 초기 렌더, events.json, URL 파라미터, tier 필터, BEST 3, TOP 1 확인")
+    print("OK — app.js 실행, 핵심 계산, PLAN 단일 원천·중복 0, 데이터 무결성, 초기 렌더, events.json, URL 파라미터, tier 필터, BEST 3, TOP 1 확인")
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 
