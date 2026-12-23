@@ -384,6 +384,58 @@ TESTS = r"""
     hasBabyItems: htmlMax.indexOf('data-check="b50"') >= 0
   };
 
+  /* 1번 탭 UX: 기한 문구·기한 있는 일/습관 구분·아코디언 */
+  var C2 = MamiKkomCore;
+  var lbl = C2.planDeadlineLabel(C2.planItemById("e1"), C2.parseDate(__dueISO));
+  out.deadline = {
+    label: lbl,
+    isShort: /^~\d{1,2}\.\d{1,2}까지$/.test(lbl),
+    nowHasDeadline: (__render["#nowList"] || "").indexOf("까지") >= 0,
+    noOldPrefix: (__render["#nowList"] || "").indexOf("예정일 기준") < 0
+  };
+  var nowHtml = __render["#nowList"] || "";
+  out.nowSplit = {
+    hasDated: nowHtml.indexOf("기한 있는 일") >= 0,
+    hasHabit: nowHtml.indexOf("건강·마음 습관") >= 0,
+    datedFirst: nowHtml.indexOf("국민행복카드") >= 0 && nowHtml.indexOf("국민행복카드") < nowHtml.indexOf("엽산 복용"),
+    habitItems: C2.planItemsForWeek(5).filter(C2.isHabitItem).length,
+    datedItems: C2.planItemsForWeek(5).filter(function(it){ return !C2.isHabitItem(it); }).length
+  };
+
+  /* 전체 단계별 아코디언: 현재 주수 단계(5주 → 임신 초기)만 기본 펼침 */
+  document.querySelector("#viewAll")._ev.click[0]();
+  var allHtml = __render["#planList"] || "";
+  function expOf(html, key){
+    var i = html.indexOf('data-stage-toggle="' + key + '"');
+    if (i < 0) return null;
+    var seg = html.slice(i, i + 260);
+    return seg.indexOf('aria-expanded="true"') >= 0 ? "open" : "closed";
+  }
+  out.accordion = {
+    early: expOf(allHtml, "임신 초기"),
+    mid: expOf(allHtml, "임신 중기"),
+    late: expOf(allHtml, "임신 후기"),
+    post: expOf(allHtml, "출산 후"),
+    ongoing: expOf(allHtml, "ongoing"),
+    hasCompletedBadge: allHtml.indexOf("완료 ") >= 0,
+    hasArrow: allHtml.indexOf("plan-group-arrow") >= 0
+  };
+  document.querySelector("#planList")._ev.click[0]({
+    target: { closest: function(sel){ return sel === "[data-stage-toggle]" ? { getAttribute: function(k){ if (k === "data-stage-toggle") return "임신 후기"; if (k === "aria-expanded") return "false"; return null; } } : null; } }
+  });
+  var afterToggle = __render["#planList"] || "";
+  out.accordionToggle = { lateOpen: expOf(afterToggle, "임신 후기"), earlyStillOpen: expOf(afterToggle, "임신 초기") === "open" };
+
+  document.querySelector("#planSearch")._ev.input[0]({ target: { value: "출생신고" } });
+  var searchHtml2 = __render["#planList"] || "";
+  out.accordionSearch = {
+    postOpen: expOf(searchHtml2, "출산 후") === "open",
+    onlyPost: expOf(searchHtml2, "임신 초기") === null,
+    bodyNotHidden: searchHtml2.indexOf('id="plan-stage-post" hidden') < 0
+  };
+  document.querySelector("#planSearch")._ev.input[0]({ target: { value: "" } });
+  document.querySelector("#viewNow")._ev.click[0]();
+
   return JSON.stringify(out);
 })()
 """
@@ -466,7 +518,7 @@ def check_url_persistence(ctx, due_iso):
     st2 = json.loads(ctx2.eval("""JSON.stringify({
       search: location.search, hash: location.hash,
       profile: JSON.parse(window.localStorage.getItem('mamikkom.v1.profile') || 'null'),
-      summary: __render['#profileSummary.text'] || '',
+      summary: (__render['#dueText.text'] || '') + ' ' + (__render['#profileSummary.text'] || ''),
       shareHidden: document.querySelector('#copyShareLink').hidden
     })"""))
     if not st2["profile"] or st2["profile"] != {"due": "2027-08-15", "lmp": "2026-11-08", "mode": "due", "source": "due", "savedAt": st2["profile"].get("savedAt")}:
@@ -642,6 +694,52 @@ def main():
     if not out["cleanChecklist"]["noGovItems"] or not out["cleanChecklist"]["hasBabyItems"]:
         fail("3번 탭 정리 확인: %r" % out["cleanChecklist"])
 
+    # 1번 탭 UX 개선(기한 문구·기한/습관 구분·아코디언)
+    dl = out["deadline"]
+    if not dl["isShort"] or not dl["nowHasDeadline"] or not dl["noOldPrefix"]:
+        fail("기한 문구 간결화: %r" % (dl,))
+    ns = out["nowSplit"]
+    if not (ns["hasDated"] and ns["hasHabit"] and ns["datedFirst"]):
+        fail("기한 있는 일/습관 구분: %r" % (ns,))
+    if ns["datedItems"] < 1 or ns["habitItems"] < 1:
+        fail("5주차 기한/습관 분류: %r" % (ns,))
+    ac = out["accordion"]
+    if ac["early"] != "open" or ac["mid"] != "closed" or ac["late"] != "closed" or ac["post"] != "closed" or ac["ongoing"] != "closed":
+        fail("전체 단계별 아코디언 기본 상태(5주 → 임신 초기만 펼침): %r" % (ac,))
+    if not ac["hasCompletedBadge"] or not ac["hasArrow"]:
+        fail("아코디언 헤더 배지·화살표: %r" % (ac,))
+    act = out["accordionToggle"]
+    if act["lateOpen"] != "open" or not act["earlyStillOpen"]:
+        fail("아코디언 클릭 펼치기: %r" % (act,))
+    acs = out["accordionSearch"]
+    if not (acs["postOpen"] and acs["onlyPost"] and acs["bodyNotHidden"]):
+        fail("검색 시 일치 단계 자동 펼침: %r" % (acs,))
+
+    # index.html / styles.css 구조·색상 확인
+    html_src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    css_src = open(os.path.join(ROOT, "styles.css"), encoding="utf-8").read()
+    html_checks = {
+        "singleHeroCard": html_src.count('id="profileCard"') == 1 and html_src.count('class="card hero"') == 1 and 'class="card profile"' not in html_src,
+        "heroFields": all(x in html_src for x in ['id="heroWeek"', 'id="heroDday"', 'id="heroBody"', 'id="profileToggle"', 'id="copyShareLink"', 'id="dueText"', 'id="fruitName"']),
+        "shareLabel": "🔗 배우자와 주수 공유" in html_src,
+        "noFruitTip": 'id="fruitTip"' not in html_src,
+        "missedComplete": 'id="missedComplete"' in html_src,
+        "searchPlaceholder": 'placeholder="지원 이름으로 찾기 (예: 출생신고)"' in html_src,
+        "chkHeader": '<h2 id="tabChk">출산·신생아 준비물</h2>' in html_src,
+    }
+    for k, v in html_checks.items():
+        if not v:
+            fail("index.html 구조 확인(%s)" % k)
+    css_checks = {
+        "sage": ("--sage:#4f6f52" in css_src) and ("--sage-soft:#eef3ec" in css_src) and ("--sage-deep:#3d5740" in css_src),
+        "noOldEmerald": ("0d7a5f" not in css_src) and ("e6f5ef" not in css_src),
+        "tabular": "tabular-nums" in css_src and 'font-feature-settings:"tnum" 1' in css_src,
+        "sansFallback": '"Noto Sans CJK KR"' in css_src,
+    }
+    for k, v in css_checks.items():
+        if not v:
+            fail("styles.css 확인(%s)" % k)
+
     # data/events.json 검증 및 app.js 미리보기 데이터와의 일치 확인
     events_path = os.path.join(ROOT, "data", "events.json")
     data = json.load(open(events_path, encoding="utf-8"))
@@ -689,10 +787,44 @@ def main():
       });
     })()
     """))
-    if m["hidden"] or "놓친 이전 항목" not in m["summary"] or m["rows"] < 1:
-        fail("놓친 이전 항목 접기 표시(22주): %r" % (m,))
+    if m["hidden"] or "지난 주수 항목" not in m["summary"] or "이미 챙기셨나요?" not in m["summary"] or m["rows"] < 1:
+        fail("지난 주수 항목 접기 상자 표시(22주): %r" % (m,))
     if m["nowTitle"] != "이번 주 챙길 일" or "출생신고" not in m["postHint"]:
         fail("22주 지금 주수 화면: %r" % (m,))
+
+    # 지난 항목 한 번에 완료 + 되돌리기 토스트
+    m2 = json.loads(ctx_m.eval(r"""
+    (function(){
+      document.querySelector('#missedComplete')._ev.click[0]();
+      var plan1 = JSON.parse(window.localStorage.getItem('mamikkom.v1.plan') || '{}');
+      var after = {
+        hidden: document.querySelector('#missedBox').hidden,
+        rows: ((__render['#missedList'] || '').match(/data-plan=/g) || []).length,
+        toastHtml: __render['#toast'] || '',
+        doneKeys: Object.keys(plan1).length
+      };
+      var undoBtns = document.querySelector('#toastUndo')._ev.click || [];
+      if (undoBtns.length) undoBtns[0]();
+      var plan2 = JSON.parse(window.localStorage.getItem('mamikkom.v1.plan') || '{}');
+      after.undoRows = ((__render['#missedList'] || '').match(/data-plan=/g) || []).length;
+      after.undoDoneKeys = Object.keys(plan2).length;
+      after.undoToast = __render['#toast.text'] || '';
+      return JSON.stringify(after);
+    })()
+    """))
+    if not (m2["hidden"] and m2["rows"] == 0 and m2["doneKeys"] == m["rows"] and "되돌리기" in m2["toastHtml"]):
+        fail("지난 항목 한 번에 완료: %r" % (m2,))
+    if m2["undoRows"] != m["rows"] or m2["undoDoneKeys"] != 0 or "되돌렸" not in m2["undoToast"]:
+        fail("일괄 완료 되돌리기: %r" % (m2,))
+
+    # 배우자 공유 버튼 토스트 문구
+    ctx.eval("document.querySelector('#copyShareLink')._ev.click[0]()")
+    for _ in range(10):
+        if not ctx.execute_pending_job():
+            break
+    share_toast = ctx.eval("__render['#toast.text'] || ''")
+    if "배우자에게 보내면 같은 주수로 열려요" not in share_toast:
+        fail("공유 토스트 문구: %r" % (share_toast,))
 
     # URL 파라미터(주수 링크) 로드·갱신 검증
     check_url_persistence(ctx, ctx.eval("__dueISO"))
