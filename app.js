@@ -912,7 +912,7 @@
     return !!(item && (item.ongoing || HABIT_CATS[item.cat]));
   }
 
-  /* 지금 주수에 해당하는 단계 — 전체 단계별 아코디언 기본 펼침 */
+  /* 지금 주수에 해당하는 단계 키 */
   function currentStageKey(gest) {
     var g = gest === undefined ? state.gest : gest;
     if (!g || !g.ok || g.state === "pre") return null;
@@ -1496,13 +1496,13 @@
     }
 
     var filtering = !!(q || state.planCat !== "all" || state.planUndone);
-    var currentKey = currentStageKey();
     box.innerHTML = groups.map(function (grp) {
       var allItems = PLAN_ITEMS.filter(function (it) {
         return grp.key === "ongoing" ? !!it.ongoing : (it.stage === grp.key && !it.ongoing);
       });
       var done = allItems.filter(function (it) { return !!state.planDone[it.id]; }).length;
-      var open = filtering ? true : (Object.prototype.hasOwnProperty.call(state.planOpen, grp.key) ? !!state.planOpen[grp.key] : grp.key === currentKey);
+      /* 기본 진입 시 5개 단계 모두 접힘 — 직접 클릭하거나 필터가 걸렸을 때만 펼침 */
+      var open = filtering ? true : (Object.prototype.hasOwnProperty.call(state.planOpen, grp.key) ? !!state.planOpen[grp.key] : false);
       var bodyId = "plan-stage-" + (STAGE_ID_KEYS[grp.key] || "ongoing");
       return '<section class="plan-group' + (open ? " open" : "") + '" data-stage="' + esc(grp.key) + '" aria-label="' + esc(grp.title) + '">' +
         '<button class="plan-group-head" type="button" data-stage-toggle="' + esc(grp.key) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="' + bodyId + '">' +
