@@ -10,6 +10,7 @@
 """
 import json
 import os
+import re
 import sys
 
 import quickjs
@@ -171,6 +172,45 @@ TESTS = r"""
 
   out.fruit = C.weekData(5).fruit;
   out.fruitClamp = C.weekData(55).fruit;
+
+  /* ---- 히어로 아기 크기 SVG · 생활 사물 비교 (4~41주 전 구간) ---- */
+  (function(){
+    var keys = Object.keys(C.FRUIT_ART);
+    var weeks = [];
+    var bad = [];
+    for (var w = 4; w <= 41; w++) {
+      var f = C.heroFruit(w);
+      var svg = C.fruitSvgHtml(f.key);
+      if (!f.key || !C.FRUIT_ART[f.key] || !f.title || !f.len || !f.wt || !f.cmpText || !svg ||
+          f.cmpText.indexOf("undefined") >= 0 || f.cmpText.indexOf("NaN") >= 0 ||
+          f.title.indexOf("undefined") >= 0 || svg.indexOf("undefined") >= 0 ||
+          f.title.slice(-6) !== "만 해졌어요") bad.push(w);
+      weeks.push({ w: w, key: f.key, title: f.title, len: f.len, wt: f.wt, cmp: f.cmpText, kind: f.cmpKind });
+    }
+    var seen = {};
+    weeks.forEach(function(x){ seen[x.key] = 1; });
+    out.heroArt = {
+      artCount: keys.length,
+      badWeeks: bad,
+      distinctKeys: Object.keys(seen).length,
+      weeks: weeks,
+      f17: C.heroFruit(17),
+      f32: C.heroFruit(32),
+      f4: C.heroFruit(4),
+      f8: C.heroFruit(8),
+      f12: C.heroFruit(12),
+      f24: C.heroFruit(24),
+      f40: C.heroFruit(40),
+      parse: [C.parseLenCm("약 14cm"), C.parseLenCm("약 9~10cm"), C.parseLenCm("0.1cm"), C.parseLenCm("약 51cm")],
+      cmp: {
+        tiny: C.sizeCompare(0.3).text, berry: C.sizeCompare(2).text, buds: C.sizeCompare(4.1).text,
+        cardSame: C.sizeCompare(7.4).text, card14: C.sizeCompare(14).text,
+        bottle: C.sizeCompare(25).text, bottleBig: C.sizeCompare(42).text
+      },
+      svg17: C.fruitSvgHtml("pear"),
+      svg32: C.fruitSvgHtml(C.heroFruit(32).key)
+    };
+  })();
 
   /* ---- 1번 탭 단일 원천: PLAN_ITEMS ---- */
   out.plan = {
@@ -781,7 +821,16 @@ def main():
     html_checks = {
         "singleHeroCard": html_src.count('id="profileCard"') == 1 and html_src.count('class="card hero"') == 1 and 'class="card profile"' not in html_src,
         "heroFields": all(x in html_src for x in ['id="heroWeek"', 'id="heroDday"', 'id="heroBody"', 'id="profileToggle"', 'id="copyShareLink"', 'id="dueText"', 'id="fruitName"']),
-        "shareLabel": "🔗 배우자와 주수 공유" in html_src,
+        "shareRound": ('class="share-round"' in html_src and 'aria-label="주수 링크 복사"' in html_src
+                       and 'id="copyShareLink"' in html_src and "🔗 배우자와 주수 공유" not in html_src
+                       and "<svg" in html_src[html_src.index('id="copyShareLink"'):html_src.index('id="copyShareLink"') + 700]),
+        "noHeroWeekLabel": 'id="heroWeekLabel"' not in html_src and 'class="eyebrow"' not in html_src,
+        "stagePill": 'id="heroStage"' in html_src and 'class="stage-pill"' in html_src,
+        "sizeBox": all(x in html_src for x in ['id="sizeBox"', 'class="size-box"', 'class="size-bracket"', 'id="fruitIcon"', 'id="sizeCompare"', 'id="sizeCompareIcon"']),
+        "ddayInProgress": (html_src.index('class="prog-top"') < html_src.index('id="heroDday"') < html_src.index('id="heroBar"')
+                           and "heroDday" not in html_src[html_src.index('class="hero-side"'):html_src.index('class="hero-body"')]),
+        "editInFoot": html_src.index('class="hero-foot"') < html_src.index('id="profileToggle"'),
+        "noOldHeroBits": all(x not in html_src for x in ['hero-baby', 'fruitEmoji', 'profile-share', 'baby-line']),
         "noFruitTip": 'id="fruitTip"' not in html_src,
         "missedComplete": 'id="missedComplete"' in html_src,
         "searchPlaceholder": 'placeholder="지원 이름으로 찾기 (예: 출생신고)"' in html_src,
@@ -802,6 +851,22 @@ def main():
     for k, v in css_checks.items():
         if not v:
             fail("styles.css 확인(%s)" % k)
+
+    def css_rule(sel):
+        m = re.search(re.escape(sel) + r"\s*\{([^}]*)\}", css_src)
+        return m.group(1) if m else ""
+    dday_css = css_rule(".dday-pill")
+    hero_css_checks = {
+        "ddayCharcoal": ("background:var(--chip-on)" in dday_css and "color:#ffffff" in dday_css and "rose" not in dday_css),
+        "sizeBoxTone": all(x in css_rule(".size-box") for x in ("#f7fcfa", "#bde0d8", "border-radius:18px")),
+        "shareRound": all(x in css_rule(".share-round") for x in ("width:36px", "height:36px", "border-radius:50%", "var(--line)")),
+        "bracketTone": ("border-left:2.5px solid var(--sage)" in css_rule(".size-bracket")),
+        "fruitSvgBig": all(x in css_rule(".fruit-svg") for x in ("width:80px", "height:80px")),
+        "stagePill": ("#bde0d8" in css_rule(".stage-pill") and "background:#ffffff" in css_rule(".stage-pill")),
+    }
+    for k, v in hero_css_checks.items():
+        if not v:
+            fail("styles.css 히어로 확인(%s)" % k)
 
     # data/events.json 검증 및 app.js 미리보기 데이터와의 일치 확인
     events_path = os.path.join(ROOT, "data", "events.json")
@@ -880,7 +945,24 @@ def main():
         hasTaeahMissed: (__render['#missedList'] || '').indexOf('태아보험') >= 0,
         badge: __render['#nowStage.text'] || '',
         badgeHidden: document.querySelector('#nowStage').hidden,
-        nowTitle: __render['#nowTitle.text'] || ''
+        nowTitle: __render['#nowTitle.text'] || '',
+        heroWeek: __render['#heroWeek.text'] || '',
+        heroUnit: __render['#heroWeekUnit.text'] || '',
+        heroDay: __render['#heroDay.text'] || '',
+        heroStage: __render['#heroStage.text'] || '',
+        heroStageHidden: document.querySelector('#heroStage').hidden,
+        heroDday: __render['#heroDday.text'] || '',
+        heroPct: __render['#heroPct.text'] || '',
+        heroDays: __render['#heroDays.text'] || '',
+        fruitName: __render['#fruitName.text'] || '',
+        fruitSize: __render['#fruitSize.text'] || '',
+        fruitWeight: __render['#fruitWeight.text'] || '',
+        sizeCompare: __render['#sizeCompare.text'] || '',
+        fruitIcon: __render['#fruitIcon'] || '',
+        cmpIcon: __render['#sizeCompareIcon'] || '',
+        sizeBoxHidden: document.querySelector('#sizeBox').hidden,
+        dueText: __render['#dueText.text'] || '',
+        shareHidden: document.querySelector('#copyShareLink').hidden
       });
     })()
     """))
@@ -892,6 +974,133 @@ def main():
         fail("17주 지난 항목에 태아보험 없음: %r" % (w17,))
     if w17["badge"] != "임신 중기" or w17["badgeHidden"] or w17["nowTitle"] != "이번 주 챙길 일":
         fail("17주 단계 뱃지: %r" % (w17,))
+    hero17 = {
+        "heroWeek": "17", "heroUnit": "주", "heroDay": "6일차",
+        "heroStage": "임신 중기", "heroDday": "D-155", "heroPct": "45%", "heroDays": "125",
+        "fruitName": "서양배만 해졌어요", "fruitSize": "약 14cm", "fruitWeight": "약 180g",
+        "sizeCompare": "신용카드(8.6cm)의 1.6배"
+    }
+    for k, want in hero17.items():
+        if w17[k] != want:
+            fail("17주 히어로 %s: 기대 %r, 실제 %r" % (k, want, w17[k]))
+    if w17["heroStageHidden"] or w17["sizeBoxHidden"] or w17["shareHidden"]:
+        fail("17주 히어로 숨김 상태 오류: %r" % ({k: w17[k] for k in ("heroStageHidden", "sizeBoxHidden", "shareHidden")},))
+    if "<svg" not in w17["fruitIcon"] or "#cfe46f" not in w17["fruitIcon"] or "<ellipse cx=\"38\" cy=\"72\"" not in w17["fruitIcon"]:
+        fail("17주 서양배 SVG 누락: %r" % (w17["fruitIcon"][:120],))
+    if "<svg" not in w17["cmpIcon"] or "#12947e" not in w17["cmpIcon"]:
+        fail("신용카드 비교 아이콘 누락: %r" % (w17["cmpIcon"][:120],))
+    if not w17["dueText"].startswith("출산 예정일 ") or "D+" in w17["dueText"] or "D-" in w17["dueText"]:
+        fail("예정일 줄 문구 오류: %r" % (w17["dueText"],))
+
+    # ---- 히어로 SVG·비교 로직: 전 주수 구간 + 대표 주수 ----
+    ha = out["heroArt"]
+    if ha["artCount"] < 14 or ha["distinctKeys"] < 14:
+        fail("과일 SVG 종류 부족: art=%r distinct=%r" % (ha["artCount"], ha["distinctKeys"]))
+    if ha["badWeeks"]:
+        fail("히어로 과일 전 주수 구간 오류 주수: %r" % (ha["badWeeks"],))
+    if ha["parse"] != [14, 9.5, 0.1, 51]:
+        fail("태아 길이 파싱: %r" % (ha["parse"],))
+    f17 = ha["f17"]
+    if (f17["key"], f17["title"], f17["len"], f17["wt"], f17["cmpText"]) != ("pear", "서양배만 해졌어요", "약 14cm", "약 180g", "신용카드(8.6cm)의 1.6배"):
+        fail("17주 과일 데이터: %r" % (f17,))
+    f32 = ha["f32"]
+    if (f32["key"], f32["title"], f32["len"], f32["wt"], f32["cmpText"]) != ("celery", "셀러리 다발만 해졌어요", "약 42cm", "약 1.7kg", "2L 생수병(31cm)의 1.4배"):
+        fail("32주 과일 데이터: %r" % (f32,))
+    if ha["f4"]["key"] != "seed" or ha["f8"]["key"] != "raspberry" or ha["f12"]["key"] != "lime" or ha["f24"]["key"] != "corn" or ha["f40"]["key"] != "pumpkin":
+        fail("구간별 대표 SVG 매핑 오류: %r" % ([(x["w"], x["key"]) for x in ha["weeks"] if x["w"] in (4, 8, 12, 24, 40)],))
+    cmp = ha["cmp"]
+    cmp_want = {
+        "tiny": "쌀알·콩알만 한 크기", "berry": "블루베리 지름과 비슷해요", "buds": "에어팟 케이스(6cm)의 0.7배",
+        "cardSame": "신용카드(8.6cm)와 비슷해요", "card14": "신용카드(8.6cm)의 1.6배",
+        "bottle": "500ml 생수병(21cm)의 1.2배", "bottleBig": "2L 생수병(31cm)의 1.4배"
+    }
+    for k, want in cmp_want.items():
+        if cmp.get(k) != want:
+            fail("생활 사물 비교(%s): 기대 %r, 실제 %r" % (k, want, cmp.get(k)))
+    if ("<svg" not in ha["svg17"] or "viewBox=\"0 0 100 100\"" not in ha["svg17"] or "#f7a8b8" not in ha["svg17"]
+            or "undefined" in ha["svg17"] or ha["svg17"] == ha["svg32"] or "<svg" not in ha["svg32"]):
+        fail("과일 SVG 출력 오류: %r / %r" % (ha["svg17"][:80], ha["svg32"][:80]))
+
+    # 기본(5주 4일) 히어로: 초기 단계 pill·씨앗 SVG·작은 크기 비교
+    h5 = json.loads(ctx.eval("""JSON.stringify({
+      stage: __render['#heroStage.text'] || '', stageHidden: document.querySelector('#heroStage').hidden,
+      name: __render['#fruitName.text'] || '', len: __render['#fruitSize.text'] || '',
+      wt: __render['#fruitWeight.text'] || '', cmp: __render['#sizeCompare.text'] || '',
+      icon: (__render['#fruitIcon'] || ''), due: __render['#dueText.text'] || ''
+    })"""))
+    if h5["stage"] != "임신 초기" or h5["stageHidden"]:
+        fail("5주 단계 pill: %r" % (h5,))
+    if (h5["name"], h5["len"], h5["wt"], h5["cmp"]) != ("참깨만 해졌어요", "약 0.3cm", "1g 미만", "쌀알·콩알만 한 크기"):
+        fail("5주 히어로 과일 표시: %r" % (h5,))
+    if "<svg" not in h5["icon"] or "#efd6a6" not in h5["icon"]:
+        fail("5주 씨앗 SVG 누락")
+
+    # 32주 히어로: 셀러리 SVG + 2L 생수병 비교
+    ctx_32 = run_app(prefill=False)
+    h32 = json.loads(ctx_32.eval(r"""
+    (function(){
+      var now = new Date();
+      var t = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      var due = MamiKkomCore.isoOf(t + (280 - 32 * 7) * 86400000);
+      document.querySelector('#dueInput').value = due;
+      document.querySelector('#profileForm')._ev.submit[0]({ preventDefault: function(){} });
+      return JSON.stringify({
+        week: __render['#heroWeek.text'] || '', day: __render['#heroDay.text'] || '',
+        stage: __render['#heroStage.text'] || '',
+        name: __render['#fruitName.text'] || '', cmp: __render['#sizeCompare.text'] || '',
+        icon: (__render['#fruitIcon'] || ''), cmpIcon: (__render['#sizeCompareIcon'] || ''),
+        pct: __render['#heroPct.text'] || '', days: __render['#heroDays.text'] || '',
+        dday: __render['#heroDday.text'] || ''
+      });
+    })()
+    """))
+    if h32["week"] != "32" or h32["day"] != "0일차" or h32["stage"] != "임신 후기":
+        fail("32주 히어로 주수·단계: %r" % (h32,))
+    if h32["name"] != "셀러리 다발만 해졌어요" or h32["cmp"] != "2L 생수병(31cm)의 1.4배":
+        fail("32주 히어로 과일·비교: %r" % (h32,))
+    if "#b9dd8a" not in h32["icon"] or "#b9dd8a" in w17["fruitIcon"]:
+        fail("32주 셀러리 SVG가 17주 서양배와 구분되지 않음")
+    if h32["pct"] != "80%" or h32["days"] != "224" or h32["dday"] != "D-56":
+        fail("32주 진행률·D-day: %r" % (h32,))
+
+    # 출산 후 히어로: 단계 pill·크기 박스 숨김, 일 경과 표시
+    ctx_post = run_app(prefill=False)
+    hp = json.loads(ctx_post.eval(r"""
+    (function(){
+      var now = new Date();
+      var t = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      var due = MamiKkomCore.isoOf(t - 20 * 86400000);
+      document.querySelector('#dueInput').value = due;
+      document.querySelector('#profileForm')._ev.submit[0]({ preventDefault: function(){} });
+      return JSON.stringify({
+        week: __render['#heroWeek.text'] || '', unit: __render['#heroWeekUnit.text'] || '',
+        day: __render['#heroDay.text'] || '', stageHidden: document.querySelector('#heroStage').hidden,
+        boxHidden: document.querySelector('#sizeBox').hidden, dday: __render['#heroDday.text'] || '',
+        pct: __render['#heroPct.text'] || '', shareHidden: document.querySelector('#copyShareLink').hidden,
+        due: __render['#dueText.text'] || ''
+      });
+    })()
+    """))
+    if (hp["week"], hp["unit"], hp["day"]) != ("20", "일", "경과"):
+        fail("출산 후 주수 표시: %r" % (hp,))
+    if not hp["stageHidden"] or not hp["boxHidden"]:
+        fail("출산 후 단계 pill·크기 박스가 숨겨지지 않음: %r" % (hp,))
+    if hp["dday"] != "D+20" or hp["pct"] != "100%" or hp["shareHidden"]:
+        fail("출산 후 D-day·진행률·공유 버튼: %r" % (hp,))
+    if not hp["due"].startswith("출산 예정일 "):
+        fail("출산 후 예정일 줄: %r" % (hp["due"],))
+
+    # 미입력: 깨짐 없이 예정일 안내 + 공유·단계 pill 숨김
+    ctx_empty = run_app(prefill=False)
+    he = json.loads(ctx_empty.eval("""JSON.stringify({
+      due: __render['#dueText.text'] || '', shareHidden: document.querySelector('#copyShareLink').hidden,
+      stageHidden: document.querySelector('#heroStage').hidden, stage: __render['#heroStage.text'] || '',
+      summary: __render['#profileSummary.text'] || ''
+    })"""))
+    if he["due"] != "출산 예정일을 입력해 주세요" or not he["shareHidden"] or not he["stageHidden"]:
+        fail("미입력 히어로 상태: %r" % (he,))
+    if he["summary"] != "아직 입력하지 않았어요":
+        fail("미입력 요약 문구: %r" % (he["summary"],))
 
     # 지난 항목 한 번에 완료 + 되돌리기 토스트
     m2 = json.loads(ctx_m.eval(r"""
@@ -924,7 +1133,7 @@ def main():
         if not ctx.execute_pending_job():
             break
     share_toast = ctx.eval("__render['#toast.text'] || ''")
-    if "배우자에게 보내면 같은 주수로 열려요" not in share_toast:
+    if share_toast != "주수 링크를 복사했어요 (체크 기록은 각 기기에 저장돼요)":
         fail("공유 토스트 문구: %r" % (share_toast,))
 
     # URL 파라미터(주수 링크) 로드·갱신 검증
