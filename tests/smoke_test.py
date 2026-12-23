@@ -731,8 +731,10 @@ def main():
         if not v:
             fail("index.html 구조 확인(%s)" % k)
     css_checks = {
-        "sage": ("--sage:#4f6f52" in css_src) and ("--sage-soft:#eef3ec" in css_src) and ("--sage-deep:#3d5740" in css_src),
+        "sage": ("--sage:#12947e" in css_src) and ("--sage-soft:#eaf6f3" in css_src) and ("--sage-deep:#0c6f5f" in css_src),
         "noOldEmerald": ("0d7a5f" not in css_src) and ("e6f5ef" not in css_src),
+        "noOldSage": all(x not in css_src for x in ("4f6f52", "eef3ec", "f1f5ee", "3d5740", "86a888", "c8d7c4")),
+        "mintLiterals": all(x in css_src for x in ("#56c6b1", "#bde0d8", "#eff8f6")),
         "tabular": "tabular-nums" in css_src and 'font-feature-settings:"tnum" 1' in css_src,
         "sansFallback": '"Noto Sans CJK KR"' in css_src,
     }
