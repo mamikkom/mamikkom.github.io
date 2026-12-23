@@ -79,57 +79,82 @@
   };
 
   /* ---------------------------------------------------------
-     2. 주차별 할 일 (w: [시작주, 끝주])
+     2. 임신·출산 단계별 할 일 · 정부지원 (단일 원천)
+        · 기존 주차별 할 일(TASKS)·주요 검사 일정(EXAMS)·임신·정부지원(GOV_ITEMS)을
+          전수 대조해 같은 항목은 하나로 합쳤습니다.
+        · stage: 임신 초기 / 임신 중기 / 임신 후기 / 출산 후 · w: [시작주, 끝주]
+        · ongoing: true → 임신 기간 내내 챙기는 습관
+        · legacy: 예전 저장 데이터(체크)에서 이어받을 옛 ID
      --------------------------------------------------------- */
-  var TASKS = [
-    { id: "t01", w: [4, 6],  cat: "건강", n: "임신 확인하고 첫 진료 예약하기", d: "테스트 후 산부인과에서 초음파로 확인해요. 마지막 생리 첫날을 메모해 두면 주수 계산이 정확해져요." },
-    { id: "t02", w: [4, 8],  cat: "건강", n: "엽산 복용 시작하기", d: "임신 전 3개월부터 초기까지 하루 400µg이 기본이에요. 이미 먹고 있다면 제품 함량만 확인해요." },
-    { id: "t03", w: [4, 8],  cat: "건강", n: "먹는 약·영양제 점검하기", d: "복용 중인 약과 건강기능식품을 병원에 알려 주세요. 임의로 끊기보다 상담이 먼저예요." },
-    { id: "t04", w: [6, 9],  cat: "검사", n: "첫 초음파로 심박 확인하기", d: "태낭과 심박을 확인하고 예정일을 다시 계산해요." },
-    { id: "t05", w: [7, 10], cat: "행정", n: "임신확인서 발급받기", d: "회사 제출과 각종 지원 신청에 필요해요. 한 번 발급받아 두면 두고두고 써요." },
-    { id: "t06", w: [8, 11], cat: "건강", n: "입덧 대비하기", d: "한 번에 많이 먹기보다 조금씩 자주. 냄새가 힘들면 찬 음식이 도움이 돼요." },
-    { id: "t07", w: [9, 12], cat: "검사", n: "1차 기형아 선별검사 예약하기", d: "보통 11~13주에 초음파와 혈액검사로 진행해요." },
-    { id: "t08", w: [10, 13], cat: "검사", n: "니프티 검사 상담하기", d: "선택 검사예요. 비용과 결과 해석, 추가 검사 필요성을 병원에서 먼저 상담하세요." },
-    { id: "t09", w: [10, 14], cat: "행정", n: "보건소 임산부 지원 확인하기", d: "엽산·철분제, 임산부 등록, 지역별 혜택을 확인해요." },
-    { id: "t10", w: [11, 14], cat: "마음", n: "임신 사실 공유 시점 정하기", d: "회사·가족에게 언제 알릴지 정해요. 안정기 이후가 편하다면 그때도 괜찮아요." },
-    { id: "t11", w: [12, 16], cat: "준비", n: "임부복·편한 속옷 준비하기", d: "배가 나오기 전부터 허리와 골반이 편한 옷이 필요해요." },
-    { id: "t12", w: [14, 18], cat: "검사", n: "2차 기형아 검사 받기", d: "보통 15~20주에 해요. 1차 결과와 함께 상담해요." },
-    { id: "t13", w: [14, 20], cat: "건강", n: "철분제 시작 상담하기", d: "16주 전후부터 철분 필요량이 늘어요. 공복 또는 식후 1시간이 흡수에 좋아요." },
-    { id: "t14", w: [16, 20], cat: "건강", n: "태동 기록 시작하기", d: "18~22주쯤 처음 느껴요. 하루 중 조용한 시간에 움직임을 세어 보세요." },
-    { id: "t15", w: [16, 22], cat: "검사", n: "중기 정밀 초음파 예약하기", d: "20~24주에 뇌·심장·척추 등 구조를 자세히 확인해요." },
-    { id: "t16", w: [18, 24], cat: "행정", n: "산모·신생아 건강관리 지원 알아보기", d: "출산 예정일 40일 전부터 신청할 수 있어요. 지역 기준과 본인부담을 확인하세요." },
-    { id: "t17", w: [20, 24], cat: "마음", n: "성별·이름 후보 정해 보기", d: "알고 싶을 때 확인해요. 이름 후보는 미리 적어 두면 마음이 편해요." },
-    { id: "t18", w: [20, 26], cat: "행정", n: "태아보험 검토하기", d: "가입 가능 시기와 보장 공백을 비교해요. 선택 사항이에요." },
-    { id: "t19", w: [22, 26], cat: "준비", n: "산후조리원·산후도우미 예약하기", d: "인기 지역은 일찍 마감돼요. 견적과 취소 규정을 함께 확인하세요." },
-    { id: "t20", w: [24, 28], cat: "검사", n: "임신성 당뇨 선별검사 받기", d: "24~28주에 해요. 검사 전 금식 여부를 병원에 확인하세요." },
-    { id: "t21", w: [24, 28], cat: "검사", n: "빈혈 검사 함께 확인하기", d: "철분제 복용 중이라도 수치를 확인해 용량을 조정해요." },
-    { id: "t22", w: [26, 30], cat: "준비", n: "출산가방 큰 품목 정하기", d: "유모차·카시트·아기침대처럼 오래 쓰는 물건부터 정해요." },
-    { id: "t23", w: [28, 32], cat: "건강", n: "3분기 몸 상태 점검하기", d: "숨참·골반 통증·다리 저림이 늘어요. 압박스타킹과 수면 자세를 조정해요." },
-    { id: "t24", w: [28, 34], cat: "준비", n: "출산·모유수유 교육 듣기", d: "병원·보건소 무료 강좌를 활용하면 실제 준비에 도움이 돼요." },
-    { id: "t25", w: [30, 34], cat: "준비", n: "출산가방 싸기", d: "산모·아기 용품을 나눠 지퍼백에 담고, 보호자용 서류를 한곳에 모아요." },
-    { id: "t26", w: [32, 36], cat: "준비", n: "신생아 옷·용품 세탁하고 정리하기", d: "출생 계절에 맞춰 옷 두께를 정하고 새 옷은 한 번 세탁해요." },
-    { id: "t27", w: [34, 36], cat: "검사", n: "막달 검사 받기", d: "35~37주에 혈액·소변·심전도와 B군 연쇄상구균 검사(병원별)를 진행해요." },
-    { id: "t28", w: [34, 37], cat: "건강", n: "분만 방법 상담하기", d: "자연분만·무통분만·제왕절개 가능 여부를 병원과 상의해요." },
-    { id: "t29", w: [35, 38], cat: "행정", n: "출산휴가·급여 신청 준비하기", d: "회사 인사팀에 필요한 서류와 일정을 미리 확인해요." },
-    { id: "t30", w: [36, 38], cat: "건강", n: "병원에 갈 타이밍 익히기", d: "진통 간격, 양수, 출혈, 태동 감소 시 연락 기준을 보호자와 공유해요." },
-    { id: "t31", w: [36, 39], cat: "준비", n: "보호자 연락·이동 계획 세우기", d: "밤에도 바로 갈 수 있게 병원까지 경로와 연락 순서를 정해요." },
-    { id: "t32", w: [37, 40], cat: "검사", n: "주 1회 진찰 받기", d: "태아 성장과 양수, 태동을 확인해요." },
-    { id: "t33", w: [38, 40], cat: "행정", n: "출생신고·아동수당 준비하기", d: "출생 후 14일 안에 출생신고. 부모급여·아동수당 신청도 함께 알아봐요." },
-    { id: "t34", w: [39, 41], cat: "건강", n: "예정일이 지나면 병원 지침 따르기", d: "예정일보다 늦어도 흔해요. 41주 전후 유도분만 상담 일정을 확인하세요." },
-    { id: "t35", w: [4, 40],  cat: "건강", n: "물을 갈증 전에 조금씩 마시기", d: "소변 색이 진하면 더 마셔요. 한 번에 많이 마시기보다 나눠서 마셔요.", ongoing: true },
-    { id: "t36", w: [4, 40],  cat: "건강", n: "몸이 편한 날은 30분 산책하기", d: "통증·출혈이 있으면 쉬고 병원에 문의해요. 무리하지 않는 게 먼저예요.", ongoing: true }
-  ];
-  var TASK_ICON = { "검사": "🩺", "건강": "🌿", "행정": "📄", "준비": "🧺", "마음": "💛" };
+  var PLAN_STAGES = ["임신 초기", "임신 중기", "임신 후기", "출산 후"];
+  var PLAN_STAGE_EMOJI = { "임신 초기": "🌱", "임신 중기": "🌿", "임신 후기": "🌳", "출산 후": "🍼" };
+  var PLAN_STAGE_WEEKS = { "임신 초기": "4~13주", "임신 중기": "14~27주", "임신 후기": "28~40주", "출산 후": "출산 후" };
+  var PLAN_CATS = ["검사", "보건소", "정부지원", "건강", "준비", "마음"];
+  var PLAN_CAT_EMOJI = { "검사": "🩺", "보건소": "🏥", "정부지원": "🎫", "건강": "🌿", "준비": "🧺", "마음": "💛" };
+  var PLAN_ITEMS = [
+    /* ── 임신 초기 (4~13주) ── */
+    { id: "t01", stage: "임신 초기", w: [4, 6], cat: "건강", n: "임신 확인하고 첫 진료 예약하기", d: "테스트 후 산부인과에서 초음파로 확인해요. 마지막 생리 첫날을 메모해 두면 주수 계산이 정확해져요." },
+    { id: "t02", stage: "임신 초기", w: [4, 8], cat: "건강", n: "엽산 복용 시작하기", d: "임신 전 3개월부터 초기까지 하루 400µg이 기본이에요. 이미 먹고 있다면 제품 함량만 확인해요." },
+    { id: "t03", stage: "임신 초기", w: [4, 8], cat: "건강", n: "먹는 약·영양제 점검하기", d: "복용 중인 약과 건강기능식품을 병원에 알려 주세요. 임의로 끊기보다 상담이 먼저예요." },
+    { id: "g02", stage: "임신 초기", w: [5, 13], cat: "정부지원", n: "국민행복카드(임신·출산 진료비 지원) 신청", d: "국민행복카드로 임신·출산 진료비를 결제해요. 카드사·복지로에서 지원 금액과 사용 기간을 확인하세요.", link: "https://www.bokjiro.go.kr", legacy: ["g03"] },
+    { id: "g06", stage: "임신 초기", w: [5, 13], cat: "정부지원", n: "다자녀·한부모 지원 확인", d: "해당된다면 추가 지원과 감면이 있어요." },
+    { id: "t04", stage: "임신 초기", w: [6, 9], cat: "검사", n: "첫 초음파로 심박 확인하기", d: "태낭과 심박을 확인하고 예정일을 다시 계산해요." },
+    { id: "g01", stage: "임신 초기", w: [7, 10], cat: "정부지원", n: "임신확인서 발급", d: "회사 제출과 각종 지원 신청에 필요해요. 한 번 발급받아 두면 두고두고 써요.", legacy: ["t05"] },
+    { id: "g04", stage: "임신 초기", w: [8, 14], cat: "보건소", n: "보건소 임산부 등록·엽산·철분제 지원", d: "보건소에 임산부 등록을 하면 엽산·철분제와 지역 보건 서비스·교육 안내를 받을 수 있어요. 수령 시기와 수량은 지역마다 달라요.", legacy: ["g05", "t09"] },
+    { id: "t06", stage: "임신 초기", w: [8, 11], cat: "건강", n: "입덧 대비하기", d: "한 번에 많이 먹기보다 조금씩 자주. 냄새가 힘들면 찬 음식이 도움이 돼요." },
+    { id: "e2", stage: "임신 초기", w: [10, 13], cat: "검사", n: "니프티 검사", d: "선택 검사예요. 비용·결과 해석·추가 검사 필요성을 병원에서 먼저 상담하세요.", legacy: ["t08"] },
+    { id: "e1", stage: "임신 초기", w: [11, 13], cat: "검사", n: "1차 기형아 선별검사", d: "보통 11~13주에 초음파(목덜미투명대)와 혈액검사로 진행해요. 검사 전 예약이 필요해요.", legacy: ["t07"] },
+    { id: "g07", stage: "임신 초기", w: [11, 13], cat: "보건소", n: "산전 검사비 지원 확인", d: "기형아·정밀 초음파 등 산전 검사 항목의 지원 여부와 신청 방법을 거주지 지자체·보건소에서 확인해요." },
+    { id: "t10", stage: "임신 초기", w: [11, 14], cat: "마음", n: "임신 사실 공유 시점 정하기", d: "회사·가족에게 언제 알릴지 정해요. 안정기 이후가 편하다면 그때도 괜찮아요." },
+    { id: "t11", stage: "임신 초기", w: [12, 16], cat: "준비", n: "임부복·편한 속옷 준비하기", d: "배가 나오기 전부터 허리와 골반이 편한 옷이 필요해요." },
 
-  /* 주요 검사 일정 */
-  var EXAMS = [
-    { id: "e1", n: "1차 기형아 선별검사", w: [11, 13], note: "초음파 목덜미투명대 + 혈액검사" },
-    { id: "e2", n: "니프티 검사 (선택)", w: [10, 13], note: "산전 기형아 선별검사 상담 후 결정" },
-    { id: "e3", n: "2차 기형아 검사", w: [15, 20], note: "혈청 검사 또는 정밀 초음파로 대체" },
-    { id: "e4", n: "중기 정밀 초음파", w: [20, 24], note: "뇌·심장·척추·내부 장기 구조 확인" },
-    { id: "e5", n: "임신성 당뇨 선별검사", w: [24, 28], note: "포도당 부하 검사, 빈혈 검사 함께" },
-    { id: "e6", n: "막달 검사", w: [35, 37], note: "혈액·소변·심전도, B군 연쇄상구균(병원별)" }
+    /* ── 임신 중기 (14~27주) ── */
+    { id: "g11", stage: "임신 중기", w: [14, 27], cat: "정부지원", n: "임산부 배려 제도 확인", d: "지하철 배려석·배려 임산부증, 주차 배려 등 지역별 제도를 확인해요." },
+    { id: "t13", stage: "임신 중기", w: [14, 20], cat: "건강", n: "철분제 시작 상담하기", d: "16주 전후부터 철분 필요량이 늘어요. 공복 또는 식후 1시간이 흡수에 좋아요. 보건소 지원 여부도 함께 확인해요." },
+    { id: "e3", stage: "임신 중기", w: [15, 20], cat: "검사", n: "2차 기형아 검사", d: "보통 15~20주에 해요. 혈청 검사 또는 정밀 초음파로 대체하며, 1차 결과와 함께 상담해요.", legacy: ["t12"] },
+    { id: "t14", stage: "임신 중기", w: [16, 20], cat: "건강", n: "태동 기록 시작하기", d: "18~22주쯤 처음 느껴요. 하루 중 조용한 시간에 움직임을 세어 보세요." },
+    { id: "g10", stage: "임신 중기", w: [16, 27], cat: "정부지원", n: "육아용품 대여·중고 지원 확인", d: "지자체·육아종합지원센터의 육아용품 대여·중고 지원 사업을 확인해요." },
+    { id: "e4", stage: "임신 중기", w: [20, 24], cat: "검사", n: "중기 정밀 초음파", d: "20~24주에 뇌·심장·척추·내부 장기 구조를 자세히 확인해요.", legacy: ["t15"] },
+    { id: "t17", stage: "임신 중기", w: [20, 24], cat: "마음", n: "성별·이름 후보 정해 보기", d: "알고 싶을 때 확인해요. 이름 후보는 미리 적어 두면 마음이 편해요." },
+    { id: "g09", stage: "임신 중기", w: [20, 26], cat: "정부지원", n: "태아보험 검토", d: "선택 사항이에요. 가입 가능 시기와 보장 공백을 비교해요.", legacy: ["t18"] },
+    { id: "g08", stage: "임신 중기", w: [22, 26], cat: "준비", n: "산후조리원 예약", d: "인기 지역은 일찍 마감돼요. 견적·취소·환불 규정과 신생아실 운영을 함께 확인하세요.", legacy: ["t19"] },
+    { id: "e5", stage: "임신 중기", w: [24, 28], cat: "검사", n: "임신성 당뇨·빈혈 검사", d: "24~28주에 포도당 부하 검사로 확인해요. 빈혈 검사도 함께 보고, 철분제 복용 중이라도 수치를 확인해 용량을 조정해요. 검사 전 금식 여부는 병원에 확인하세요.", legacy: ["t20", "t21"] },
+
+    /* ── 임신 후기 (28~40주) ── */
+    { id: "t23", stage: "임신 후기", w: [28, 32], cat: "건강", n: "3분기 몸 상태 점검하기", d: "숨참·골반 통증·다리 저림이 늘어요. 압박스타킹과 수면 자세를 조정해요." },
+    { id: "g13", stage: "임신 후기", w: [28, 40], cat: "정부지원", n: "출산축하금·출산장려금 확인", d: "지자체마다 금액과 신청 시기가 달라요. 거주지 시·군·구청에서 확인해요." },
+    { id: "t24", stage: "임신 후기", w: [28, 34], cat: "준비", n: "출산·모유수유 교육 듣기", d: "병원·보건소 무료 강좌를 활용하면 실제 준비에 도움이 돼요." },
+    { id: "g14", stage: "임신 후기", w: [30, 40], cat: "정부지원", n: "배우자 출산휴가 확인", d: "회사 규정과 사용 기간을 인사팀에 확인해요.", link: "https://www.moel.go.kr" },
+    { id: "g16", stage: "임신 후기", w: [30, 36], cat: "준비", n: "출산가방 준비", d: "35주 전후로 미리 싸 두면 마음이 편해요. 유모차·카시트·아기침대처럼 오래 쓰는 큰 품목부터 정하고, 산모·아기 용품은 나눠 지퍼백에 담아요. 보호자용 서류는 한곳에 모아요.", legacy: ["t22", "t25"] },
+    { id: "t26", stage: "임신 후기", w: [32, 36], cat: "준비", n: "신생아 옷·용품 세탁하고 정리하기", d: "출생 계절에 맞춰 옷 두께를 정하고 새 옷은 한 번 세탁해요." },
+    { id: "g12", stage: "임신 후기", w: [34, 40], cat: "정부지원", n: "산모·신생아 건강관리 지원 신청", d: "출산 예정일 40일 전(약 34주)부터 신청할 수 있어요. 소득 기준과 본인부담을 확인하세요.", link: "https://www.bokjiro.go.kr", legacy: ["t16"] },
+    { id: "t28", stage: "임신 후기", w: [34, 37], cat: "건강", n: "분만 방법 상담하기", d: "자연분만·무통분만·제왕절개 가능 여부를 병원과 상의해요." },
+    { id: "e6", stage: "임신 후기", w: [35, 37], cat: "검사", n: "막달 검사", d: "35~37주에 혈액·소변·심전도와 B군 연쇄상구균 검사(병원별)를 진행해요.", legacy: ["t27"] },
+    { id: "g15", stage: "임신 후기", w: [35, 38], cat: "정부지원", n: "출산전후휴가·육아휴직 신청", d: "회사 인사팀에 필요한 서류와 일정을 미리 확인해요. 출산휴가 급여는 고용보험에서 신청해요.", link: "https://www.moel.go.kr", legacy: ["t29"] },
+    { id: "t30", stage: "임신 후기", w: [36, 38], cat: "건강", n: "병원에 갈 타이밍 익히기", d: "진통 간격, 양수, 출혈, 태동 감소 시 연락 기준을 보호자와 공유해요." },
+    { id: "t31", stage: "임신 후기", w: [36, 39], cat: "준비", n: "보호자 연락·이동 계획 세우기", d: "밤에도 바로 갈 수 있게 병원까지 경로와 연락 순서를 정해요." },
+    { id: "t32", stage: "임신 후기", w: [37, 40], cat: "검사", n: "주 1회 진찰 받기", d: "태아 성장과 양수, 태동을 확인해요." },
+    { id: "t34", stage: "임신 후기", w: [39, 41], cat: "건강", n: "예정일이 지나면 병원 지침 따르기", d: "예정일보다 늦어도 흔해요. 41주 전후 유도분만 상담 일정을 확인하세요." },
+
+    /* ── 출산 후 ── */
+    { id: "g17", stage: "출산 후", cat: "정부지원", n: "출생신고", d: "출생 후 14일 이내에 신고해요. 출생신고를 하면 아동수당·부모급여 등 후속 신청을 이어서 할 수 있어요.", link: "https://www.gov.kr", legacy: ["t33"] },
+    { id: "g21", stage: "출산 후", cat: "정부지원", n: "첫만남이용권 신청", d: "출생아 1인당 200만 원(둘째 이상 300만 원) 바우처를 국민행복카드로 받아요. 출생일로부터 2년 안에 신청·사용해요.", link: "https://www.bokjiro.go.kr" },
+    { id: "g18", stage: "출산 후", cat: "정부지원", n: "부모급여 신청", d: "만 2세 미만 아동에게 0세 월 100만 원, 1세 월 50만 원을 지원해요(2026년 기준). 출생일부터 60일 안에 신청하면 출생 월부터 소급 지원돼요.", link: "https://www.bokjiro.go.kr" },
+    { id: "g22", stage: "출산 후", cat: "정부지원", n: "아동수당 신청", d: "만 9세 미만 아동에게 월 10만 원(지역에 따라 10~13만 원)을 지급해요. 출생신고 후 읍·면·동 행정복지센터 또는 복지로에서 신청해요.", link: "https://www.bokjiro.go.kr" },
+    { id: "g19", stage: "출산 후", cat: "정부지원", n: "건강보험 자격·피부양자 확인", d: "출산 후 가족 관계와 보험료를 확인해요.", link: "https://www.nhis.or.kr" },
+    { id: "g20", stage: "출산 후", cat: "정부지원", n: "신생아 예방접종 일정 확인", d: "B형간염·BCG 등 접종 시기를 소아과에 확인해요." },
+
+    /* ── 임신 기간 내내 ── */
+    { id: "t35", stage: "임신 초기", w: [4, 40], cat: "건강", ongoing: true, n: "물을 갈증 전에 조금씩 마시기", d: "소변 색이 진하면 더 마셔요. 한 번에 많이 마시기보다 나눠서 마셔요." },
+    { id: "t36", stage: "임신 초기", w: [4, 40], cat: "건강", ongoing: true, n: "몸이 편한 날은 30분 산책하기", d: "통증·출혈이 있으면 쉬고 병원에 문의해요. 무리하지 않는 게 먼저예요." }
   ];
+
+  /* 예전 저장 데이터(체크)에서 새 항목으로 이어받을 옛 ID → 새 ID */
+  var LEGACY_PLAN_ALIAS = {
+    t05: ["g01"], t07: ["e1"], t08: ["e2"], t09: ["g04"], t12: ["e3"], t15: ["e4"], t16: ["g12"],
+    t18: ["g09"], t19: ["g08"], t20: ["e5"], t21: ["e5"], t22: ["g16"], t25: ["g16"], t27: ["e6"],
+    t29: ["g15"], t33: ["g17"], g03: ["g02"], g05: ["g04"], g18: ["g18", "g22"]
+  };
 
   /* ---------------------------------------------------------
      3. 시기별 영양제
@@ -211,32 +236,10 @@
   ];
 
   /* ---------------------------------------------------------
-     4. 임신·정부지원 체크리스트
+     4. (통합됨) 임신·정부지원 체크리스트
+        → 2번 PLAN_ITEMS로 1번 탭(내 주수·할 일)에 합쳤습니다.
+           같은 항목은 하나로 병합했고, 예전 ID는 LEGACY_PLAN_ALIAS로 이어받습니다.
      --------------------------------------------------------- */
-  var GOV_STAGES = ["임신 초기", "임신 중기", "임신 후기", "출산 후"];
-  var GOV_STAGE_EMOJI = { "임신 초기": "🌱", "임신 중기": "🌿", "임신 후기": "🌳", "출산 후": "🍼" };
-  var GOV_ITEMS = [
-    { id: "g01", stage: "임신 초기", n: "임신확인서 발급", note: "회사 제출, 각종 지원 신청에 필요해요." },
-    { id: "g02", stage: "임신 초기", n: "국민행복카드 신청", note: "임신·출산 진료비 바우처를 받는 카드예요.", link: "https://www.bokjiro.go.kr" },
-    { id: "g03", stage: "임신 초기", n: "임신·출산 진료비 지원 확인", note: "국민행복카드로 병원비를 결제해요. 지원 금액과 사용 기간을 확인하세요." },
-    { id: "g04", stage: "임신 초기", n: "보건소 임산부 등록", note: "엽산·철분제, 지역 보건 서비스와 교육 안내를 받아요." },
-    { id: "g05", stage: "임신 초기", n: "엽산·철분제 보건소 지원 확인", note: "지역별 수령 시기와 수량이 달라요." },
-    { id: "g06", stage: "임신 초기", n: "다자녀·한부모 지원 확인", note: "해당된다면 추가 지원과 감면이 있어요." },
-    { id: "g07", stage: "임신 중기", n: "산전 검사 지원 확인", note: "기형아·정밀초음파 등 항목별 지원 여부를 확인해요." },
-    { id: "g08", stage: "임신 중기", n: "산후조리원 예약", note: "견적, 취소·환불 규정, 신생아실 운영을 함께 확인하세요." },
-    { id: "g09", stage: "임신 중기", n: "태아보험 검토 (선택)", note: "가입 가능 시기와 보장 공백을 비교해요. 선택 사항이에요." },
-    { id: "g10", stage: "임신 중기", n: "육아용품 대여·중고 지원 확인", note: "지자체·육아종합지원센터의 대여 사업을 확인해요." },
-    { id: "g11", stage: "임신 중기", n: "임산부 배려 제도 확인", note: "지하철 배려석, 주차 배려 등 지역별 제도를 확인해요." },
-    { id: "g12", stage: "임신 후기", n: "산모·신생아 건강관리 지원 신청", note: "출산 예정일 40일 전부터 신청할 수 있어요. 소득 기준과 본인부담을 확인하세요.", link: "https://www.bokjiro.go.kr" },
-    { id: "g13", stage: "임신 후기", n: "출산축하금·출산장려금 확인", note: "지자체마다 금액과 신청 시기가 달라요." },
-    { id: "g14", stage: "임신 후기", n: "배우자 출산휴가 확인", note: "회사 규정과 사용 기간을 인사팀에 확인해요." },
-    { id: "g15", stage: "임신 후기", n: "출산전후휴가·육아휴직 신청", note: "필요 서류와 급여 신청 일정을 미리 확인해요." },
-    { id: "g16", stage: "임신 후기", n: "출산가방 준비", note: "35주 전후로 미리 싸 두면 마음이 편해요." },
-    { id: "g17", stage: "출산 후", n: "출생신고", note: "출생 후 14일 이내에 신고해요.", link: "https://www.gov.kr" },
-    { id: "g18", stage: "출산 후", n: "부모급여·아동수당 신청", note: "출생신고 후 신청해요. 첫 달은 직접 신청해야 할 수 있어요.", link: "https://www.bokjiro.go.kr" },
-    { id: "g19", stage: "출산 후", n: "건강보험 자격·피부양자 확인", note: "출산 후 가족 관계와 보험료를 확인해요.", link: "https://www.nhis.or.kr" },
-    { id: "g20", stage: "출산 후", n: "신생아 예방접종 일정 확인", note: "B형간염·BCG 등 접종 시기를 소아과에 확인해요." }
-  ];
 
   /* ---------------------------------------------------------
      5. 출산·신생아 준비물 (link 필드에 제휴 링크를 넣을 수 있어요)
@@ -621,8 +624,9 @@
      --------------------------------------------------------- */
   var K = {
     profile: CONFIG.storagePrefix + ".profile",
-    tasks: CONFIG.storagePrefix + ".tasks",
-    checks: CONFIG.storagePrefix + ".checks"
+    tasks: CONFIG.storagePrefix + ".tasks",     /* 예전 주차별 할 일 체크(이전 호환용) */
+    checks: CONFIG.storagePrefix + ".checks",   /* 준비물 체크 */
+    plan: CONFIG.storagePrefix + ".plan"        /* 1번 탭: 단계별 할 일·정부지원 체크 */
   };
 
   function readStore(key, fallback) {
@@ -640,6 +644,40 @@
     } catch (e) {
       return false;
     }
+  }
+
+  /* ---------------------------------------------------------
+     7-0. 1번 탭 체크 저장 — 예전 키(mamikkom.v1.tasks · checks의 g 항목)에서
+          한 번 이어받고, 지금은 mamikkom.v1.plan 하나에 저장합니다.
+     --------------------------------------------------------- */
+  function planItemById(id) {
+    for (var i = 0; i < PLAN_ITEMS.length; i++) if (PLAN_ITEMS[i].id === id) return PLAN_ITEMS[i];
+    return null;
+  }
+
+  function migrateLegacyPlan(tasksDone, checks) {
+    var out = {};
+    function addLegacy(id) {
+      var targets = LEGACY_PLAN_ALIAS[id] || [id];
+      for (var j = 0; j < targets.length; j++) {
+        if (planItemById(targets[j])) out[targets[j]] = true;
+      }
+    }
+    Object.keys(tasksDone || {}).forEach(function (id) { if (tasksDone[id]) addLegacy(id); });
+    Object.keys(checks || {}).forEach(function (id) { if (checks[id] && /^g/.test(id)) addLegacy(id); });
+    return out;
+  }
+
+  function loadPlan() {
+    var stored = readStore(K.plan, null);
+    if (stored && typeof stored === "object") {
+      var clean = {};
+      Object.keys(stored).forEach(function (id) { if (stored[id] && planItemById(id)) clean[id] = true; });
+      return clean;
+    }
+    var migrated = migrateLegacyPlan(readStore(K.tasks, {}) || {}, readStore(K.checks, {}) || {});
+    writeStore(K.plan, migrated);
+    return migrated;
   }
 
   /* ---------------------------------------------------------
@@ -824,44 +862,37 @@
     return PHASES[0];
   }
 
-  function inTaskWeek(task, week) {
-    return week >= task.w[0] && week <= task.w[1];
+  function inPlanWeek(item, week) {
+    if (item.ongoing) return true;
+    return !!(item.w && week >= item.w[0] && week <= item.w[1]);
   }
 
-  function filterTasks(range, week, done) {
-    done = done || {};
-    var list = [];
-    for (var i = 0; i < TASKS.length; i++) {
-      var t = TASKS[i];
-      if (range === "now") {
-        if (inTaskWeek(t, week)) list.push(t);
-      } else if (range === "soon") {
-        if (t.w[1] >= week && t.w[0] <= week + 4) list.push(t);
-      } else if (range === "done") {
-        if (done[t.id]) list.push(t);
-      } else {
-        list.push(t);
-      }
-    }
-    list.sort(function (a, b) {
-      var ao = a.ongoing ? 1 : 0, bo = b.ongoing ? 1 : 0;
-      if (ao !== bo) return ao - bo;
-      if (a.w[0] !== b.w[0]) return a.w[0] - b.w[0];
-      return a.w[1] - b.w[1];
-    });
-    return list;
-  }
-
-  function examWindow(exam, dueMs) {
-    var start = dueMs - (280 - exam.w[0] * 7) * DAY;
-    var end = dueMs - (280 - (exam.w[1] * 7 + 6)) * DAY;
+  function planWindow(item, dueMs) {
+    if (!item || !item.w) return null;
+    var start = dueMs - (280 - item.w[0] * 7) * DAY;
+    var end = dueMs - (280 - (item.w[1] * 7 + 6)) * DAY;
     return { start: start, end: end };
   }
 
-  function examState(exam, week) {
-    if (week > exam.w[1]) return "past";
-    if (week < exam.w[0]) return "next";
-    return "now";
+  function planItemsForWeek(week) {
+    return PLAN_ITEMS.filter(function (it) { return inPlanWeek(it, week); });
+  }
+
+  function planMissedItems(week, done) {
+    done = done || {};
+    return PLAN_ITEMS.filter(function (it) {
+      return !it.ongoing && it.w && it.w[1] < week && !done[it.id];
+    }).sort(function (a, b) { return a.w[0] - b.w[0] || a.w[1] - b.w[1]; });
+  }
+
+  function planPostItems() {
+    return PLAN_ITEMS.filter(function (it) { return it.stage === "출산 후"; });
+  }
+
+  function planWeekLabel(item) {
+    if (item.ongoing) return "임신 기간 내내";
+    if (!item.w) return "출산 후";
+    return item.w[0] === item.w[1] ? item.w[0] + "주" : item.w[0] + "~" + item.w[1] + "주";
   }
 
   function checkStats(items, checks) {
@@ -900,10 +931,13 @@
   var state = {
     profile: null,
     gest: null,
-    tasksDone: {},
+    planDone: {},
+    weekView: "now",
+    planCat: "all",
+    planQuery: "",
+    planUndone: false,
+    missedOpen: false,
     checks: {},
-    taskRange: "now",
-    chkView: "gov",
     chkCat: "all",
     chkQuery: "",
     chkUndone: false,
@@ -1237,130 +1271,211 @@
     $("#dueText").textContent = "출산 예정일 " + fmtKo(due, true) + (g.dday < 0 ? " · D+" + (-g.dday) : "");
   }
 
-  /* ---------------- 할 일 ---------------- */
-  function renderTasks() {
+  /* ---------------- 1번 탭: 지금 주수 / 전체 단계별 ---------------- */
+  var PLAN_CAT_ORDER = { "검사": 1, "보건소": 2, "정부지원": 3, "건강": 4, "준비": 5, "마음": 6 };
+  var WEEK_VIEWS = ["now", "all"];
+
+  function planRowHtml(it, opts) {
+    opts = opts || {};
+    var done = !!state.planDone[it.id];
+    var g = state.gest;
+    var isNow = !!(g && g.ok && g.state !== "post" && g.state !== "pre" && inPlanWeek(it, g.week));
+    var weekText = planWeekLabel(it);
+    var inputId = "plan-" + it.id;
+    var link = safeUrl(it.link);
+    var tags = '<span class="plan-tag cat">' + (PLAN_CAT_EMOJI[it.cat] || "") + " " + esc(it.cat) + "</span>" +
+      '<span class="plan-tag week">' + esc(weekText) + "</span>" +
+      (isNow && opts.showNow ? '<span class="plan-tag now">이번 주</span>' : "") +
+      (done ? '<span class="plan-tag done-tag">완료</span>' : "");
+    var dateRange = "";
+    if (g && g.ok && g.state !== "post" && g.state !== "pre" && it.w) {
+      var win = planWindow(it, g.due);
+      if (win) dateRange = '<p class="plan-date">예정일 기준 ' + fmtRange(win.start, win.end) + "</p>";
+    }
+    return '<div class="plan-row' + (done ? " done" : "") + '">' +
+      '<input class="chk-box" type="checkbox" id="' + inputId + '" data-plan="' + esc(it.id) + '"' + (done ? " checked" : "") + '>' +
+      '<div class="plan-body">' +
+        '<label class="plan-name" for="' + inputId + '">' + esc(it.n) + '</label>' +
+        '<div class="plan-tags">' + tags + '</div>' +
+        '<p class="plan-note">' + esc(it.d) + '</p>' +
+        dateRange +
+        (link ? '<a class="chk-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">공식 안내 보기 <span aria-hidden="true">↗</span></a>' : "") +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderNowView() {
     var g = state.gest;
     if (!state.profile || !g || !g.ok || g.state === "pre") return;
-    var week = g.week;
-    var list = filterTasks(state.taskRange, week, state.tasksDone);
-    var box = $("#taskList");
-    var empty = $("#taskEmpty");
-    var count = $("#taskCount");
+    var box = $("#nowList");
     if (!box) return;
+    var isPost = g.state === "post";
+    var list, missed;
+    if (isPost) {
+      list = planPostItems();
+      missed = PLAN_ITEMS.filter(function (it) { return !!it.w && !it.ongoing && !state.planDone[it.id]; });
+    } else {
+      list = planItemsForWeek(g.week);
+      missed = planMissedItems(g.week, state.planDone);
+    }
+    list = list.slice().sort(function (a, b) {
+      var ao = a.ongoing ? 1 : 0, bo = b.ongoing ? 1 : 0;
+      if (ao !== bo) return ao - bo;
+      var ac = PLAN_CAT_ORDER[a.cat] || 9, bc = PLAN_CAT_ORDER[b.cat] || 9;
+      if (ac !== bc) return ac - bc;
+      if (a.w && b.w && a.w[0] !== b.w[0]) return a.w[0] - b.w[0];
+      return 0;
+    });
 
+    var titleEl = $("#nowTitle");
+    if (titleEl) titleEl.textContent = isPost ? "출산 후 챙길 일" : "이번 주 챙길 일";
+    var doneNow = list.filter(function (it) { return state.planDone[it.id]; }).length;
+    if ($("#nowCount")) $("#nowCount").textContent = list.length ? (list.length - doneNow) + "개 남음 · " + list.length + "개" : "";
+    var note = $("#nowNote");
+    if (note) {
+      note.textContent = isPost
+        ? "출산 후 2주가 지났어요. 출생신고·첫만남이용권·부모급여·아동수당처럼 지금 챙길 일만 모았어요."
+        : g.week + "주 " + g.day + "일 차에 해당하는 검사·보건소·정부지원·건강 할 일만 모았어요.";
+    }
+    var empty = $("#nowEmpty");
     if (!list.length) {
       box.innerHTML = "";
-      empty.hidden = false;
-      count.textContent = "0개";
-      if (state.taskRange === "done") empty.textContent = "아직 완료한 항목이 없어요. 하나씩 체크해 보세요.";
-      else if (state.taskRange === "now") empty.textContent = "이번 주에 해당하는 할 일이 없어요. '앞으로 4주'를 확인해 보세요.";
-      else empty.textContent = "해당하는 할 일이 없어요. 범위를 바꿔 보세요.";
-      return;
+      if (empty) { empty.hidden = false; empty.textContent = "이번 주에 해당하는 항목이 없어요. '전체 단계별'에서 모든 단계를 확인해 보세요."; }
+    } else {
+      if (empty) empty.hidden = true;
+      box.innerHTML = list.map(function (it) { return planRowHtml(it, { showNow: true }); }).join("");
     }
-    empty.hidden = true;
+
+    var mBox = $("#missedBox");
+    if (mBox) {
+      if (missed.length) {
+        mBox.hidden = false;
+        $("#missedSummary").textContent = (isPost ? "임신 기간 중 체크하지 않은 항목 " : "놓친 이전 항목 ") + missed.length + "개 · 펼쳐서 확인하기";
+        $("#missedList").innerHTML = missed.map(function (it) { return planRowHtml(it); }).join("");
+        mBox.open = !!state.missedOpen;
+      } else {
+        mBox.hidden = true;
+        mBox.open = false;
+        $("#missedList").innerHTML = "";
+      }
+    }
+    var hint = $("#postHint");
+    if (hint) {
+      hint.hidden = isPost;
+      hint.textContent = "출산 후에는 출생신고 · 첫만남이용권 · 부모급여 · 아동수당이 기다려요. '전체 단계별'에서 미리 볼 수 있어요.";
+    }
+  }
+
+  function renderAllView() {
+    var box = $("#planList");
+    if (!box) return;
+    var s = checkStats(PLAN_ITEMS, state.planDone);
+    if ($("#planPct")) $("#planPct").textContent = s.pct + "%";
+    if ($("#planDone")) $("#planDone").textContent = "완료 " + s.done + " / " + s.total;
+    if ($("#planLeft")) $("#planLeft").textContent = "남은 " + (s.total - s.done) + "개";
+    if ($("#planBar")) $("#planBar").style.width = s.pct + "%";
+
+    var cats = $("#planCats");
+    if (cats) {
+      var catsHtml = '<button class="chip' + (state.planCat === "all" ? " on" : "") + '" type="button" data-plan-cat="all">전체 <small style="opacity:.65">' + PLAN_ITEMS.length + "</small></button>";
+      PLAN_CATS.forEach(function (c) {
+        var n = PLAN_ITEMS.filter(function (it) { return it.cat === c; }).length;
+        catsHtml += '<button class="chip' + (state.planCat === c ? " on" : "") + '" type="button" data-plan-cat="' + esc(c) + '">' + (PLAN_CAT_EMOJI[c] || "") + " " + esc(c) + ' <small style="opacity:.65">' + n + "</small></button>";
+      });
+      cats.innerHTML = catsHtml;
+    }
+
+    var q = state.planQuery.trim().toLowerCase();
+    var filtered = PLAN_ITEMS.filter(function (it) {
+      if (state.planCat !== "all" && it.cat !== state.planCat) return false;
+      if (state.planUndone && state.planDone[it.id]) return false;
+      if (q && (it.n + " " + it.d + " " + it.cat + " " + planWeekLabel(it)).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
 
     var groups = [];
-    var ongoing = [];
-    list.forEach(function (t) {
-      if (t.ongoing) { ongoing.push(t); return; }
-      var key = t.w[0] + "-" + t.w[1];
-      var grp = null;
-      for (var i = 0; i < groups.length; i++) if (groups[i].key === key) grp = groups[i];
-      if (!grp) { grp = { key: key, start: t.w[0], end: t.w[1], items: [] }; groups.push(grp); }
-      grp.items.push(t);
-    });
-
-    function weekLabel(grp) {
-      return grp.start === grp.end ? grp.start + "주" : grp.start + "~" + grp.end + "주";
-    }
-
-    function rowHtml(t) {
-      var done = !!state.tasksDone[t.id];
-      var isNow = inTaskWeek(t, week);
-      return '<label class="task-item' + (done ? " done" : "") + '">' +
-        '<input class="task-check" type="checkbox" data-task="' + esc(t.id) + '"' + (done ? " checked" : "") + '>' +
-        '<span class="task-body">' +
-          '<span class="task-name">' + esc(t.n) +
-            (done ? '<span class="task-done-tag">완료</span>' : (isNow ? '<span class="task-done-tag" style="background:var(--coral-soft);color:var(--coral-deep)">이번 주</span>' : "")) +
-          '</span>' +
-          '<span class="task-desc">' + TASK_ICON[t.cat] + " " + esc(t.d) + '</span>' +
-        '</span>' +
-      '</label>';
-    }
-
-    var html = groups.map(function (grp) {
-      var nowIn = week >= grp.start && week <= grp.end;
-      return '<div class="task-group">' +
-        '<p class="task-week">' + weekLabel(grp) + (nowIn ? '<span class="now">이번 주</span>' : "") + '</p>' +
-        grp.items.map(rowHtml).join("") +
-      '</div>';
-    }).join("");
-
-    if (ongoing.length) {
-      html += '<div class="task-group"><p class="task-week">임신 기간 내내</p>' + ongoing.map(rowHtml).join("") + '</div>';
-    }
-    box.innerHTML = html;
-
-    var remain = list.filter(function (t) { return !state.tasksDone[t.id]; }).length;
-    if (state.taskRange === "done") count.textContent = list.length + "개 완료";
-    else count.textContent = remain + "개 남음 · 전체 " + list.length + "개";
-  }
-
-  function initTasks() {
-    $("#taskFilters").addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-range]");
-      if (!btn) return;
-      state.taskRange = btn.getAttribute("data-range");
-      $$("#taskFilters .chip").forEach(function (c) { c.classList.toggle("on", c === btn); });
-      renderTasks();
-    });
-    $("#taskList").addEventListener("change", function (e) {
-      var cb = e.target.closest("[data-task]");
-      if (!cb) return;
-      var id = cb.getAttribute("data-task");
-      if (cb.checked) state.tasksDone[id] = true;
-      else delete state.tasksDone[id];
-      if (!writeStore(K.tasks, state.tasksDone)) toast("저장 공간을 쓸 수 없어 이번 화면에만 적용돼요");
-      renderTasks();
-      renderNowChecks();
-    });
-  }
-
-  function renderExams() {
-    var box = $("#examList");
-    if (!box) return;
-    var g = state.gest;
-    if (!state.profile || !g || !g.ok) { box.innerHTML = ""; return; }
-    var week = g.week;
-    box.innerHTML = EXAMS.map(function (ex) {
-      var win = examWindow(ex, g.due);
-      var st = examState(ex, week);
-      var label = st === "past" ? "지난 시기" : (st === "now" ? "이번 주" : "예정");
-      return '<li class="tl-item ' + st + '">' +
-        '<span class="tl-dot" aria-hidden="true"></span>' +
-        '<p class="tl-title">' + esc(ex.n) + '</p>' +
-        '<p class="tl-meta"><span>' + ex.w[0] + "~" + ex.w[1] + '주</span><span>' + fmtRange(win.start, win.end) + '</span><span class="tl-status">' + label + '</span></p>' +
-        '<p class="tl-note">' + esc(ex.note) + '</p>' +
-      '</li>';
-    }).join("");
-  }
-
-  function renderNowChecks() {
-    var box = $("#nowChecks");
-    if (!box) return;
-    var g = state.gest;
-    if (!state.profile || !g || !g.ok) { box.innerHTML = ""; return; }
-    var list = filterTasks("now", g.week, state.tasksDone).filter(function (t) { return !state.tasksDone[t.id]; }).slice(0, 4);
-    if (!list.length) {
-      var next = filterTasks("soon", g.week, state.tasksDone).filter(function (t) { return !state.tasksDone[t.id]; }).slice(0, 3);
-      if (!next.length) {
-        box.innerHTML = '<li>이번 주 할 일을 모두 챙겼어요. 몸 편한 대로 쉬어 가요 🌿</li>';
-      } else {
-        box.innerHTML = next.map(function (t) { return "<li>" + esc(t.n) + "</li>"; }).join("");
+    PLAN_STAGES.forEach(function (st) {
+      var list = filtered.filter(function (it) { return it.stage === st && !it.ongoing; });
+      if (list.length) {
+        groups.push({
+          key: st, title: st, weeks: PLAN_STAGE_WEEKS[st], emoji: PLAN_STAGE_EMOJI[st], list: list,
+          total: PLAN_ITEMS.filter(function (it) { return it.stage === st && !it.ongoing; }).length
+        });
       }
-      return;
+    });
+    var ongoingList = filtered.filter(function (it) { return !!it.ongoing; });
+    if (ongoingList.length) {
+      groups.push({
+        key: "ongoing", title: "임신 기간 내내", weeks: "매주 챙기면 좋은 습관", emoji: "💧", list: ongoingList,
+        total: PLAN_ITEMS.filter(function (it) { return !!it.ongoing; }).length
+      });
     }
-    box.innerHTML = list.map(function (t) { return "<li>" + esc(t.n) + "</li>"; }).join("");
+
+    box.innerHTML = groups.map(function (grp) {
+      var done = grp.list.filter(function (it) { return state.planDone[it.id]; }).length;
+      return '<section class="plan-group" data-stage="' + esc(grp.key) + '" aria-label="' + esc(grp.title) + '">' +
+        '<div class="plan-group-head"><span class="plan-group-emoji" aria-hidden="true">' + grp.emoji + "</span>" +
+          '<div class="plan-group-title-wrap"><h3 class="plan-group-title">' + esc(grp.title) + "</h3>" +
+          '<span class="plan-group-weeks">' + esc(grp.weeks) + "</span></div>" +
+          '<span class="plan-group-meta">' + done + " / " + grp.total + "</span></div>" +
+        grp.list.map(function (it) { return planRowHtml(it); }).join("") +
+      "</section>";
+    }).join("");
+
+    if ($("#planEmpty")) $("#planEmpty").hidden = filtered.length > 0;
+    if ($("#planCount")) $("#planCount").textContent = filtered.length + "개 표시 · 전체 " + PLAN_ITEMS.length + "개";
+  }
+
+  function renderPlanViews() {
+    renderNowView();
+    renderAllView();
+  }
+
+  function setWeekView(view) {
+    if (WEEK_VIEWS.indexOf(view) < 0) view = "now";
+    state.weekView = view;
+    var isNow = view === "now";
+    var nowBtn = $("#viewNow"), allBtn = $("#viewAll");
+    if (nowBtn) { nowBtn.classList.toggle("on", isNow); nowBtn.setAttribute("aria-selected", isNow ? "true" : "false"); }
+    if (allBtn) { allBtn.classList.toggle("on", !isNow); allBtn.setAttribute("aria-selected", !isNow ? "true" : "false"); }
+    var nowPanel = $("#weekNowPanel"), allPanel = $("#weekAllPanel");
+    if (nowPanel) nowPanel.hidden = !isNow;
+    if (allPanel) allPanel.hidden = isNow;
+  }
+
+  function togglePlanDone(id, checked) {
+    if (checked) state.planDone[id] = true; else delete state.planDone[id];
+    if (!writeStore(K.plan, state.planDone)) toast("저장 공간을 쓸 수 없어 이번 화면에만 적용돼요");
+    renderPlanViews();
+  }
+
+  function initPlanViews() {
+    var nowBtn = $("#viewNow"), allBtn = $("#viewAll");
+    if (nowBtn) nowBtn.addEventListener("click", function () { setWeekView("now"); });
+    if (allBtn) allBtn.addEventListener("click", function () { setWeekView("all"); });
+    ["#nowList", "#missedList", "#planList"].forEach(function (sel) {
+      var el = $(sel);
+      if (!el) return;
+      el.addEventListener("change", function (e) {
+        var cb = e.target.closest("[data-plan]");
+        if (!cb) return;
+        togglePlanDone(cb.getAttribute("data-plan"), cb.checked);
+      });
+    });
+    var missed = $("#missedBox");
+    if (missed) missed.addEventListener("toggle", function () { state.missedOpen = missed.open; });
+    var cats = $("#planCats");
+    if (cats) cats.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-plan-cat]");
+      if (!btn) return;
+      state.planCat = btn.getAttribute("data-plan-cat");
+      renderAllView();
+    });
+    var search = $("#planSearch");
+    if (search) search.addEventListener("input", function (e) { state.planQuery = e.target.value; renderAllView(); });
+    var undone = $("#planUndone");
+    if (undone) undone.addEventListener("change", function (e) { state.planUndone = e.target.checked; renderAllView(); });
+    setWeekView(state.weekView);
   }
 
   /* ---------------- 영양제 ---------------- */
@@ -1426,17 +1541,10 @@
     });
   }
 
-  /* ---------------- 체크리스트 ---------------- */
-  function chkItems() { return state.chkView === "gov" ? GOV_ITEMS : BABY_ITEMS; }
-  function chkCats() { return state.chkView === "gov" ? GOV_STAGES : BABY_CATS; }
-
+  /* ---------------- 3번 탭: 출산·신생아 준비물 체크리스트 ---------------- */
   function tierRank(t) { return TIER_ORDER[t] || 3; }
   function tierAllowed(it) { return tierRank(it.tier) <= (TIER_ORDER[state.chkTier] || 3); }
-  function tierItems() {
-    var items = chkItems();
-    if (state.chkView === "gov") return items;
-    return items.filter(tierAllowed);
-  }
+  function tierItems() { return BABY_ITEMS.filter(tierAllowed); }
   function fmtWon(n) {
     var s = String(Math.round(n));
     var out = "";
@@ -1464,7 +1572,9 @@
       '<p class="best3-note">쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있는 링크예요. 가격은 ' + esc(BEST3_META.updatedAt) + ' 기준이에요.</p></div>';
   }
 
-  function renderTop1(id, p, open) { var url = safeUrl(p.url); var row = '<div class="top1-item">' + '<div class="top1-main">' + '<strong class="top1-name">' + esc(p.n) + '</strong>' + '<span class="top1-why">' + esc(p.why) + '</span>' + '<span class="top1-price">참고가 ' + fmtWon(p.price) + '원 <small>(' + esc(TOP1_META.updatedAt) + ' 기준·실제 판매가와 다를 수 있어요)</small></span>' + '</div>' + (url ? '<a class="top1-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer sponsored">쿠팡 보기 <span aria-hidden="true">↗</span></a>' : "") + '</div>'; return '<button class="top1-toggle' + (open ? " open" : "") + '" type="button" data-top1="' + esc(id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="top1-' + esc(id) + '">' + esc(TOP1_META.label) + ' <span class="top1-arrow" aria-hidden="true">▾</span></button>' + '<div class="top1-panel" id="top1-' + esc(id) + '"' + (open ? "" : " hidden") + '>' + row + '<p class="top1-note">쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있는 링크예요. 가격은 ' + esc(TOP1_META.updatedAt) + ' 기준이에요.</p></div>'; }  function updateChkStats() {
+  function renderTop1(id, p, open) { var url = safeUrl(p.url); var row = '<div class="top1-item">' + '<div class="top1-main">' + '<strong class="top1-name">' + esc(p.n) + '</strong>' + '<span class="top1-why">' + esc(p.why) + '</span>' + '<span class="top1-price">참고가 ' + fmtWon(p.price) + '원 <small>(' + esc(TOP1_META.updatedAt) + ' 기준·실제 판매가와 다를 수 있어요)</small></span>' + '</div>' + (url ? '<a class="top1-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer sponsored">쿠팡 보기 <span aria-hidden="true">↗</span></a>' : "") + '</div>'; return '<button class="top1-toggle' + (open ? " open" : "") + '" type="button" data-top1="' + esc(id) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="top1-' + esc(id) + '">' + esc(TOP1_META.label) + ' <span class="top1-arrow" aria-hidden="true">▾</span></button>' + '<div class="top1-panel" id="top1-' + esc(id) + '"' + (open ? "" : " hidden") + '>' + row + '<p class="top1-note">쿠팡 파트너스 활동의 일환으로 수수료를 받을 수 있는 링크예요. 가격은 ' + esc(TOP1_META.updatedAt) + ' 기준이에요.</p></div>'; }
+
+  function updateChkStats() {
     var items = tierItems();
     var s = checkStats(items, state.checks);
     $("#chkPct").textContent = s.pct + "%";
@@ -1474,11 +1584,10 @@
   }
 
   function renderChkFilters() {
-    var cats = chkCats();
     var items = tierItems();
-    var html = '<button class="chip' + (state.chkCat === "all" ? " on" : "") + '" type="button" data-cat="all">전체</button>';
-    cats.forEach(function (cat) {
-      var total = items.filter(function (i) { return (state.chkView === "gov" ? i.stage : i.cat) === cat; }).length;
+    var html = '<button class="chip' + (state.chkCat === "all" ? " on" : "") + '" type="button" data-cat="all">전체 <small style="opacity:.65">' + items.length + '</small></button>';
+    BABY_CATS.forEach(function (cat) {
+      var total = items.filter(function (i) { return i.cat === cat; }).length;
       html += '<button class="chip' + (state.chkCat === cat ? " on" : "") + '" type="button" data-cat="' + esc(cat) + '">' + esc(cat) + ' <small style="opacity:.65">' + total + '</small></button>';
     });
     $("#chkCats").innerHTML = html;
@@ -1486,23 +1595,13 @@
 
   function renderChecklist() {
     if (!$("#chkList")) return;
-    var items = chkItems();
-    var isGov = state.chkView === "gov";
+    var items = BABY_ITEMS;
     var scoped = tierItems();
     updateChkStats();
     renderChkFilters();
 
-    $("#chkTabGov").classList.toggle("on", isGov);
-    $("#chkTabBaby").classList.toggle("on", !isGov);
-    $("#chkTabGov").setAttribute("aria-selected", isGov ? "true" : "false");
-    $("#chkTabBaby").setAttribute("aria-selected", !isGov ? "true" : "false");
-    if (isGov) {
-      $("#chkSub").textContent = "임신·정부지원 " + GOV_ITEMS.length + "개";
-    } else {
-      $("#chkSub").textContent = "출산·신생아 준비물 " + scoped.length + "개" + (state.chkTier !== "maximal" ? " · 전체 " + BABY_ITEMS.length + "개" : "");
-    }
-    $("#chkSearch").placeholder = isGov ? "지원 이름으로 찾기 (예: 출생신고, 국민행복카드)" : "품목으로 찾기 (예: 젖병, 기저귀, 아기띠)";
-    $("#chkWarn").hidden = isGov;
+    $("#chkSub").textContent = "출산·신생아 준비물 " + scoped.length + "개" + (state.chkTier !== "maximal" ? " · 전체 " + BABY_ITEMS.length + "개" : "");
+    $("#chkSearch").placeholder = "품목으로 찾기 (예: 젖병, 기저귀, 아기띠)";
 
     var tierBox = $("#chkTiers");
     if (tierBox) {
@@ -1513,42 +1612,37 @@
         return '<button class="chip tier-chip' + (on ? " on" : "") + '" type="button" data-tier="' + t + '" aria-pressed="' + (on ? "true" : "false") + '">' + tierIcon[t] + ' ' + esc(TIER_LABELS[t]) + '</button>';
       }).join("");
     }
-    if ($("#chkTierBar")) $("#chkTierBar").hidden = isGov;
-    if ($("#chkAffil")) {
-      $("#chkAffil").hidden = isGov;
-      $("#chkAffil").textContent = isGov ? "" : BEST3_META.disclosure;
-    }
+    if ($("#chkAffil")) $("#chkAffil").textContent = BEST3_META.disclosure;
 
     var q = state.chkQuery.trim().toLowerCase();
     var filtered = scoped.filter(function (it) {
-      var cat = isGov ? it.stage : it.cat;
-      if (state.chkCat !== "all" && cat !== state.chkCat) return false;
+      if (state.chkCat !== "all" && it.cat !== state.chkCat) return false;
       if (state.chkUndone && state.checks[it.id]) return false;
       if (q && (it.n + " " + it.note).toLowerCase().indexOf(q) < 0) return false;
       return true;
     });
 
-    var cats = chkCats();
     var groups = [];
-    cats.forEach(function (cat) {
-      var list = filtered.filter(function (it) { return (isGov ? it.stage : it.cat) === cat; });
-      if (list.length) groups.push({ cat: cat, list: list, total: scoped.filter(function (it) { return (isGov ? it.stage : it.cat) === cat; }).length });
+    BABY_CATS.forEach(function (cat) {
+      var list = filtered.filter(function (it) { return it.cat === cat; });
+      if (list.length) groups.push({ cat: cat, list: list, total: scoped.filter(function (it) { return it.cat === cat; }).length });
     });
 
     var box = $("#chkList");
     box.innerHTML = groups.map(function (grp) {
       var done = grp.list.filter(function (it) { return state.checks[it.id]; }).length;
-      var emoji = isGov ? GOV_STAGE_EMOJI[grp.cat] : BABY_CAT_EMOJI[grp.cat];
       return '<section class="chk-group" data-cat="' + esc(grp.cat) + '" aria-label="' + esc(grp.cat) + '">' +
-        '<div class="chk-group-head"><span class="chk-group-emoji" aria-hidden="true">' + emoji + '</span>' +
+        '<div class="chk-group-head"><span class="chk-group-emoji" aria-hidden="true">' + BABY_CAT_EMOJI[grp.cat] + '</span>' +
           '<h3 class="chk-group-title">' + esc(grp.cat) + '</h3>' +
           '<span class="chk-group-meta">' + done + " / " + grp.total + '</span></div>' +
         grp.list.map(function (it) {
           var on = !!state.checks[it.id];
           var inputId = "chk-" + it.id;
           var link = safeUrl(it.link);
-          var best = (!isGov && BEST3[it.id]) ? BEST3[it.id] : null;
-          var open = !!(best && state.bestOpen[it.id]); var top1 = (!isGov && !best && TOP1[it.id]) ? TOP1[it.id] : null; var open1 = !!(top1 && state.top1Open[it.id]);
+          var best = BEST3[it.id] ? BEST3[it.id] : null;
+          var open = !!(best && state.bestOpen[it.id]);
+          var top1 = (!best && TOP1[it.id]) ? TOP1[it.id] : null;
+          var open1 = !!(top1 && state.top1Open[it.id]);
           return '<div class="chk-row' + (on ? " done" : "") + '">' +
             '<input class="chk-box" type="checkbox" id="' + inputId + '" data-check="' + esc(it.id) + '"' + (on ? " checked" : "") + '>' +
             '<div class="chk-body">' +
@@ -1564,8 +1658,7 @@
 
     $("#chkEmpty").hidden = filtered.length > 0;
     $("#chkCount").textContent = filtered.length + "개 표시 · 전체 " + items.length + "개";
-
-    if (!isGov) renderWarnings();
+    renderWarnings();
   }
 
   function renderWarnings() {
@@ -1579,16 +1672,6 @@
   }
 
   function initChecklist() {
-    $("#chkTabGov").addEventListener("click", function () {
-      state.chkView = "gov"; state.chkCat = "all"; state.chkQuery = "";
-      var s = $("#chkSearch"); if (s) s.value = "";
-      renderChecklist();
-    });
-    $("#chkTabBaby").addEventListener("click", function () {
-      state.chkView = "baby"; state.chkCat = "all"; state.chkQuery = "";
-      var s = $("#chkSearch"); if (s) s.value = "";
-      renderChecklist();
-    });
     $("#chkTiers").addEventListener("click", function (e) {
       var btn = e.target.closest("[data-tier]");
       if (!btn) return;
@@ -1621,10 +1704,10 @@
       var group = cb.closest(".chk-group");
       if (group) {
         var catName = group.getAttribute("data-cat");
-        var items = chkItems();
+        var items = BABY_ITEMS;
         var total = 0, doneCount = 0;
         for (var i = 0; i < items.length; i++) {
-          var c = state.chkView === "gov" ? items[i].stage : items[i].cat;
+          var c = items[i].cat;
           if (c !== catName) continue;
           total++;
           if (state.checks[items[i].id]) doneCount++;
@@ -1783,9 +1866,7 @@
     renderHeader();
     updateProfileSummary();
     renderHero();
-    renderTasks();
-    renderExams();
-    renderNowChecks();
+    renderPlanViews();
     renderSupplements();
     renderChecklist();
     renderEvents();
@@ -1802,7 +1883,7 @@
       state.profile = loadProfile();
       syncProfileToUrl(state.profile);
     }
-    if (e.key === K.tasks) state.tasksDone = readStore(K.tasks, {});
+    if (e.key === K.plan) state.planDone = loadPlan();
     if (e.key === K.checks) state.checks = readStore(K.checks, {});
     renderAll();
   }
@@ -1812,14 +1893,14 @@
     // 주소(URL)에 담긴 예정일을 먼저 읽고, 없으면 브라우저 저장소에서 읽습니다.
     state.profile = loadInitialProfile();
     if (state.profile) syncProfileToUrl(state.profile);
-    state.tasksDone = readStore(K.tasks, {}) || {};
+    state.planDone = loadPlan();
     state.checks = readStore(K.checks, {}) || {};
     state.today = todayUTC();
     state.gest = state.profile ? gestation(state.profile.due, state.today) : null;
 
     initTabs();
     initProfile();
-    initTasks();
+    initPlanViews();
     initSupplements();
     initChecklist();
     initEventsTab();
@@ -1845,12 +1926,17 @@
   var Core = {
     CONFIG: CONFIG,
     WEEK_DATA: WEEK_DATA,
-    TASKS: TASKS,
-    EXAMS: EXAMS,
+    PLAN_ITEMS: PLAN_ITEMS,
+    PLAN_STAGES: PLAN_STAGES,
+    PLAN_STAGE_EMOJI: PLAN_STAGE_EMOJI,
+    PLAN_STAGE_WEEKS: PLAN_STAGE_WEEKS,
+    PLAN_CATS: PLAN_CATS,
+    PLAN_CAT_EMOJI: PLAN_CAT_EMOJI,
+    LEGACY_PLAN_ALIAS: LEGACY_PLAN_ALIAS,
     PHASES: PHASES,
     INTERACTIONS: INTERACTIONS,
-    GOV_ITEMS: GOV_ITEMS,
     BABY_ITEMS: BABY_ITEMS,
+    BABY_CATS: BABY_CATS,
     BABY_WARN: BABY_WARN,
     BEST3: BEST3,
     BEST3_META: BEST3_META, TOP1: TOP1, TOP1_META: TOP1_META,
@@ -1861,9 +1947,14 @@
     weekData: weekData,
     phaseKeyFor: phaseKeyFor,
     phaseInfo: phaseInfo,
-    filterTasks: filterTasks,
-    examWindow: examWindow,
-    examState: examState,
+    planItemById: planItemById,
+    inPlanWeek: inPlanWeek,
+    planWindow: planWindow,
+    planItemsForWeek: planItemsForWeek,
+    planMissedItems: planMissedItems,
+    planPostItems: planPostItems,
+    planWeekLabel: planWeekLabel,
+    migrateLegacyPlan: migrateLegacyPlan,
     checkStats: checkStats,
     eventStatus: eventStatus,
     isEventOpen: isEventOpen,

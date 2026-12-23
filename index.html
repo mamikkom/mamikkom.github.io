@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>마미꼼 (MamiKkom) — 예비맘 주차별 케어</title>
 <meta name="description" content="출산 예정일만 입력하면 오늘 주수와 할 일, 시기별 영양제, 임신·출산 준비물 체크리스트, 임신축하박스·무료체험 소식을 한 화면에서 확인할 수 있어요.">
 <meta name="theme-color" content="#FBF7EF" media="(prefers-color-scheme: light)">
@@ -113,80 +113,102 @@
       <button class="btn btn-primary" type="button" id="emptySetupBtn">예정일 입력하기</button>
     </div>
 
-    <div class="grid-main" id="weekContent" hidden>
-      <div class="col">
-        <article class="card hero" aria-labelledby="heroTitle">
-          <h2 class="sr-only" id="heroTitle">현재 임신 주수</h2>
-          <div class="hero-top">
-            <div>
-              <p class="eyebrow" id="heroWeekLabel">현재 임신 주수</p>
-              <p class="hero-week"><span class="num" id="heroWeek">—</span><span class="unit" id="heroWeekUnit">주</span><span class="day" id="heroDay">—</span></p>
-            </div>
-            <div class="hero-dday">
-              <p class="eyebrow" id="heroDdayLabel">출산까지</p>
-              <span class="dday-pill" id="heroDday">D-—</span>
-            </div>
+    <div id="weekContent" hidden>
+      <article class="card hero" aria-labelledby="heroTitle">
+        <h2 class="sr-only" id="heroTitle">현재 임신 주수</h2>
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow" id="heroWeekLabel">현재 임신 주수</p>
+            <p class="hero-week"><span class="num" id="heroWeek">—</span><span class="unit" id="heroWeekUnit">주</span><span class="day" id="heroDay">—</span></p>
           </div>
+          <div class="hero-dday">
+            <p class="eyebrow" id="heroDdayLabel">출산까지</p>
+            <span class="dday-pill" id="heroDday">D-—</span>
+          </div>
+        </div>
 
-          <div class="hero-progress">
-            <div class="prog-top">
-              <span>임신 진행률 <strong id="heroPct">0%</strong></span>
-              <span><b id="heroDays">0</b> / 280일</span>
-            </div>
-            <div class="prog" role="progressbar" aria-label="임신 진행률" aria-valuemin="0" aria-valuemax="280" aria-valuenow="0" id="heroTrack">
-              <i id="heroBar" style="width:0%"></i>
-            </div>
+        <div class="hero-progress">
+          <div class="prog-top">
+            <span>임신 진행률 <strong id="heroPct">0%</strong></span>
+            <span><b id="heroDays">0</b> / 280일</span>
           </div>
+          <div class="prog" role="progressbar" aria-label="임신 진행률" aria-valuemin="0" aria-valuemax="280" aria-valuenow="0" id="heroTrack">
+            <i id="heroBar" style="width:0%"></i>
+          </div>
+        </div>
 
-          <div class="baby">
-            <span class="baby-emoji" id="fruitEmoji" aria-hidden="true">🌱</span>
-            <div class="baby-text">
-              <p class="baby-line">
-                <strong id="fruitName">태아 크기</strong>
-                <span aria-hidden="true">·</span><span id="fruitSize">—</span>
-                <span aria-hidden="true">·</span><span id="fruitWeight">—</span>
-              </p>
-              <p class="baby-tip" id="fruitTip">예정일을 입력하면 지금 크기를 보여 드려요.</p>
+        <div class="baby">
+          <span class="baby-emoji" id="fruitEmoji" aria-hidden="true">🌱</span>
+          <div class="baby-text">
+            <p class="baby-line">
+              <strong id="fruitName">태아 크기</strong>
+              <span aria-hidden="true">·</span><span id="fruitSize">—</span>
+              <span aria-hidden="true">·</span><span id="fruitWeight">—</span>
+            </p>
+            <p class="baby-tip" id="fruitTip">예정일을 입력하면 지금 크기를 보여 드려요.</p>
+          </div>
+        </div>
+
+        <p class="hero-due" id="dueText">출산 예정일을 입력해 주세요</p>
+      </article>
+
+      <div class="week-view">
+        <div class="seg big view-seg" role="tablist" aria-label="보기 방식">
+          <button class="seg-btn on" type="button" id="viewNow" role="tab" aria-selected="true" aria-controls="weekNowPanel">
+            <span aria-hidden="true">📍</span> 지금 주수
+          </button>
+          <button class="seg-btn" type="button" id="viewAll" role="tab" aria-selected="false" aria-controls="weekAllPanel">
+            <span aria-hidden="true">🗂️</span> 전체 단계별
+          </button>
+        </div>
+
+        <section id="weekNowPanel" role="tabpanel" aria-labelledby="viewNow">
+          <article class="card" aria-labelledby="nowTitle">
+            <div class="card-head">
+              <h2 id="nowTitle">이번 주 챙길 일</h2>
+              <span class="card-sub" id="nowCount"></span>
             </div>
-          </div>
+            <p class="view-note" id="nowNote"></p>
+            <div class="plan-list" id="nowList"></div>
+            <p class="empty small" id="nowEmpty" hidden></p>
+            <details class="missed" id="missedBox" hidden>
+              <summary id="missedSummary">놓친 이전 항목</summary>
+              <div class="plan-list" id="missedList"></div>
+            </details>
+            <p class="post-hint" id="postHint" hidden></p>
+          </article>
+        </section>
 
-          <p class="hero-due" id="dueText">출산 예정일을 입력해 주세요</p>
-        </article>
-
-        <article class="card" aria-labelledby="taskTitle">
-          <div class="card-head">
-            <h2 id="taskTitle">주차별 할 일</h2>
-            <span class="card-sub" id="taskCount"></span>
-          </div>
-          <div class="chips" id="taskFilters" role="group" aria-label="할 일 범위">
-            <button class="chip on" type="button" data-range="now">이번 주</button>
-            <button class="chip" type="button" data-range="soon">앞으로 4주</button>
-            <button class="chip" type="button" data-range="all">전체</button>
-            <button class="chip" type="button" data-range="done">완료</button>
-          </div>
-          <div class="task-list" id="taskList"></div>
-          <p class="empty small" id="taskEmpty" hidden>해당하는 할 일이 없어요. 범위를 바꿔 보세요.</p>
-          <p class="card-foot">체크한 항목은 이 브라우저에 저장돼요.</p>
-        </article>
+        <section id="weekAllPanel" role="tabpanel" aria-labelledby="viewAll" hidden>
+          <article class="card" aria-labelledby="allTitle">
+            <div class="card-head">
+              <h2 id="allTitle">임신·출산 단계별 할 일</h2>
+              <span class="card-sub">검사·보건소·정부지원</span>
+            </div>
+            <div class="chk-stats">
+              <span class="chk-pct" id="planPct">0%</span>
+              <span class="chk-done" id="planDone">완료 0 / 0</span>
+              <span class="chk-left" id="planLeft">남은 0개</span>
+            </div>
+            <div class="prog"><i id="planBar" style="width:0%"></i></div>
+            <div class="toolbar plan-toolbar">
+              <label class="search">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input type="search" id="planSearch" placeholder="지원 이름으로 찾기 (예: 출생신고, 국민행복카드)" aria-label="할 일·지원 검색">
+              </label>
+              <div class="chips" id="planCats" role="group" aria-label="분류 필터"></div>
+              <label class="switch-row">
+                <input type="checkbox" id="planUndone">
+                <span>미완료만 보기</span>
+              </label>
+            </div>
+            <p class="count-line" id="planCount"></p>
+            <div class="plan-list" id="planList"></div>
+            <p class="empty small" id="planEmpty" hidden>조건에 맞는 항목이 없어요.</p>
+            <p class="card-foot">체크한 항목은 이 브라우저에 저장돼요. 병원·지역마다 검사 시기와 항목, 지원 내용이 달라요. 진료 일정은 담당 의료진에게, 지원금은 거주지 보건소·행정복지센터에서 확인해 주세요.</p>
+          </article>
+        </section>
       </div>
-
-      <aside class="col">
-        <article class="card" aria-labelledby="examTitle">
-          <div class="card-head">
-            <h2 id="examTitle">주요 검사 일정</h2>
-            <span class="card-sub">예정일 기준 자동 계산</span>
-          </div>
-          <ol class="timeline" id="examList"></ol>
-          <p class="card-foot">병원·지역마다 검사 시기와 항목이 달라요. 진료 일정은 담당 의료진에게 확인해 주세요.</p>
-        </article>
-
-        <article class="card soft" aria-labelledby="nowTitle">
-          <div class="card-head">
-            <h2 id="nowTitle">이번 주 챙길 것</h2>
-          </div>
-          <ul class="check-bullets" id="nowChecks"></ul>
-        </article>
-      </aside>
     </div>
   </section>
 
@@ -233,26 +255,18 @@
 
   <!-- ================= 3. 준비물 체크리스트 ================= -->
   <section class="panel" id="panel-checklist" aria-labelledby="tabChk" hidden>
-    <h1 class="sr-only">임신·출산·육아 준비물 체크리스트</h1>
-
-    <div class="seg big" role="tablist" aria-label="체크리스트 종류">
-      <button class="seg-btn on" type="button" id="chkTabGov" role="tab" aria-selected="true" data-view="gov">
-        <span aria-hidden="true">🌱</span> 임신·정부지원
-      </button>
-      <button class="seg-btn" type="button" id="chkTabBaby" role="tab" aria-selected="false" data-view="baby">
-        <span aria-hidden="true">🍼</span> 출산·신생아 준비물
-      </button>
-    </div>
+    <h1 class="sr-only">출산·신생아 준비물 체크리스트</h1>
 
     <div class="tier-bar" id="chkTierBar">
       <div class="tier-chips" id="chkTiers" role="group" aria-label="준비 스타일 선택"></div>
       <p class="tier-note">선택한 스타일은 참고용 가이드이며, 언제든 바꿔 볼 수 있어요.</p>
     </div>
-    <p class="affil-disclosure" id="chkAffil" hidden></p>
+    <p class="affil-disclosure" id="chkAffil"></p>
+    <p class="affil-tip">링크가 '사용권한이 없습니다'로 보이면 잠시 후 쿠팡 앱이나 새 탭에서 열거나, 브라우저의 쿠팡 쿠키를 지운 뒤 다시 시도해 보세요.</p>
 
     <article class="card chk-hero">
       <div class="card-head">
-        <h2 id="tabChk">임신·출산 준비 체크리스트</h2>
+        <h2 id="tabChk">출산·신생아 준비물 체크리스트</h2>
         <span class="card-sub" id="chkSub"></span>
       </div>
       <div class="chk-stats">
@@ -267,7 +281,7 @@
     <div class="toolbar">
       <label class="search">
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <input type="search" id="chkSearch" placeholder="지원 이름으로 찾기 (예: 출생신고, 국민행복카드)" aria-label="체크리스트 검색">
+        <input type="search" id="chkSearch" placeholder="품목으로 찾기 (예: 젖병, 기저귀, 아기띠)" aria-label="준비물 검색">
       </label>
       <div class="chips" id="chkCats" role="group" aria-label="분류 필터"></div>
       <label class="switch-row">
