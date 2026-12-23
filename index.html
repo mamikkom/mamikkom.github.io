@@ -56,14 +56,40 @@
   <section class="panel on" id="panel-week" aria-labelledby="tabWeek">
     <h1 class="sr-only" id="tabWeek">내 주수와 할 일</h1>
 
-    <div class="card profile" id="profileCard">
-      <div class="profile-head">
-        <div>
-          <p class="eyebrow">내 출산 예정일</p>
-          <p class="profile-summary" id="profileSummary">아직 입력하지 않았어요</p>
-          <button class="profile-share" type="button" id="copyShareLink" hidden>🔗 내 주수 링크 복사</button>
+    <article class="card hero" id="profileCard" aria-labelledby="heroTitle">
+      <h2 class="sr-only" id="heroTitle">현재 임신 주수</h2>
+      <div class="hero-top">
+        <div class="hero-main">
+          <p class="eyebrow" id="heroWeekLabel">현재 임신 주수</p>
+          <p class="hero-week" id="heroWeekRow"><span class="num" id="heroWeek">—</span><span class="unit" id="heroWeekUnit">주</span><span class="day" id="heroDay">—</span></p>
+          <p class="profile-summary" id="profileSummary" hidden>아직 입력하지 않았어요</p>
         </div>
-        <button class="btn btn-ghost" type="button" id="profileToggle" aria-expanded="false" aria-controls="profileBody">설정하기</button>
+        <div class="hero-side">
+          <span class="dday-pill" id="heroDday">D-—</span>
+          <button class="hero-edit" type="button" id="profileToggle" aria-expanded="false" aria-controls="profileBody">수정</button>
+        </div>
+      </div>
+
+      <div class="hero-body" id="heroBody">
+        <div class="hero-progress">
+          <div class="prog-top">
+            <span>임신 진행률 <strong id="heroPct">0%</strong></span>
+            <span><b id="heroDays">0</b> / 280일</span>
+          </div>
+          <div class="prog" role="progressbar" aria-label="임신 진행률" aria-valuemin="0" aria-valuemax="280" aria-valuenow="0" id="heroTrack">
+            <i id="heroBar" style="width:0%"></i>
+          </div>
+        </div>
+
+        <p class="hero-baby">
+          <span class="baby-emoji" id="fruitEmoji" aria-hidden="true">🌱</span>
+          <span class="baby-line"><strong id="fruitName">태아 크기</strong> <span aria-hidden="true">·</span> <span id="fruitSize">—</span> <span aria-hidden="true">·</span> <span id="fruitWeight">—</span></span>
+        </p>
+
+        <div class="hero-foot">
+          <span class="hero-due" id="dueText">출산 예정일을 입력해 주세요</span>
+          <button class="profile-share" type="button" id="copyShareLink" hidden>🔗 배우자와 주수 공유</button>
+        </div>
       </div>
 
       <div class="profile-body" id="profileBody" hidden>
@@ -104,7 +130,7 @@
           <p class="privacy-note">입력한 예정일과 체크 상태는 <strong>이 브라우저에만</strong> 저장되고, 예정일은 주소(URL)에도 담겨 새로고침해도 유지돼요. 서버로 보내지 않아요. 주소를 공유하면 예정일이 함께 보여요.</p>
         </form>
       </div>
-    </div>
+    </article>
 
     <div class="week-empty card" id="heroEmpty" hidden>
       <div class="empty-emoji" aria-hidden="true">🌱</div>
@@ -114,44 +140,6 @@
     </div>
 
     <div id="weekContent" hidden>
-      <article class="card hero" aria-labelledby="heroTitle">
-        <h2 class="sr-only" id="heroTitle">현재 임신 주수</h2>
-        <div class="hero-top">
-          <div>
-            <p class="eyebrow" id="heroWeekLabel">현재 임신 주수</p>
-            <p class="hero-week"><span class="num" id="heroWeek">—</span><span class="unit" id="heroWeekUnit">주</span><span class="day" id="heroDay">—</span></p>
-          </div>
-          <div class="hero-dday">
-            <p class="eyebrow" id="heroDdayLabel">출산까지</p>
-            <span class="dday-pill" id="heroDday">D-—</span>
-          </div>
-        </div>
-
-        <div class="hero-progress">
-          <div class="prog-top">
-            <span>임신 진행률 <strong id="heroPct">0%</strong></span>
-            <span><b id="heroDays">0</b> / 280일</span>
-          </div>
-          <div class="prog" role="progressbar" aria-label="임신 진행률" aria-valuemin="0" aria-valuemax="280" aria-valuenow="0" id="heroTrack">
-            <i id="heroBar" style="width:0%"></i>
-          </div>
-        </div>
-
-        <div class="baby">
-          <span class="baby-emoji" id="fruitEmoji" aria-hidden="true">🌱</span>
-          <div class="baby-text">
-            <p class="baby-line">
-              <strong id="fruitName">태아 크기</strong>
-              <span aria-hidden="true">·</span><span id="fruitSize">—</span>
-              <span aria-hidden="true">·</span><span id="fruitWeight">—</span>
-            </p>
-            <p class="baby-tip" id="fruitTip">예정일을 입력하면 지금 크기를 보여 드려요.</p>
-          </div>
-        </div>
-
-        <p class="hero-due" id="dueText">출산 예정일을 입력해 주세요</p>
-      </article>
-
       <div class="week-view">
         <div class="seg big view-seg" role="tablist" aria-label="보기 방식">
           <button class="seg-btn on" type="button" id="viewNow" role="tab" aria-selected="true" aria-controls="weekNowPanel">
@@ -172,7 +160,10 @@
             <div class="plan-list" id="nowList"></div>
             <p class="empty small" id="nowEmpty" hidden></p>
             <details class="missed" id="missedBox" hidden>
-              <summary id="missedSummary">놓친 이전 항목</summary>
+              <summary id="missedSummary">지난 주수 항목</summary>
+              <div class="missed-actions">
+                <button class="btn btn-ghost btn-sm" type="button" id="missedComplete">지난 항목 한 번에 완료</button>
+              </div>
               <div class="plan-list" id="missedList"></div>
             </details>
             <p class="post-hint" id="postHint" hidden></p>

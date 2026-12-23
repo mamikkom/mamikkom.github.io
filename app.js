@@ -93,60 +93,60 @@
   var PLAN_CAT_EMOJI = { "검사": "🩺", "보건소": "🏥", "정부지원": "🎫", "건강": "🌿", "준비": "🧺", "마음": "💛" };
   var PLAN_ITEMS = [
     /* ── 임신 초기 (4~13주) ── */
-    { id: "t01", stage: "임신 초기", w: [4, 6], cat: "건강", n: "임신 확인하고 첫 진료 예약하기", d: "테스트 후 산부인과에서 초음파로 확인해요. 마지막 생리 첫날을 메모해 두면 주수 계산이 정확해져요." },
-    { id: "t02", stage: "임신 초기", w: [4, 8], cat: "건강", n: "엽산 복용 시작하기", d: "임신 전 3개월부터 초기까지 하루 400µg이 기본이에요. 이미 먹고 있다면 제품 함량만 확인해요." },
-    { id: "t03", stage: "임신 초기", w: [4, 8], cat: "건강", n: "먹는 약·영양제 점검하기", d: "복용 중인 약과 건강기능식품을 병원에 알려 주세요. 임의로 끊기보다 상담이 먼저예요." },
-    { id: "g02", stage: "임신 초기", w: [5, 13], cat: "정부지원", n: "국민행복카드(임신·출산 진료비 지원) 신청", d: "국민행복카드로 임신·출산 진료비를 결제해요. 카드사·복지로에서 지원 금액과 사용 기간을 확인하세요.", link: "https://www.bokjiro.go.kr", legacy: ["g03"] },
-    { id: "g06", stage: "임신 초기", w: [5, 13], cat: "정부지원", n: "다자녀·한부모 지원 확인", d: "해당된다면 추가 지원과 감면이 있어요." },
-    { id: "t04", stage: "임신 초기", w: [6, 9], cat: "검사", n: "첫 초음파로 심박 확인하기", d: "태낭과 심박을 확인하고 예정일을 다시 계산해요." },
-    { id: "g01", stage: "임신 초기", w: [7, 10], cat: "정부지원", n: "임신확인서 발급", d: "회사 제출과 각종 지원 신청에 필요해요. 한 번 발급받아 두면 두고두고 써요.", legacy: ["t05"] },
-    { id: "g04", stage: "임신 초기", w: [8, 14], cat: "보건소", n: "보건소 임산부 등록·엽산·철분제 지원", d: "보건소에 임산부 등록을 하면 엽산·철분제와 지역 보건 서비스·교육 안내를 받을 수 있어요. 수령 시기와 수량은 지역마다 달라요.", legacy: ["g05", "t09"] },
-    { id: "t06", stage: "임신 초기", w: [8, 11], cat: "건강", n: "입덧 대비하기", d: "한 번에 많이 먹기보다 조금씩 자주. 냄새가 힘들면 찬 음식이 도움이 돼요." },
-    { id: "e2", stage: "임신 초기", w: [10, 13], cat: "검사", n: "니프티 검사", d: "선택 검사예요. 비용·결과 해석·추가 검사 필요성을 병원에서 먼저 상담하세요.", legacy: ["t08"] },
-    { id: "e1", stage: "임신 초기", w: [11, 13], cat: "검사", n: "1차 기형아 선별검사", d: "보통 11~13주에 초음파(목덜미투명대)와 혈액검사로 진행해요. 검사 전 예약이 필요해요.", legacy: ["t07"] },
-    { id: "g07", stage: "임신 초기", w: [11, 13], cat: "보건소", n: "산전 검사비 지원 확인", d: "기형아·정밀 초음파 등 산전 검사 항목의 지원 여부와 신청 방법을 거주지 지자체·보건소에서 확인해요." },
-    { id: "t10", stage: "임신 초기", w: [11, 14], cat: "마음", n: "임신 사실 공유 시점 정하기", d: "회사·가족에게 언제 알릴지 정해요. 안정기 이후가 편하다면 그때도 괜찮아요." },
-    { id: "t11", stage: "임신 초기", w: [12, 16], cat: "준비", n: "임부복·편한 속옷 준비하기", d: "배가 나오기 전부터 허리와 골반이 편한 옷이 필요해요." },
+    { id: "t01", stage: "임신 초기", w: [4, 6], cat: "건강", n: "임신 확인하고 첫 진료 예약하기", d: "임신 테스트 양성이면 산부인과 첫 진료를 예약해요. 보통 임신 6~8주에 질초음파로 자궁 내 임신과 심박을 확인하고 예정일을 계산하니, 마지막 생리 시작일을 메모해 가요." },
+    { id: "t02", stage: "임신 초기", w: [4, 8], cat: "건강", n: "엽산 복용 시작하기", d: "임신 전 3개월~임신 초기 12주까지 하루 400µg 엽산을 먹어요. 이미 임신했다면 확인한 날부터 12주까지 챙기고, 보건소에 등록하면 엽산제를 무료로 받을 수 있어요(임신확인서·신분증 지참)." },
+    { id: "t03", stage: "임신 초기", w: [4, 8], cat: "건강", n: "먹는 약·영양제 점검하기", d: "복용 중인 처방약·일반약·건강기능식품 목록을 적어 첫 진료 때 산부인과에 보여 주세요. 비타민A 고함량, 이소트레티노인 등은 임신 중 피해야 하니 임의로 끊지 말고 의료진과 상담해 조정해요." },
+    { id: "g02", stage: "임신 초기", w: [5, 13], cat: "정부지원", n: "국민행복카드(임신·출산 진료비 지원) 신청", d: "임신 1회당 100만 원(다태아 140만 원) 바우처를 국민행복카드로 받아요. 산부인과에서 '건강보험 임신·출산 진료비 지급 신청서'를 받아 건강보험공단·카드사·정부24 중 한 곳에서 신청하고, 카드도 따로 발급해요(분만예정일부터 2년까지 사용).", link: "https://www.bokjiro.go.kr", legacy: ["g03"] },
+    { id: "g06", stage: "임신 초기", w: [5, 13], cat: "정부지원", n: "다자녀·한부모 가정 지원", d: "지자체별로 출산·양육비, 주거·교육비, 상하수도 감면 등 다자녀·한부모 지원이 달라요. 거주지 읍·면·동 행정복지센터나 복지로·정부24 보조금24에서 대상을 확인하고 신청하세요." },
+    { id: "t04", stage: "임신 초기", w: [6, 9], cat: "검사", n: "첫 초음파로 심박 확인하기", d: "첫 산부인과 진료에서 질초음파(또는 경복부 초음파)로 태낭·태아·심박동을 확인해요. 이때 마지막 생리 시작일을 알려 예정일을 잡고, 다태아 여부와 자궁 상태도 함께 봐요." },
+    { id: "g01", stage: "임신 초기", w: [7, 10], cat: "정부지원", n: "임신확인서 발급", d: "산부인과에서 분만예정일이 적힌 임신확인서를 발급받아요. 보건소 임산부 등록(엽산·철분제), 회사 출산휴가 신청, 각종 바우처 신청에 쓰이니 몇 부 받아 두세요.", legacy: ["t05"] },
+    { id: "g04", stage: "임신 초기", w: [8, 14], cat: "보건소", n: "보건소 임산부 등록·엽산·철분제 지원", d: "신분증과 임신확인서(또는 산모수첩)를 들고 주소지 보건소에 임산부 등록을 해요. 임신 12주까지 엽산제, 16주부터 분만 전까지 최대 5개월분 철분제를 무료로 받고, 표준모자보건수첩도 발급받아요(정부24 맘편한 임신으로도 신청).", legacy: ["g05", "t09"], link: "https://www.gov.kr/portal/onestopSvc/fertility" },
+    { id: "t06", stage: "임신 초기", w: [8, 11], cat: "건강", n: "입덧 대비하기", d: "한 번에 많이 먹지 말고 조금씩 자주, 공복을 피하고 물을 나눠 마셔요. 물도 못 삼키거나 체중이 줄면 탈수 우려가 있으니 산부인과에서 수액·약 처방을 상담하세요." },
+    { id: "e2", stage: "임신 초기", w: [10, 13], cat: "검사", n: "니프티(NIPT) 검사", d: "산모 혈액으로 태아 DNA를 분석해 다운증후군 등 염색체 이상 위험을 보는 선별 검사예요. 임신 10주 이후 가능하고 비급여라 병원별 비용이 달라요. 선택 검사이니 1차 기형아 검사와 함께 상담 후 정하세요.", legacy: ["t08"] },
+    { id: "e1", stage: "임신 초기", w: [11, 13], cat: "검사", n: "1차 기형아 선별검사", d: "임신 11~13주(보통 12주 전후)에 목덜미투명대(NT) 초음파와 산모 혈액검사로 다운증후군 등 위험도를 봐요. 초음파 급여 기준은 11~13주 정밀 초음파 1회라, 검사 전 예약이 필요해요.", legacy: ["t07"] },
+    { id: "g07", stage: "임신 초기", w: [11, 13], cat: "보건소", n: "산전 검사비 지원", d: "기형아·정밀 초음파·양수검사 등 산전 검사비 지원은 지자체마다 항목·금액·대상이 달라요. 거주지 보건소나 정부24 맘편한 임신에서 지원 내역을 확인하고 해당 서류를 챙기세요." },
+    { id: "t10", stage: "임신 초기", w: [11, 14], cat: "마음", n: "회사·가족에 임신 알리는 시점 정하기", d: "회사에는 출산전후휴가·배우자 출산휴가(출산예정일 50일 전부터 사용)를 쓰려면 인사팀에 임신 사실과 예정일을 미리 알려요. 가족·지인에게는 안정기에 알려도 괜찮아요." },
+    { id: "t11", stage: "임신 초기", w: [12, 16], cat: "준비", n: "임부복·편한 속옷 준비하기", d: "배가 나오기 시작하는 12~16주쯤부터 허리·복부를 조이지 않는 임부복과 임부팬티(배를 덮지 않는 낮은 디자인), 미끄럼 없는 편한 신발을 준비해요." },
 
     /* ── 임신 중기 (14~27주) ── */
-    { id: "g11", stage: "임신 중기", w: [14, 27], cat: "정부지원", n: "임산부 배려 제도 확인", d: "지하철 배려석·배려 임산부증, 주차 배려 등 지역별 제도를 확인해요." },
-    { id: "t13", stage: "임신 중기", w: [14, 20], cat: "건강", n: "철분제 시작 상담하기", d: "16주 전후부터 철분 필요량이 늘어요. 공복 또는 식후 1시간이 흡수에 좋아요. 보건소 지원 여부도 함께 확인해요." },
-    { id: "e3", stage: "임신 중기", w: [15, 20], cat: "검사", n: "2차 기형아 검사", d: "보통 15~20주에 해요. 혈청 검사 또는 정밀 초음파로 대체하며, 1차 결과와 함께 상담해요.", legacy: ["t12"] },
-    { id: "t14", stage: "임신 중기", w: [16, 20], cat: "건강", n: "태동 기록 시작하기", d: "18~22주쯤 처음 느껴요. 하루 중 조용한 시간에 움직임을 세어 보세요." },
-    { id: "g10", stage: "임신 중기", w: [16, 27], cat: "정부지원", n: "육아용품 대여·중고 지원 확인", d: "지자체·육아종합지원센터의 육아용품 대여·중고 지원 사업을 확인해요." },
-    { id: "e4", stage: "임신 중기", w: [20, 24], cat: "검사", n: "중기 정밀 초음파", d: "20~24주에 뇌·심장·척추·내부 장기 구조를 자세히 확인해요.", legacy: ["t15"] },
-    { id: "t17", stage: "임신 중기", w: [20, 24], cat: "마음", n: "성별·이름 후보 정해 보기", d: "알고 싶을 때 확인해요. 이름 후보는 미리 적어 두면 마음이 편해요." },
-    { id: "g09", stage: "임신 중기", w: [20, 26], cat: "정부지원", n: "태아보험 검토", d: "선택 사항이에요. 가입 가능 시기와 보장 공백을 비교해요.", legacy: ["t18"] },
-    { id: "g08", stage: "임신 중기", w: [22, 26], cat: "준비", n: "산후조리원 예약", d: "인기 지역은 일찍 마감돼요. 견적·취소·환불 규정과 신생아실 운영을 함께 확인하세요.", legacy: ["t19"] },
-    { id: "e5", stage: "임신 중기", w: [24, 28], cat: "검사", n: "임신성 당뇨·빈혈 검사", d: "24~28주에 포도당 부하 검사로 확인해요. 빈혈 검사도 함께 보고, 철분제 복용 중이라도 수치를 확인해 용량을 조정해요. 검사 전 금식 여부는 병원에 확인하세요.", legacy: ["t20", "t21"] },
+    { id: "g11", stage: "임신 중기", w: [14, 27], cat: "정부지원", n: "임산부 배려 뱃지 · 주차증 · 교통 할인", d: "지하철 고객안전실·보건소에서 임산부 배려 뱃지 무료 수령, 지자체별 임산부 자동차표지(전용주차구역 이용) 발급, 정부24 맘편한 임신으로 KTX·SRT 임산부 할인 등 신청 (임신확인서·산모수첩 지참)", link: "https://www.gov.kr/portal/onestopSvc/fertility" },
+    { id: "t13", stage: "임신 중기", w: [14, 20], cat: "건강", n: "철분제 시작 상담하기", d: "임신 16주 전후부터 철분 필요량이 늘어요. 공복 또는 식후 1시간에 복용하고 커피·녹차와는 2시간 이상 간격을 둬요. 보건소에 등록하면 철분제를 무료로 받을 수 있어요." },
+    { id: "e3", stage: "임신 중기", w: [15, 20], cat: "검사", n: "2차 기형아 검사", d: "임신 15~20주(보통 16~18주)에 산모 혈액으로 알파태아단백·β-hCG·에스트리올·인히빈A를 봐 염색체 이상과 신경관 결손 위험을 평가해요. 1차 검사 결과와 함께 산부인과에서 상담하고, 병원에 따라 정밀 초음파로 대체해요.", legacy: ["t12"] },
+    { id: "t14", stage: "임신 중기", w: [16, 20], cat: "건강", n: "태동 기록 시작하기", d: "첫 태동은 보통 초산부 18~20주, 경산부 16~18주쯤 느껴요. 진료 때 병원의 세는 방법(예: 2시간 내 10회)을 안내받고, 평소보다 태동이 확 줄거나 없으면 산부인과에 연락하세요." },
+    { id: "g10", stage: "임신 중기", w: [16, 27], cat: "정부지원", n: "육아용품 대여·중고 지원", d: "거주지 육아종합지원센터·보건소에서 유모차·카시트·아기 침대·장난감 등을 무료 또는 저렴하게 빌려 주는 경우가 있어요. 품목·기간·비용은 지자체별로 달라요(아이사랑·정부24에서 확인)." },
+    { id: "e4", stage: "임신 중기", w: [20, 24], cat: "검사", n: "중기 정밀 초음파", d: "임신 20~24주에 뇌·심장·척추·복부·사지 등 태아 구조를 자세히 확인하고 태반 위치와 양수량도 봐요. 초음파는 정밀 16주 이후 1회, 일반은 20~35주 1회가 급여이고 이를 넘으면 비급여일 수 있어요.", legacy: ["t15"] },
+    { id: "t17", stage: "임신 중기", w: [20, 24], cat: "마음", n: "태명·아기 이름 후보 정하기", d: "정밀 초음파 때 성별을 알려 주는지, 언제 확인할 수 있는지는 병원 방침에 따라 달라요. 이름은 출생신고서에 한글 또는 통상 사용되는 한자로 적어야 하니 후보를 미리 정해 둬요." },
+    { id: "g09", stage: "임신 중기", w: [20, 26], cat: "정부지원", n: "태아보험·신생아 보험 검토", d: "보험사마다 가입 가능한 임신 주수와 인수 조건이 달라요. 태아 때 가입하면 보장이 언제 시작되는지, 출산 후 신생아 보험으로 전환 가능한지, 면책 기간과 선천성 질환 보장을 비교해 정하세요.", legacy: ["t18"] },
+    { id: "g08", stage: "임신 중기", w: [22, 26], cat: "준비", n: "산후조리원 예약", d: "인기 지역은 임신 중기부터 마감돼요. 예약금과 취소·환불 규정, 공동실·단독실, 신생아실 운영 방식, 감염병 예방·면회 기준을 확인하고 계약하세요.", legacy: ["t19"] },
+    { id: "e5", stage: "임신 중기", w: [24, 28], cat: "검사", n: "임신성 당뇨·빈혈 검사", d: "임신 24~28주에 포도당 부하 검사(50g 또는 75g)로 임신성 당뇨를, 같은 혈액으로 혈색소를 측정해 빈혈을 확인해요. 검사 전 금식 여부와 방법은 병원에 확인하세요.", legacy: ["t20", "t21"] },
 
     /* ── 임신 후기 (28~40주) ── */
-    { id: "t23", stage: "임신 후기", w: [28, 32], cat: "건강", n: "3분기 몸 상태 점검하기", d: "숨참·골반 통증·다리 저림이 늘어요. 압박스타킹과 수면 자세를 조정해요." },
-    { id: "g13", stage: "임신 후기", w: [28, 40], cat: "정부지원", n: "출산축하금·출산장려금 확인", d: "지자체마다 금액과 신청 시기가 달라요. 거주지 시·군·구청에서 확인해요." },
-    { id: "t24", stage: "임신 후기", w: [28, 34], cat: "준비", n: "출산·모유수유 교육 듣기", d: "병원·보건소 무료 강좌를 활용하면 실제 준비에 도움이 돼요." },
-    { id: "g14", stage: "임신 후기", w: [30, 40], cat: "정부지원", n: "배우자 출산휴가 확인", d: "회사 규정과 사용 기간을 인사팀에 확인해요.", link: "https://www.moel.go.kr" },
-    { id: "g16", stage: "임신 후기", w: [30, 36], cat: "준비", n: "출산가방 준비", d: "35주 전후로 미리 싸 두면 마음이 편해요. 유모차·카시트·아기침대처럼 오래 쓰는 큰 품목부터 정하고, 산모·아기 용품은 나눠 지퍼백에 담아요. 보호자용 서류는 한곳에 모아요.", legacy: ["t22", "t25"] },
-    { id: "t26", stage: "임신 후기", w: [32, 36], cat: "준비", n: "신생아 옷·용품 세탁하고 정리하기", d: "출생 계절에 맞춰 옷 두께를 정하고 새 옷은 한 번 세탁해요." },
-    { id: "g12", stage: "임신 후기", w: [34, 40], cat: "정부지원", n: "산모·신생아 건강관리 지원 신청", d: "출산 예정일 40일 전(약 34주)부터 신청할 수 있어요. 소득 기준과 본인부담을 확인하세요.", link: "https://www.bokjiro.go.kr", legacy: ["t16"] },
-    { id: "t28", stage: "임신 후기", w: [34, 37], cat: "건강", n: "분만 방법 상담하기", d: "자연분만·무통분만·제왕절개 가능 여부를 병원과 상의해요." },
-    { id: "e6", stage: "임신 후기", w: [35, 37], cat: "검사", n: "막달 검사", d: "35~37주에 혈액·소변·심전도와 B군 연쇄상구균 검사(병원별)를 진행해요.", legacy: ["t27"] },
-    { id: "g15", stage: "임신 후기", w: [35, 38], cat: "정부지원", n: "출산전후휴가·육아휴직 신청", d: "회사 인사팀에 필요한 서류와 일정을 미리 확인해요. 출산휴가 급여는 고용보험에서 신청해요.", link: "https://www.moel.go.kr", legacy: ["t29"] },
-    { id: "t30", stage: "임신 후기", w: [36, 38], cat: "건강", n: "병원에 갈 타이밍 익히기", d: "진통 간격, 양수, 출혈, 태동 감소 시 연락 기준을 보호자와 공유해요." },
-    { id: "t31", stage: "임신 후기", w: [36, 39], cat: "준비", n: "보호자 연락·이동 계획 세우기", d: "밤에도 바로 갈 수 있게 병원까지 경로와 연락 순서를 정해요." },
-    { id: "t32", stage: "임신 후기", w: [37, 40], cat: "검사", n: "주 1회 진찰 받기", d: "태아 성장과 양수, 태동을 확인해요." },
-    { id: "t34", stage: "임신 후기", w: [39, 41], cat: "건강", n: "예정일이 지나면 병원 지침 따르기", d: "예정일보다 늦어도 흔해요. 41주 전후 유도분만 상담 일정을 확인하세요." },
+    { id: "t23", stage: "임신 후기", w: [28, 32], cat: "건강", n: "임신 후기 몸 상태·혈압 점검", d: "28주 이후 매 진료에서 혈압·체중·소변 단백뇨를 확인해요. 숨참·부종·골반통·다리 저림이 심하면 압박스타킹과 옆으로 누워 자기 등 수면 자세를 조정하고 진료 때 말하세요." },
+    { id: "g13", stage: "임신 후기", w: [28, 40], cat: "정부지원", n: "출산축하금·출산장려금 신청", d: "출산축하금·출산장려금은 금액과 신청 시기·거주 조건이 지자체마다 달라요. 보통 출생신고 후 일정 기간 안에 거주지 시·군·구청이나 행정복지센터·정부24 보조금24에서 신청해요." },
+    { id: "t24", stage: "임신 후기", w: [28, 34], cat: "준비", n: "출산·모유수유 교육 듣기", d: "병원·보건소·지자체에서 출산 준비, 모유수유, 신생아 돌보기 무료 강좌를 열어요. 임신육아종합포털 아이사랑에서 온라인 강좌도 들을 수 있으니 임신 후기에 미리 들어 두세요." },
+    { id: "g14", stage: "임신 후기", w: [30, 40], cat: "정부지원", n: "배우자 출산전후휴가 20일", d: "배우자는 20일 유급 휴가를 출산예정일 50일 전부터 출산 후 120일 이내에 쓸 수 있고, 3회까지 나눠 쓸 수 있어요. 회사에 사용 날짜와 출산(예정)일을 적은 문서를 내고, 우선지원대상기업은 고용24에서 급여를 신청해요.", link: "https://www.moel.go.kr" },
+    { id: "g16", stage: "임신 후기", w: [30, 36], cat: "준비", n: "출산가방 준비", d: "35주 전후로 병원·조리원에서 제공하는 품목을 먼저 확인하고 산모·신생아 용품, 퇴원용 아기옷, 보호자 서류(신분증·국민행복카드·신청서)를 한 가방에 싸 둬요. 카시트·아기침대 같은 큰 품목은 먼저 정해 두세요.", legacy: ["t22", "t25"] },
+    { id: "t26", stage: "임신 후기", w: [32, 36], cat: "준비", n: "신생아 옷·용품 세탁하고 정리하기", d: "32~36주에 출생 계절에 맞는 옷 두께를 정하고 신생아 옷·속싸개·수건은 한 번 세탁해요. 세탁 후 헹굼을 한 번 더 하고, 아기 전용·무향 세제로 작은 옷은 세탁망에 넣어요." },
+    { id: "g12", stage: "임신 후기", w: [34, 40], cat: "정부지원", n: "산모·신생아 건강관리 지원 신청", d: "출산예정일 40일 전(약 34주)부터 출산일로부터 30일까지 신청해요. 기준중위소득 150% 이하면 기본지원 대상이고, 둘째아 이상 등은 지자체 예외지원 대상이에요. 보건소·복지로·정부24에서 신청하면 5~40일 바우처로 건강관리사가 집으로 와요.", link: "https://www.bokjiro.go.kr", legacy: ["t16"] },
+    { id: "t28", stage: "임신 후기", w: [34, 37], cat: "건강", n: "분만 방법(무통·제왕절개) 상담", d: "34~37주에 자연분만·무통분만(경막외마취)·제왕절개 가능 여부를 병원과 상담해요. 무통분만은 시행 시간과 조건이 병원마다 다르니 분만 예정 병원에 미리 확인하세요." },
+    { id: "e6", stage: "임신 후기", w: [35, 37], cat: "검사", n: "막달 검사", d: "35~37주에 혈액검사·소변검사·심전도로 분만 전 산모 상태를 점검하고, B군 연쇄상구균(GBS) 검사도 함께 해요. GBS 양성이면 진통 시작 시 항생제를 맞아 신생아 감염을 예방해요(병원별 시행 항목 확인).", legacy: ["t27"] },
+    { id: "g15", stage: "임신 후기", w: [35, 38], cat: "정부지원", n: "출산전후휴가·육아휴직 신청", d: "출산전후휴가는 90일(다태아 120일)로 출산 후 45일 이상 써야 하고, 육아휴직은 부모 각 1년(부모 모두 3개월 이상 쓰면 1년 6개월)이에요. 회사에 휴가·휴직을 신청하고 고용24에서 급여를 청구해요.", link: "https://www.moel.go.kr", legacy: ["t29"] },
+    { id: "t30", stage: "임신 후기", w: [36, 38], cat: "건강", n: "분만실 연락·내원 기준 익히기", d: "병원에서 안내받은 내원 기준을 적어 두세요(예: 진통 간격, 양수 파수, 출혈, 태동 감소). 분만실·응급실 번호를 보호자와 공유하고, 기준에 맞으면 바로 연락해요." },
+    { id: "t31", stage: "임신 후기", w: [36, 39], cat: "준비", n: "보호자 연락·이동 계획 세우기", d: "밤·새벽에도 바로 갈 수 있게 병원까지 이동 경로와 걸리는 시간을 미리 확인해요. 보호자 1·2순위 연락처, 출산휴가 시작일, 산후조리원 이동 차량을 정해 둬요." },
+    { id: "t32", stage: "임신 후기", w: [37, 40], cat: "검사", n: "37주 이후 주 1회 진찰·태동검사", d: "36주까지는 2주에 1회, 37주부터는 1주에 1회 병원에 가요. 태동검사(NST), 초음파, 내진으로 태아 상태와 분만 준비를 확인해요(36주 이후 일반 초음파 1회 급여)." },
+    { id: "t34", stage: "임신 후기", w: [39, 41], cat: "건강", n: "예정일 지나면 2~3일 간격 진찰·유도분만 상담", d: "예정일이 지나도 흔하지만 40주를 넘으면 2~3일 간격으로 진찰과 태동검사를 받아요. 41주 전후 유도분만 일정을 병원과 상담하고, 양수 감소·태동 감소가 있으면 바로 연락하세요." },
 
     /* ── 출산 후 ── */
-    { id: "g17", stage: "출산 후", cat: "정부지원", n: "출생신고", d: "출생 후 14일 이내에 신고해요. 출생신고를 하면 아동수당·부모급여 등 후속 신청을 이어서 할 수 있어요.", link: "https://www.gov.kr", legacy: ["t33"] },
-    { id: "g21", stage: "출산 후", cat: "정부지원", n: "첫만남이용권 신청", d: "출생아 1인당 200만 원(둘째 이상 300만 원) 바우처를 국민행복카드로 받아요. 출생일로부터 2년 안에 신청·사용해요.", link: "https://www.bokjiro.go.kr" },
-    { id: "g18", stage: "출산 후", cat: "정부지원", n: "부모급여 신청", d: "만 2세 미만 아동에게 0세 월 100만 원, 1세 월 50만 원을 지원해요(2026년 기준). 출생일부터 60일 안에 신청하면 출생 월부터 소급 지원돼요.", link: "https://www.bokjiro.go.kr" },
-    { id: "g22", stage: "출산 후", cat: "정부지원", n: "아동수당 신청", d: "만 9세 미만 아동에게 월 10만 원(지역에 따라 10~13만 원)을 지급해요. 출생신고 후 읍·면·동 행정복지센터 또는 복지로에서 신청해요.", link: "https://www.bokjiro.go.kr" },
-    { id: "g19", stage: "출산 후", cat: "정부지원", n: "건강보험 자격·피부양자 확인", d: "출산 후 가족 관계와 보험료를 확인해요.", link: "https://www.nhis.or.kr" },
-    { id: "g20", stage: "출산 후", cat: "정부지원", n: "신생아 예방접종 일정 확인", d: "B형간염·BCG 등 접종 시기를 소아과에 확인해요." },
+    { id: "g17", stage: "출산 후", cat: "정부지원", n: "출생신고", d: "출생 후 1개월 이내에 부모가 읍·면·동 주민센터(가족관계등록 관서)나 대법원 전자가족관계등록 시스템에서 신고해요. 출생증명서와 신고인 신분증이 필요하고, 기한을 넘기면 과태료가 있어요.", link: "https://www.gov.kr", legacy: ["t33"] },
+    { id: "g21", stage: "출산 후", cat: "정부지원", n: "첫만남이용권 신청", d: "출생아 1인당 200만 원(둘째 이상 300만 원)을 국민행복카드 포인트로 지급해요. 출생신고 후 출생일부터 2년 이내에 주민센터·복지로·정부24에서 신청하고, 사용 기한도 출생일부터 2년이에요.", link: "https://www.bokjiro.go.kr" },
+    { id: "g18", stage: "출산 후", cat: "정부지원", n: "부모급여 신청", d: "2026년 기준 만 0세 월 100만 원, 만 1세 월 50만 원을 줘요(어린이집 이용 시 보육료 차액). 출생일 포함 60일 이내에 신청하면 출생월부터 소급 지급되고, 주민센터·복지로·정부24에서 신청해요.", link: "https://www.bokjiro.go.kr" },
+    { id: "g22", stage: "출산 후", cat: "정부지원", n: "아동수당 신청", d: "만 9세 미만 아동에게 월 10~13만 원(수도권 10만 원 기준)을 지급해요. 출생일 포함 60일 이내 신청하면 출생월부터 소급 지급되고, 출생신고 후 주민센터·복지로·정부24에서 신청해요.", link: "https://www.bokjiro.go.kr" },
+    { id: "g19", stage: "출산 후", cat: "정부지원", n: "건강보험 자격·피부양자 확인", d: "출산 후 신생아를 건강보험 피부양자로 등록해요. 출생증명서·가족관계증명서·신분증을 챙겨 국민건강보험공단 지사나 The건강보험 앱·정부24에서 신청하면 아이 진료비가 보험 적용돼요.", link: "https://www.nhis.or.kr" },
+    { id: "g20", stage: "출산 후", cat: "정부지원", n: "신생아 예방접종 일정 확인", d: "B형간염 1차는 출생 직후 24시간 이내에 맞고, BCG는 출생 후 4주 이내에 접종해요. 국가예방접종은 무료이니 보건소·지정 의료기관에서 예방접종도우미 사이트로 일정을 확인하세요." },
 
     /* ── 임신 기간 내내 ── */
-    { id: "t35", stage: "임신 초기", w: [4, 40], cat: "건강", ongoing: true, n: "물을 갈증 전에 조금씩 마시기", d: "소변 색이 진하면 더 마셔요. 한 번에 많이 마시기보다 나눠서 마셔요." },
-    { id: "t36", stage: "임신 초기", w: [4, 40], cat: "건강", ongoing: true, n: "몸이 편한 날은 30분 산책하기", d: "통증·출혈이 있으면 쉬고 병원에 문의해요. 무리하지 않는 게 먼저예요." }
+    { id: "t35", stage: "임신 초기", w: [4, 40], cat: "건강", ongoing: true, n: "물을 갈증 전에 조금씩 마시기", d: "목이 마르기 전에 물을 조금씩 나눠 마셔요. 소변 색이 연한 노란색이면 충분하고, 진하면 물이 부족하다는 신호예요." },
+    { id: "t36", stage: "임신 초기", w: [4, 40], cat: "건강", ongoing: true, n: "몸이 편한 날은 30분 산책하기", d: "통증·출혈이 없으면 편한 날 30분 정도 가볍게 걸어요. 출혈·복통·어지럼이 있으면 바로 멈추고 산부인과에 문의해요." }
   ];
 
   /* 예전 저장 데이터(체크)에서 새 항목으로 이어받을 옛 ID → 새 ID */
@@ -811,6 +811,12 @@
     return fmtMD(start) + " ~ " + fmtMD(end);
   }
 
+  /* 기한 표기용 짧은 날짜 — “~1.13까지” */
+  function fmtMDShort(ms) {
+    var d = new Date(ms);
+    return (d.getUTCMonth() + 1) + "." + d.getUTCDate();
+  }
+
   /* ---------------------------------------------------------
      9. 핵심 계산 (순수 함수)
      --------------------------------------------------------- */
@@ -895,6 +901,28 @@
     return item.w[0] === item.w[1] ? item.w[0] + "주" : item.w[0] + "~" + item.w[1] + "주";
   }
 
+  function planDeadlineLabel(item, dueMs) {
+    var win = planWindow(item, dueMs);
+    return win ? "~" + fmtMDShort(win.end) + "까지" : "";
+  }
+
+  /* 건강·마음·매주 습관은 ‘기한 있는 일’과 나눠 아래에 모은다 */
+  var HABIT_CATS = { "건강": 1, "마음": 1 };
+  function isHabitItem(item) {
+    return !!(item && (item.ongoing || HABIT_CATS[item.cat]));
+  }
+
+  /* 지금 주수에 해당하는 단계 — 전체 단계별 아코디언 기본 펼침 */
+  function currentStageKey(gest) {
+    var g = gest === undefined ? state.gest : gest;
+    if (!g || !g.ok || g.state === "pre") return null;
+    if (g.state === "post") return "출산 후";
+    if (g.week < 14) return "임신 초기";
+    if (g.week < 28) return "임신 중기";
+    return "임신 후기";
+  }
+  var STAGE_ID_KEYS = { "임신 초기": "early", "임신 중기": "mid", "임신 후기": "late", "출산 후": "post" };
+
   function checkStats(items, checks) {
     var done = 0;
     for (var i = 0; i < items.length; i++) if (checks[items[i].id]) done++;
@@ -936,6 +964,7 @@
     planCat: "all",
     planQuery: "",
     planUndone: false,
+    planOpen: {},
     missedOpen: false,
     checks: {},
     chkCat: "all",
@@ -968,13 +997,32 @@
   }
 
   var toastTimer = null;
-  function toast(msg) {
+  var toastAction = null;
+  function toast(msg, action) {
     var t = $("#toast");
     if (!t) return;
-    t.textContent = msg;
-    t.classList.add("on");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove("on"); }, 2400);
+    toastAction = typeof action === "function" ? action : null;
+    if (toastAction) {
+      t.innerHTML = '<span>' + esc(msg) + '</span> <button class="toast-act" type="button" id="toastUndo">되돌리기</button>';
+      var btn = $("#toastUndo");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var fn = toastAction;
+          toastAction = null;
+          clearTimeout(toastTimer);
+          t.classList.remove("on");
+          if (fn) fn();
+        });
+      }
+    } else {
+      t.textContent = msg;
+    }
+    t.classList.add("on");
+    toastTimer = setTimeout(function () {
+      t.classList.remove("on");
+      toastAction = null;
+    }, toastAction ? 5000 : 2400);
   }
 
   function applyBrand() {
@@ -1158,7 +1206,7 @@
     syncProfileToUrl(state.profile);
     var url = shareUrlForProfile(state.profile);
     copyText(url).then(function (ok) {
-      toast(ok ? "내 주수 링크를 복사했어요" : "복사하지 못했어요. 주소창의 링크를 복사해 주세요");
+      toast(ok ? "주수 링크를 복사했어요 · 배우자에게 보내면 같은 주수로 열려요" : "복사하지 못했어요. 주소창의 링크를 복사해 주세요");
     });
   }
 
@@ -1201,42 +1249,46 @@
     var el = $("#profileSummary");
     var btn = $("#profileToggle");
     var shareBtn = $("#copyShareLink");
-    if (shareBtn) shareBtn.hidden = !state.profile;
-    if (!el) return;
-    if (!state.profile || !state.gest) {
-      el.textContent = "아직 입력하지 않았어요";
-      if (btn && $("#profileBody").hidden) btn.textContent = "설정하기";
-      return;
-    }
     var g = state.gest;
-    var when = fmtKo(g.due, true);
-    if (g.state === "pre") el.textContent = when + " · 아직 임신 전 일정이에요";
-    else if (g.state === "post") el.textContent = when + " · 출산 후 " + (g.days - 280) + "일";
-    else el.textContent = when + " · " + g.week + "주 " + g.day + "일";
-    if (btn && $("#profileBody").hidden) btn.textContent = "수정";
+    var hasHero = !!(state.profile && g && g.ok && g.state !== "pre");
+    if (shareBtn) shareBtn.hidden = !hasHero;
+    if (btn && $("#profileBody") && $("#profileBody").hidden) btn.textContent = (hasHero || state.profile) ? "수정" : "설정하기";
+    if (el) {
+      el.hidden = hasHero;
+      if (!state.profile || !g || !g.ok) el.textContent = "아직 입력하지 않았어요";
+      else if (g.state === "pre") el.textContent = fmtKo(g.due, true) + " · 아직 임신 전 일정이에요";
+      else el.textContent = fmtKo(g.due, true) + " · " + g.week + "주 " + g.day + "일";
+    }
+    var label = $("#heroWeekLabel");
+    if (label) label.textContent = hasHero ? (g.state === "post" ? "출산 후" : "현재 임신 주수") : "내 출산 예정일";
   }
 
   function renderHero() {
     var content = $("#weekContent");
     var empty = $("#heroEmpty");
+    var card = $("#profileCard");
     var g = state.gest;
+    var hasHero = !!(state.profile && g && g.ok && g.state !== "pre");
 
-    if (!state.profile || !g || !g.ok || g.state === "pre") {
-      content.hidden = true;
-      empty.hidden = false;
-      if (state.profile && g && g.ok && g.state === "pre") {
-        $("#heroEmpty h2").textContent = "아직 임신 전 일정이에요";
-        $("#heroEmpty p").textContent = "예정일이 오늘보다 너무 멀어요. 병원에서 받은 예정일을 다시 확인해 주세요.";
-      } else {
-        $("#heroEmpty h2").textContent = "출산 예정일을 알려 주세요";
-        $("#heroEmpty p").textContent = "예정일을 입력하면 오늘 주수와 D-day, 이번 주에 챙길 일을 바로 계산해 드려요.";
+    if (card) card.classList.toggle("is-empty", !hasHero);
+
+    if (!hasHero) {
+      if (content) content.hidden = true;
+      if (empty) {
+        if (state.profile && g && g.ok && g.state === "pre") {
+          empty.hidden = false;
+          $("#heroEmpty h2").textContent = "아직 임신 전 일정이에요";
+          $("#heroEmpty p").textContent = "예정일이 오늘보다 너무 멀어요. 병원에서 받은 예정일을 다시 확인해 주세요.";
+          $("#heroEmpty .btn").textContent = "예정일 수정하기";
+        } else {
+          empty.hidden = true;
+        }
       }
-      $("#heroEmpty .btn").textContent = state.profile ? "예정일 수정하기" : "예정일 입력하기";
       return;
     }
 
-    content.hidden = false;
-    empty.hidden = true;
+    if (content) content.hidden = false;
+    if (empty) empty.hidden = true;
 
     var isPost = g.state === "post";
     var week = Math.max(4, Math.min(41, g.week));
@@ -1253,7 +1305,6 @@
       $("#heroWeekUnit").textContent = "주";
       $("#heroDay").textContent = g.day + "일차";
     }
-    $("#heroDdayLabel").textContent = isPost ? "함께한 지" : "출산까지";
     $("#heroDday").textContent = ddayLabel(g.dday);
 
     var pct = Math.max(0, Math.min(100, Math.round(g.days / 280 * 100)));
@@ -1267,7 +1318,6 @@
     $("#fruitName").textContent = wd.fruit + " 크기";
     $("#fruitSize").textContent = wd.len;
     $("#fruitWeight").textContent = wd.wt;
-    $("#fruitTip").textContent = isPost ? "출산 후에는 수유기 영양제 가이드를 확인해 보세요." : wd.tip;
     $("#dueText").textContent = "출산 예정일 " + fmtKo(due, true) + (g.dday < 0 ? " · D+" + (-g.dday) : "");
   }
 
@@ -1289,8 +1339,8 @@
       (done ? '<span class="plan-tag done-tag">완료</span>' : "");
     var dateRange = "";
     if (g && g.ok && g.state !== "post" && g.state !== "pre" && it.w) {
-      var win = planWindow(it, g.due);
-      if (win) dateRange = '<p class="plan-date">예정일 기준 ' + fmtRange(win.start, win.end) + "</p>";
+      var deadline = planDeadlineLabel(it, g.due);
+      if (deadline) dateRange = '<p class="plan-date">' + esc(deadline) + "</p>";
     }
     return '<div class="plan-row' + (done ? " done" : "") + '">' +
       '<input class="chk-box" type="checkbox" id="' + inputId + '" data-plan="' + esc(it.id) + '"' + (done ? " checked" : "") + '>' +
@@ -1319,7 +1369,7 @@
       missed = planMissedItems(g.week, state.planDone);
     }
     list = list.slice().sort(function (a, b) {
-      var ao = a.ongoing ? 1 : 0, bo = b.ongoing ? 1 : 0;
+      var ao = isHabitItem(a) ? 1 : 0, bo = isHabitItem(b) ? 1 : 0;
       if (ao !== bo) return ao - bo;
       var ac = PLAN_CAT_ORDER[a.cat] || 9, bc = PLAN_CAT_ORDER[b.cat] || 9;
       if (ac !== bc) return ac - bc;
@@ -1334,8 +1384,8 @@
     var note = $("#nowNote");
     if (note) {
       note.textContent = isPost
-        ? "출산 후 2주가 지났어요. 출생신고·첫만남이용권·부모급여·아동수당처럼 지금 챙길 일만 모았어요."
-        : g.week + "주 " + g.day + "일 차에 해당하는 검사·보건소·정부지원·건강 할 일만 모았어요.";
+        ? "출산 후 지금 챙길 일만 모았어요."
+        : g.week + "주 " + g.day + "일 차에 해당하는 할 일이에요.";
     }
     var empty = $("#nowEmpty");
     if (!list.length) {
@@ -1343,14 +1393,24 @@
       if (empty) { empty.hidden = false; empty.textContent = "이번 주에 해당하는 항목이 없어요. '전체 단계별'에서 모든 단계를 확인해 보세요."; }
     } else {
       if (empty) empty.hidden = true;
-      box.innerHTML = list.map(function (it) { return planRowHtml(it, { showNow: true }); }).join("");
+      var dated = list.filter(function (it) { return !isHabitItem(it); });
+      var habits = list.filter(function (it) { return isHabitItem(it); });
+      if (dated.length && habits.length) {
+        box.innerHTML =
+          '<p class="plan-subhead">기한 있는 일 <small>' + dated.length + '</small></p>' +
+          dated.map(function (it) { return planRowHtml(it, { showNow: true }); }).join("") +
+          '<p class="plan-subhead">건강·마음 습관 <small>' + habits.length + '</small></p>' +
+          habits.map(function (it) { return planRowHtml(it, { showNow: true }); }).join("");
+      } else {
+        box.innerHTML = list.map(function (it) { return planRowHtml(it, { showNow: true }); }).join("");
+      }
     }
 
     var mBox = $("#missedBox");
     if (mBox) {
       if (missed.length) {
         mBox.hidden = false;
-        $("#missedSummary").textContent = (isPost ? "임신 기간 중 체크하지 않은 항목 " : "놓친 이전 항목 ") + missed.length + "개 · 펼쳐서 확인하기";
+        $("#missedSummary").textContent = "지난 주수 항목 " + missed.length + "개 · 이미 챙기셨나요?";
         $("#missedList").innerHTML = missed.map(function (it) { return planRowHtml(it); }).join("");
         mBox.open = !!state.missedOpen;
       } else {
@@ -1364,6 +1424,30 @@
       hint.hidden = isPost;
       hint.textContent = "출산 후에는 출생신고 · 첫만남이용권 · 부모급여 · 아동수당이 기다려요. '전체 단계별'에서 미리 볼 수 있어요.";
     }
+  }
+
+  function missedItemsForCurrent() {
+    var g = state.gest;
+    if (!g || !g.ok || g.state === "pre") return [];
+    if (g.state === "post") return PLAN_ITEMS.filter(function (it) { return !!it.w && !it.ongoing && !state.planDone[it.id]; });
+    return planMissedItems(g.week, state.planDone);
+  }
+
+  function completeMissed() {
+    var missed = missedItemsForCurrent();
+    if (!missed.length) return;
+    var ids = missed.map(function (it) { return it.id; });
+    ids.forEach(function (id) { state.planDone[id] = true; });
+    var stored = writeStore(K.plan, state.planDone);
+    state.missedOpen = false;
+    renderPlanViews();
+    toast("지난 항목 " + ids.length + "개를 완료로 옮겼어요" + (stored ? "" : " (이번 화면에만 적용)"), function () {
+      ids.forEach(function (id) { delete state.planDone[id]; });
+      writeStore(K.plan, state.planDone);
+      state.missedOpen = true;
+      renderPlanViews();
+      toast("지난 항목 " + ids.length + "개를 되돌렸어요");
+    });
   }
 
   function renderAllView() {
@@ -1411,15 +1495,26 @@
       });
     }
 
+    var filtering = !!(q || state.planCat !== "all" || state.planUndone);
+    var currentKey = currentStageKey();
     box.innerHTML = groups.map(function (grp) {
-      var done = grp.list.filter(function (it) { return state.planDone[it.id]; }).length;
-      return '<section class="plan-group" data-stage="' + esc(grp.key) + '" aria-label="' + esc(grp.title) + '">' +
-        '<div class="plan-group-head"><span class="plan-group-emoji" aria-hidden="true">' + grp.emoji + "</span>" +
-          '<div class="plan-group-title-wrap"><h3 class="plan-group-title">' + esc(grp.title) + "</h3>" +
-          '<span class="plan-group-weeks">' + esc(grp.weeks) + "</span></div>" +
-          '<span class="plan-group-meta">' + done + " / " + grp.total + "</span></div>" +
+      var allItems = PLAN_ITEMS.filter(function (it) {
+        return grp.key === "ongoing" ? !!it.ongoing : (it.stage === grp.key && !it.ongoing);
+      });
+      var done = allItems.filter(function (it) { return !!state.planDone[it.id]; }).length;
+      var open = filtering ? true : (Object.prototype.hasOwnProperty.call(state.planOpen, grp.key) ? !!state.planOpen[grp.key] : grp.key === currentKey);
+      var bodyId = "plan-stage-" + (STAGE_ID_KEYS[grp.key] || "ongoing");
+      return '<section class="plan-group' + (open ? " open" : "") + '" data-stage="' + esc(grp.key) + '" aria-label="' + esc(grp.title) + '">' +
+        '<button class="plan-group-head" type="button" data-stage-toggle="' + esc(grp.key) + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="' + bodyId + '">' +
+          '<span class="plan-group-emoji" aria-hidden="true">' + grp.emoji + '</span>' +
+          '<span class="plan-group-title-wrap"><span class="plan-group-title">' + esc(grp.title) + '</span>' +
+          '<span class="plan-group-weeks">' + esc(grp.weeks) + '</span></span>' +
+          '<span class="plan-group-meta">완료 ' + done + "/" + grp.total + ' <span class="plan-group-arrow" aria-hidden="true">▾</span></span>' +
+        '</button>' +
+        '<div class="plan-group-body" id="' + bodyId + '"' + (open ? "" : " hidden") + '>' +
         grp.list.map(function (it) { return planRowHtml(it); }).join("") +
-      "</section>";
+        '</div>' +
+      '</section>';
     }).join("");
 
     if ($("#planEmpty")) $("#planEmpty").hidden = filtered.length > 0;
@@ -1464,6 +1559,17 @@
     });
     var missed = $("#missedBox");
     if (missed) missed.addEventListener("toggle", function () { state.missedOpen = missed.open; });
+    var missedComplete = $("#missedComplete");
+    if (missedComplete) missedComplete.addEventListener("click", completeMissed);
+    var planList = $("#planList");
+    if (planList) planList.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-stage-toggle]") : null;
+      if (!btn) return;
+      var key = btn.getAttribute("data-stage-toggle");
+      var currentlyOpen = btn.getAttribute("aria-expanded") === "true";
+      state.planOpen[key] = !currentlyOpen;
+      renderAllView();
+    });
     var cats = $("#planCats");
     if (cats) cats.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-plan-cat]");
@@ -1954,6 +2060,9 @@
     planMissedItems: planMissedItems,
     planPostItems: planPostItems,
     planWeekLabel: planWeekLabel,
+    planDeadlineLabel: planDeadlineLabel,
+    isHabitItem: isHabitItem,
+    currentStageKey: currentStageKey,
     migrateLegacyPlan: migrateLegacyPlan,
     checkStats: checkStats,
     eventStatus: eventStatus,
@@ -1968,7 +2077,8 @@
     searchWithProfile: searchWithProfile,
     shareUrlForProfile: shareUrlForProfile,
     fmtKo: fmtKo,
-    fmtRange: fmtRange
+    fmtRange: fmtRange,
+    fmtMDShort: fmtMDShort
   };
 
   if (typeof window !== "undefined") window.MamiKkomCore = Core;
