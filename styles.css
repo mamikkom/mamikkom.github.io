@@ -237,12 +237,6 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 36px}
 .profile-head > div{min-width:0}
 .profile-summary{font-size:14.5px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
 .profile-head .btn{flex:0 0 auto}
-.profile-share{
-  margin-left:auto;padding:5px 10px;border-radius:99px;border:1px solid #bde0d8;
-  background:var(--sage-soft);color:var(--sage-deep);font-size:12px;font-weight:800;
-  letter-spacing:-.01em;text-decoration:none;cursor:pointer;white-space:nowrap;
-}
-.profile-share:hover{border-color:var(--sage-deep);color:var(--sage-deep)}
 .profile-body{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
 .form-grid{display:grid;gap:12px;margin-top:12px;grid-template-columns:minmax(0,1fr);max-width:460px}
 .field{display:flex;flex-direction:column;gap:6px;min-width:0;grid-column:1 / -1}
@@ -262,45 +256,96 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 36px}
 .privacy-note{margin-top:10px;font-size:11.5px;line-height:1.55;color:var(--muted)}
 .privacy-note strong{color:var(--ink-2)}
 
-/* ---------------- hero (통합 카드: 주수·D-day·진행률·배 크기·공유·수정) ---------------- */
+/* ---------------- hero (통합 카드: 주수·단계·공유·아기 크기·진행률·D-day·예정일) ---------------- */
 .hero{padding:18px 20px 16px;background:var(--surface);background:
   linear-gradient(180deg, #eff8f6 0%, var(--surface) 52%);
 }
 .hero.is-empty{background:var(--surface)}
-.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hero-main{min-width:0}
-.hero-week{display:flex;align-items:baseline;gap:2px;margin-top:4px;line-height:1;flex-wrap:wrap}
+.hero-week{display:flex;align-items:center;gap:5px;margin:0;line-height:1;flex-wrap:wrap}
 .hero-week .num{font-size:46px;font-weight:900;letter-spacing:-.055em;color:var(--sage);line-height:.9}
-.hero-week .unit{font-size:18px;font-weight:800;color:var(--sage-deep);margin-left:2px}
-.hero-week .day{font-size:15px;font-weight:700;color:var(--sage-deep);margin-left:8px;letter-spacing:-.02em}
-.hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:0 0 auto}
+.hero-week .unit{font-size:18px;font-weight:800;color:var(--sage-deep);margin-left:2px;letter-spacing:-.02em}
+.hero-week .day{font-size:15px;font-weight:800;color:var(--sage-deep);letter-spacing:-.02em}
+.stage-pill{
+  display:inline-flex;align-items:center;height:24px;padding:0 10px;margin-left:4px;
+  border-radius:99px;border:1px solid #bde0d8;background:#ffffff;
+  font-size:11.5px;font-weight:800;color:var(--sage-deep);letter-spacing:-.01em;white-space:nowrap;
+}
+.stage-pill[hidden]{display:none}
+.hero-side{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.share-round{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;padding:0;border-radius:50%;
+  border:1px solid var(--line);background:#ffffff;color:var(--ink);
+  box-shadow:var(--shadow-xs);cursor:pointer;
+  transition:border-color .15s, color .15s, transform .12s;
+}
+.share-round:hover{border-color:var(--sage);color:var(--sage-deep)}
+.share-round:active{transform:translateY(1px)}
+.share-round[hidden]{display:none}
+.share-round svg{display:block}
+
+/* 중앙 통합 아기 크기 박스 */
+.size-box{
+  display:flex;align-items:center;gap:10px;
+  margin-top:14px;padding:12px 14px;border-radius:18px;
+  background:#f7fcfa;border:1px solid #bde0d8;
+}
+.size-box[hidden]{display:none}
+.size-art{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.fruit-svg{display:block;width:80px;height:80px;flex:0 0 auto}
+.fruit-svg svg{display:block;width:100%;height:100%}
+.size-bracket{
+  display:block;width:11px;height:62px;flex:0 0 auto;
+  border-left:2.5px solid var(--sage);border-top:2.5px solid var(--sage);border-bottom:2.5px solid var(--sage);
+  border-radius:2px;
+}
+.size-info{min-width:0;flex:1 1 auto}
+.size-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.25}
+.size-nums{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:3px 0 0;font-size:13px;font-weight:700;color:var(--ink-2);line-height:1.3}
+.size-nums strong{font-size:15px;font-weight:800;color:var(--sage-deep);letter-spacing:-.02em}
+.size-sep{color:var(--muted);font-weight:700}
+.size-wt{color:var(--ink-2);font-weight:700}
+.size-compare{
+  display:inline-flex;align-items:center;gap:5px;max-width:100%;
+  margin:7px 0 0;padding:4px 10px 4px 8px;border-radius:99px;
+  border:1px solid #cbe7e0;background:#ffffff;
+  font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em;line-height:1.3;
+}
+.size-compare > span:last-child{min-width:0;overflow-wrap:anywhere}
+.cmp-ico{display:inline-flex;align-items:center;flex:0 0 auto}
+.cmp-ico svg{display:block;width:15px;height:15px}
+
+.hero-progress{margin-top:14px}
+.prog-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.prog-label{white-space:nowrap}
+.prog-top strong{color:var(--sage-deep);font-weight:800;margin-left:3px}
+.prog-right{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-weight:700;color:var(--ink)}
+.prog-right b{font-weight:800}
+.prog-dot{color:var(--muted);font-weight:700}
 .dday-pill{
   display:inline-flex;align-items:center;justify-content:center;
-  min-width:74px;height:32px;padding:0 12px;border-radius:99px;
-  background:var(--rose-soft);color:var(--rose);
-  font-size:14px;font-weight:900;letter-spacing:-.02em;
+  min-width:50px;height:26px;padding:0 10px;margin-left:3px;border-radius:99px;
+  background:var(--chip-on);color:#ffffff;
+  font-size:12.5px;font-weight:800;letter-spacing:-.01em;
 }
+.prog{height:8px;border-radius:99px;background:#e9edf0;overflow:hidden}
+.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg, #56c6b1 0%, var(--sage) 100%);transition:width .45s ease}
+.hero-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hero-due{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
 .hero-edit{
-  min-height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line);
-  background:var(--surface);font-size:12px;font-weight:700;color:var(--ink-2);
+  min-height:28px;padding:0 12px;border-radius:99px;border:1px solid var(--line);
+  background:#ffffff;font-size:11.5px;font-weight:700;color:var(--ink-2);
 }
 .hero-edit:hover{border-color:var(--line-strong);color:var(--ink)}
+
+/* 빈 상태(예정일 미입력·임신 전): 주수 줄·크기 박스·진행률은 숨기고 예정일 줄만 남김 */
 .hero.is-empty .hero-week,
-.hero.is-empty .dday-pill,
-.hero.is-empty .hero-body{display:none}
-.hero.is-empty .hero-top{align-items:center}
-.hero-progress{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.prog-top{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
-.prog-top strong{color:var(--sage-deep)}
-.prog-top b{color:var(--ink-2)}
-.prog{height:8px;border-radius:99px;background:var(--bg-2);overflow:hidden}
-.prog i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg, #56c6b1 0%, var(--sage) 100%);transition:width .45s ease}
-.hero-baby{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
-.baby-emoji{font-size:22px;line-height:1;flex:0 0 auto}
-.baby-line{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;font-size:12.5px;font-weight:600;color:var(--ink-2)}
-.baby-line strong{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.hero-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
-.hero-due{font-size:11.5px;font-weight:600;color:var(--muted)}
+.hero.is-empty .hero-side{display:none}
+.hero.is-empty .size-box,
+.hero.is-empty .hero-progress{display:none}
+.hero.is-empty .hero-foot{margin-top:12px}
 
 .week-empty{text-align:center;padding:34px 22px}
 .week-empty h2{font-size:18px;font-weight:800;margin-bottom:6px}
@@ -595,6 +640,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 36px}
   .profile{padding:18px 22px}
   .hero{padding:28px 26px 22px}
   .hero-week .num{font-size:52px}
+  .fruit-svg{width:88px;height:88px}
   .toast{bottom:calc(96px + var(--safe-b))}
 }
 
@@ -621,12 +667,18 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 36px}
   .brand-text small{display:none}
   .hero{padding:16px 16px 14px}
   .hero-week .num{font-size:40px}
+  .hero-week .unit{font-size:16px}
   .hero-week .day{font-size:14px}
-  .dday-pill{min-width:66px;height:30px;font-size:13px}
+  .dday-pill{min-width:48px;height:25px;padding:0 9px;font-size:12px}
+  .fruit-svg{width:76px;height:76px}
+  .size-bracket{height:58px}
   .card{padding:16px}
 }
 
 @media (max-width:559px){
+  .size-box{padding:11px 12px;gap:8px}
+  .size-art{gap:7px}
+  .size-title{font-size:16px}
   .ev-list{grid-template-columns:1fr}
   .seg.big .seg-btn{font-size:12.5px;padding:0 8px}
   .toolbar .chips{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px;-webkit-overflow-scrolling:touch}
