@@ -1600,7 +1600,7 @@
     updateChkStats();
     renderChkFilters();
 
-    $("#chkSub").textContent = "출산·신생아 준비물 " + scoped.length + "개" + (state.chkTier !== "maximal" ? " · 전체 " + BABY_ITEMS.length + "개" : "");
+    $("#chkSub").textContent = state.chkTier === "maximal" ? ("총 " + BABY_ITEMS.length + "개") : (TIER_LABELS[state.chkTier] + " " + scoped.length + "개 · 전체 " + BABY_ITEMS.length + "개");
     $("#chkSearch").placeholder = "품목으로 찾기 (예: 젖병, 기저귀, 아기띠)";
 
     var tierBox = $("#chkTiers");
