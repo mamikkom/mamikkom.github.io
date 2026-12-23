@@ -188,7 +188,12 @@ TESTS = r"""
     missed24: (function(){ var m = C.planMissedItems(24, {}); var d = {}; m.forEach(function(it){ d[it.id] = 1; }); out.__missed24 = m; return m.length; })(),
     missed24afterDone: (function(){ var m = out.__missed24 || []; var d = {}; m.forEach(function(it){ d[it.id] = 1; }); return C.planMissedItems(24, d).length; })(),
     weekLabel: [C.planWeekLabel(C.planItemById("e1")), C.planWeekLabel(C.planItemById("t35")), C.planWeekLabel(C.planItemById("g17"))],
-    placement: ["g06", "g08", "g09", "g10", "g13", "g14", "g15", "t14"].map(function(id){ var it = C.planItemById(id); return { id: id, stage: it.stage, w: it.w || null, n: it.n, d: it.d }; }),
+    placement: ["g06", "g08", "g09", "g10", "g13", "g14", "g15", "t14", "t11"].map(function(id){ var it = C.planItemById(id); return { id: id, stage: it.stage, w: it.w || null, n: it.n, d: it.d }; }),
+    week12: C.planItemsForWeek(12).map(function(it){ return it.id; }),
+    week13: C.planItemsForWeek(13).map(function(it){ return it.id; }),
+    week14: C.planItemsForWeek(14).map(function(it){ return it.id; }),
+    week17: C.planItemsForWeek(17).map(function(it){ return it.id; }),
+    stageKey: [C.currentStageKey(g("2027-07-15")), C.currentStageKey(g("2027-04-26")), C.currentStageKey(g("2027-02-15")), C.currentStageKey(g("2026-11-27"))],
     midNote: (C.PHASES.filter(function(p){ return p.key === "mid"; })[0] || {}).note || "",
     coffee: (C.INTERACTIONS.filter(function(x){ return x.t.indexOf("커피") >= 0; })[0] || {}).d || ""
   };
@@ -259,7 +264,10 @@ TESTS = r"""
     chkList: (__render["#chkList"] || "").indexOf("유리 젖병") >= 0,
     evList: (__render["#evList"] || "").indexOf("베베숲") >= 0,
     missedBoxHiddenAt5: document.querySelector("#missedBox").hidden === true,
-    postHint: __render["#postHint.text"] || ""
+    postHint: __render["#postHint.text"] || "",
+    stageBadge: __render["#nowStage.text"] || "",
+    stageBadgeShown: document.querySelector("#nowStage").hidden === false,
+    stageBadgeHtml: (__render["#nowStage"] || "")
   };
   out.header = __render["#hdrWeek.text"] || "";
 
@@ -662,12 +670,13 @@ def main():
     expect_place = {
         "g06": ("출산 후", None),
         "g13": ("출산 후", None),
-        "g08": ("임신 초기", [8, 16]),
-        "g09": ("임신 초기", [12, 22]),
+        "g08": ("임신 초기", [6, 12]),
+        "g09": ("임신 초기", [8, 12]),
         "g10": ("임신 후기", [28, 36]),
         "g14": ("임신 후기", [33, 40]),
         "g15": ("임신 후기", [32, 36]),
         "t14": ("임신 중기", [16, 20]),
+        "t11": ("임신 중기", [14, 16]),
     }
     placed = {p["id"]: p for p in plan["placement"]}
     for pid, want in expect_place.items():
@@ -676,13 +685,26 @@ def main():
             fail("항목 시기·주차(%s): 기대 %r, 실제 %r" % (pid, want, got))
     desc_checks = {
         "g10": ["출산 직전~출산 후"],
-        "g09": ["22주"],
-        "g08": ["8~12주"],
+        "g09": ["1차 기형아 검사", "결과가 나오기 전에 가입", "22주", "면책 기간", "선천성 질환"],
+        "g08": ["12주 전", "미리 계약"],
         "g06": ["해당 가정만"],
         "g15": ["1개월 후"],
         "g14": ["출산 후"],
         "t14": ["18~20주", "28주 이후", "2시간 내 10회"],
+        "t11": ["14~16주"],
     }
+    if "12~16주" in (placed["t11"]["d"] or ""):
+        fail("t11 설명에 옛 주차(12~16주)가 남음: %r" % placed["t11"]["d"])
+    if "g09" in plan["week17"] or "t11" in plan["week17"] or "g08" in plan["week17"]:
+        fail("17주차에 초기 항목이 남음: %r" % (plan["week17"],))
+    if "g09" not in plan["week12"] or "g08" not in plan["week12"]:
+        fail("12주차에 태아보험·산후조리원 없음: %r" % (plan["week12"],))
+    if "g09" in plan["week13"] or "g08" in plan["week13"]:
+        fail("13주차에 태아보험·산후조리원이 남음: %r" % (plan["week13"],))
+    if "t11" in plan["week13"] or "t11" not in plan["week14"]:
+        fail("t11(14~16주) 주차 경계 오류: 13주=%r 14주=%r" % ("t11" in plan["week13"], "t11" in plan["week14"]))
+    if plan["stageKey"] != ["임신 초기", "임신 중기", "임신 후기", "출산 후"]:
+        fail("주수별 단계 키: %r" % (plan["stageKey"],))
     for pid, words in desc_checks.items():
         hay = (placed[pid]["n"] or "") + " " + (placed[pid]["d"] or "")
         for wd in words:
@@ -764,6 +786,7 @@ def main():
         "missedComplete": 'id="missedComplete"' in html_src,
         "searchPlaceholder": 'placeholder="지원 이름으로 찾기 (예: 출생신고)"' in html_src,
         "chkHeader": '<h2 id="tabChk">출산·신생아 준비물</h2>' in html_src,
+        "nowStageBadge": 'id="nowStage"' in html_src and 'class="badge badge-sage now-stage"' in html_src,
     }
     for k, v in html_checks.items():
         if not v:
@@ -808,6 +831,10 @@ def main():
     if fallback_ids != [ev["id"] for ev in data["events"]]:
         fail("app.js FALLBACK_EVENTS가 data/events.json과 달라요. 미리보기 데이터를 함께 갱신하세요.")
 
+    # 5주차(기본) 단계 뱃지 = 임신 초기
+    if out["rendered"]["stageBadge"] != "임신 초기" or not out["rendered"]["stageBadgeShown"]:
+        fail("5주차 단계 뱃지: %r / %r" % (out["rendered"]["stageBadge"], out["rendered"]["stageBadgeShown"]))
+
     # 22주차로 바꿔 '놓친 이전 항목' 접기 상자가 렌더되는지 확인
     ctx_m = run_app(prefill=False)
     m = json.loads(ctx_m.eval(r"""
@@ -823,6 +850,7 @@ def main():
         summary: __render['#missedSummary.text'] || '',
         rows: (h.match(/data-plan=/g) || []).length,
         nowTitle: __render['#nowTitle.text'] || '',
+        nowStage: __render['#nowStage.text'] || '',
         postHint: __render['#postHint.text'] || ''
       });
     })()
@@ -831,6 +859,39 @@ def main():
         fail("지난 주수 항목 접기 상자 표시(22주): %r" % (m,))
     if m["nowTitle"] != "이번 주 챙길 일" or "출생신고" not in m["postHint"]:
         fail("22주 지금 주수 화면: %r" % (m,))
+
+    if m.get("nowStage") != "임신 중기":
+        fail("22주 단계 뱃지: %r" % (m,))
+
+    # 17주차: 이번 주 목록에 태아보험 제외, 단계 뱃지 임신 중기
+    ctx_w = run_app(prefill=False)
+    w17 = json.loads(ctx_w.eval(r"""
+    (function(){
+      var now = new Date();
+      var t = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      var due = MamiKkomCore.isoOf(t + (280 - 17 * 7 - 6) * 86400000);
+      document.querySelector('#dueInput').value = due;
+      document.querySelector('#profileForm')._ev.submit[0]({ preventDefault: function(){} });
+      var nowHtml = __render['#nowList'] || '';
+      var g = MamiKkomCore.gestation(due);
+      return JSON.stringify({
+        week: g.week, day: g.day,
+        hasTaeahNow: nowHtml.indexOf('태아보험') >= 0,
+        hasTaeahMissed: (__render['#missedList'] || '').indexOf('태아보험') >= 0,
+        badge: __render['#nowStage.text'] || '',
+        badgeHidden: document.querySelector('#nowStage').hidden,
+        nowTitle: __render['#nowTitle.text'] || ''
+      });
+    })()
+    """))
+    if w17["week"] != 17 or w17["day"] != 6:
+        fail("17주 6일차 계산: %r" % (w17,))
+    if w17["hasTaeahNow"]:
+        fail("17주 이번 주 목록에 태아보험이 남음: %r" % (w17,))
+    if not w17["hasTaeahMissed"]:
+        fail("17주 지난 항목에 태아보험 없음: %r" % (w17,))
+    if w17["badge"] != "임신 중기" or w17["badgeHidden"] or w17["nowTitle"] != "이번 주 챙길 일":
+        fail("17주 단계 뱃지: %r" % (w17,))
 
     # 지난 항목 한 번에 완료 + 되돌리기 토스트
     m2 = json.loads(ctx_m.eval(r"""
