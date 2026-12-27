@@ -690,8 +690,8 @@ def main():
         fail("임신 전 상태 계산: %r" % out["pre"])
 
     plan = out["plan"]
-    if plan["count"] != 46:
-        fail("PLAN_ITEMS 개수(46): %r" % plan["count"])
+    if plan["count"] != 48:
+        fail("PLAN_ITEMS 개수(48): %r" % plan["count"])
     for k in ("stages", "badCat", "badWeek", "noWeekNotPost"):
         if plan[k]:
             fail("PLAN 데이터 오류 %s: %r" % (k, plan[k]))
@@ -765,7 +765,7 @@ def main():
     for k in ("dup", "dupNames", "aliasBad", "legacyTaskCovered", "legacyGovCovered", "badCat"):
         if integrity[k]:
             fail("데이터 무결성 %s: %r" % (k, integrity[k]))
-    if integrity["counts"]["plan"] != 46 or integrity["counts"]["baby"] != 117:
+    if integrity["counts"]["plan"] != 48 or integrity["counts"]["baby"] != 117:
         fail("항목 수: %r" % integrity["counts"])
 
     mig = out["migrate"]
@@ -777,7 +777,7 @@ def main():
 
     if out["stats"]["total"] != 117 or out["stats"]["done"] != 2:
         fail("준비물 체크 집계: %r" % out["stats"])
-    if out["planStats"]["total"] != 46 or out["planStats"]["done"] != 2:
+    if out["planStats"]["total"] != 48 or out["planStats"]["done"] != 2:
         fail("단계별 체크 집계: %r" % out["planStats"])
 
     for k, v in out["rendered"].items():
