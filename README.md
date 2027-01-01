@@ -137,7 +137,7 @@ var CONFIG = {
 
 ## 체크리스트에 제휴 링크 붙이기
 
-`app.js`의 `BABY_ITEMS`·`PLAN_ITEMS` 각 항목에 `link`를 넣으면 항목 아래에 “공식 안내 보기 ↗” 링크가 생깁니다. 공식 기관 안내가 아닌 출처(예: 영상)에는 `linkLabel`로 문구를 바꿔 답니다(`linkLabel: "출처 영상 보기"`).
+`app.js`의 `BABY_ITEMS`·`PLAN_ITEMS` 각 항목에 `link`를 넣으면 항목 아래에 “공식 안내 보기 ↗” 링크가 생깁니다. 공식 기관 안내가 아닌 출처(예: 논문·영상)에는 `linkLabel`로 문구를 바꿔 답니다(`linkLabel: "근거 논문 보기"`).
 
 ```js
 { id: "b50", cat: "수유 용품", n: "유리 젖병 2개", note: "브랜드별로 1~2개만 시작해요.",
