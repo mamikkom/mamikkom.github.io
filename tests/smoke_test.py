@@ -162,6 +162,21 @@ TESTS = r"""
   var pre = g("2027-12-01");
   out.pre = { dday: pre.dday, days: pre.days, state: pre.state };
 
+  /* ---- 개월차 계산: 1~4주 1개월차 … 37주~ 10개월차 (0주→1개월차) ---- */
+  (function(){
+    var m = {};
+    for (var w = 0; w <= 42; w++) m[w] = C.monthOfWeek(w);
+    var g19 = C.gestation(C.isoOf(T + 146 * 86400000), T); /* 19주 1일 */
+    out.month = {
+      map: m,
+      word19: C.monthWord(19),
+      w19: g19.week + "주 " + g19.day + "일",
+      suffix19: C.monthSuffix(g19),
+      suffixPre: C.monthSuffix(pre),
+      suffixPost: C.monthSuffix(post)
+    };
+  })();
+
   out.phase = {
     prep: C.phaseKeyFor(pre),
     early: C.phaseKeyFor(g("2027-07-15")),
@@ -611,7 +626,7 @@ def check_url_persistence(ctx, due_iso):
         search: location.search,
         profile: p,
         hdr: __render['#hdrWeek.text'] || '',
-        expectHdr: '임신 ' + g.week + '주 ' + g.day + '일',
+        expectHdr: '임신 ' + g.week + '주 ' + g.day + '일' + MamiKkomCore.monthSuffix(g),
         shareHidden: document.querySelector('#copyShareLink').hidden,
         share: p ? MamiKkomCore.shareUrlForProfile(p) : ''
       });
@@ -691,6 +706,17 @@ def main():
 
     if out["pre"]["state"] != "pre":
         fail("임신 전 상태 계산: %r" % out["pre"])
+
+    # 개월차 계산 (1~4주 1개월차, 5~8주 2개월차 … 37주~ 10개월차, 0주→1개월차)
+    mo = out["month"]
+    for w in range(0, 43):
+        want_m = max(1, min(10, (w - 1) // 4 + 1)) if w >= 1 else 1
+        if mo["map"][str(w)] != want_m:
+            fail("개월차 계산(%d주): 기대 %r, 실제 %r" % (w, want_m, mo["map"][str(w)]))
+    if mo["w19"] != "19주 1일" or mo["word19"] != "5개월차" or mo["suffix19"] != " · 5개월차":
+        fail("19주 1일 개월차 문구: %r" % (mo,))
+    if mo["suffixPre"] != "" or mo["suffixPost"] != "":
+        fail("임신 전·출산 후 개월차 접미사: %r" % (mo,))
 
     plan = out["plan"]
     if plan["count"] != 50:
@@ -857,6 +883,7 @@ def main():
     html_checks = {
         "singleHeroCard": html_src.count('id="profileCard"') == 1 and html_src.count('class="card hero"') == 1 and 'class="card profile"' not in html_src,
         "heroFields": all(x in html_src for x in ['id="heroWeek"', 'id="heroDday"', 'id="heroBody"', 'id="profileToggle"', 'id="copyShareLink"', 'id="dueText"', 'id="fruitName"']),
+        "heroMonth": 'id="heroMonth"' in html_src and html_src.index('id="heroDay"') < html_src.index('id="heroMonth"') < html_src.index('id="heroStage"'),
         "shareRound": ('class="share-round"' in html_src and 'aria-label="주수 링크 복사"' in html_src
                        and 'id="copyShareLink"' in html_src and "🔗 배우자와 주수 공유" not in html_src
                        and "<svg" in html_src[html_src.index('id="copyShareLink"'):html_src.index('id="copyShareLink"') + 700]),
@@ -899,6 +926,7 @@ def main():
         "bracketTone": ("border-left:2.5px solid var(--sage)" in css_rule(".size-bracket")),
         "fruitSvgBig": all(x in css_rule(".fruit-svg") for x in ("width:80px", "height:80px")),
         "stagePill": ("#bde0d8" in css_rule(".stage-pill") and "background:#ffffff" in css_rule(".stage-pill")),
+        "heroMonth": all(x in css_rule(".hero-week .month") for x in ("font-size:15px", "font-weight:800", "white-space:nowrap")),
     }
     for k, v in hero_css_checks.items():
         if not v:
@@ -985,6 +1013,8 @@ def main():
         heroWeek: __render['#heroWeek.text'] || '',
         heroUnit: __render['#heroWeekUnit.text'] || '',
         heroDay: __render['#heroDay.text'] || '',
+        heroMonth: __render['#heroMonth.text'] || '',
+        heroMonthHidden: document.querySelector('#heroMonth').hidden,
         heroStage: __render['#heroStage.text'] || '',
         heroStageHidden: document.querySelector('#heroStage').hidden,
         heroDday: __render['#heroDday.text'] || '',
@@ -1011,7 +1041,7 @@ def main():
     if w17["badge"] != "임신 중기" or w17["badgeHidden"] or w17["nowTitle"] != "이번 주 챙길 일":
         fail("17주 단계 뱃지: %r" % (w17,))
     hero17 = {
-        "heroWeek": "17", "heroUnit": "주", "heroDay": "6일차",
+        "heroWeek": "17", "heroUnit": "주", "heroDay": "6일차", "heroMonth": "· 5개월차",
         "heroStage": "임신 중기", "heroDday": "D-155", "heroPct": "45%", "heroDays": "125",
         "fruitName": "서양배만큼 컸어요", "fruitSize": "약 14cm", "fruitWeight": "약 180g",
         "sizeCompare": "신용카드(8.6cm)의 1.6배"
@@ -1019,8 +1049,8 @@ def main():
     for k, want in hero17.items():
         if w17[k] != want:
             fail("17주 히어로 %s: 기대 %r, 실제 %r" % (k, want, w17[k]))
-    if w17["heroStageHidden"] or w17["sizeBoxHidden"] or w17["shareHidden"]:
-        fail("17주 히어로 숨김 상태 오류: %r" % ({k: w17[k] for k in ("heroStageHidden", "sizeBoxHidden", "shareHidden")},))
+    if w17["heroStageHidden"] or w17["heroMonthHidden"] or w17["sizeBoxHidden"] or w17["shareHidden"]:
+        fail("17주 히어로 숨김 상태 오류: %r" % ({k: w17[k] for k in ("heroStageHidden", "heroMonthHidden", "sizeBoxHidden", "shareHidden")},))
     if "<svg" not in w17["fruitIcon"] or "#cfe46f" not in w17["fruitIcon"] or "<ellipse cx=\"38\" cy=\"72\"" not in w17["fruitIcon"]:
         fail("17주 서양배 SVG 누락: %r" % (w17["fruitIcon"][:120],))
     if "<svg" not in w17["cmpIcon"] or "#12947e" not in w17["cmpIcon"]:
@@ -1060,12 +1090,15 @@ def main():
     # 기본(5주 4일) 히어로: 초기 단계 pill·씨앗 SVG·작은 크기 비교
     h5 = json.loads(ctx.eval("""JSON.stringify({
       stage: __render['#heroStage.text'] || '', stageHidden: document.querySelector('#heroStage').hidden,
+      month: __render['#heroMonth.text'] || '', monthHidden: document.querySelector('#heroMonth').hidden,
       name: __render['#fruitName.text'] || '', len: __render['#fruitSize.text'] || '',
       wt: __render['#fruitWeight.text'] || '', cmp: __render['#sizeCompare.text'] || '',
       icon: (__render['#fruitIcon'] || ''), due: __render['#dueText.text'] || ''
     })"""))
     if h5["stage"] != "임신 초기" or h5["stageHidden"]:
         fail("5주 단계 pill: %r" % (h5,))
+    if h5["month"] != "· 2개월차" or h5["monthHidden"]:
+        fail("5주 개월차 표시: %r" % (h5,))
     if (h5["name"], h5["len"], h5["wt"], h5["cmp"]) != ("참깨만큼 컸어요", "약 0.3cm", "1g 미만", "쌀알·콩알만 한 크기"):
         fail("5주 히어로 과일 표시: %r" % (h5,))
     if "<svg" not in h5["icon"] or "#efd6a6" not in h5["icon"]:
@@ -1083,6 +1116,7 @@ def main():
       return JSON.stringify({
         week: __render['#heroWeek.text'] || '', day: __render['#heroDay.text'] || '',
         stage: __render['#heroStage.text'] || '',
+        month: __render['#heroMonth.text'] || '', monthHidden: document.querySelector('#heroMonth').hidden,
         name: __render['#fruitName.text'] || '', cmp: __render['#sizeCompare.text'] || '',
         icon: (__render['#fruitIcon'] || ''), cmpIcon: (__render['#sizeCompareIcon'] || ''),
         pct: __render['#heroPct.text'] || '', days: __render['#heroDays.text'] || '',
@@ -1092,6 +1126,8 @@ def main():
     """))
     if h32["week"] != "32" or h32["day"] != "0일차" or h32["stage"] != "임신 후기":
         fail("32주 히어로 주수·단계: %r" % (h32,))
+    if h32["month"] != "· 8개월차" or h32["monthHidden"]:
+        fail("32주 개월차 표시: %r" % (h32,))
     if h32["name"] != "셀러리 다발만큼 컸어요" or h32["cmp"] != "2L 생수병(31cm)의 1.4배":
         fail("32주 히어로 과일·비교: %r" % (h32,))
     if "#b9dd8a" not in h32["icon"] or "#b9dd8a" in w17["fruitIcon"]:
@@ -1111,6 +1147,7 @@ def main():
       return JSON.stringify({
         week: __render['#heroWeek.text'] || '', unit: __render['#heroWeekUnit.text'] || '',
         day: __render['#heroDay.text'] || '', stageHidden: document.querySelector('#heroStage').hidden,
+        month: __render['#heroMonth.text'] || '', monthHidden: document.querySelector('#heroMonth').hidden,
         boxHidden: document.querySelector('#sizeBox').hidden, dday: __render['#heroDday.text'] || '',
         pct: __render['#heroPct.text'] || '', shareHidden: document.querySelector('#copyShareLink').hidden,
         due: __render['#dueText.text'] || ''
@@ -1119,6 +1156,8 @@ def main():
     """))
     if (hp["week"], hp["unit"], hp["day"]) != ("20", "일", "경과"):
         fail("출산 후 주수 표시: %r" % (hp,))
+    if hp["month"] != "" or not hp["monthHidden"]:
+        fail("출산 후 개월차 숨김: %r" % (hp,))
     if not hp["stageHidden"] or not hp["boxHidden"]:
         fail("출산 후 단계 pill·크기 박스가 숨겨지지 않음: %r" % (hp,))
     if hp["dday"] != "D+20" or hp["pct"] != "100%" or hp["shareHidden"]:
