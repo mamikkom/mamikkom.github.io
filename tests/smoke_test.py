@@ -226,6 +226,8 @@ TESTS = r"""
     week24: C.planItemsForWeek(24).map(function(it){ return it.id; }),
     week36: C.planItemsForWeek(36).map(function(it){ return it.id; }),
     nst: (function(){ var it = C.planItemById("t_nst"); return it ? { stage: it.stage, w: it.w, cat: it.cat, n: it.n, d: it.d, link: it.link } : null; })(),
+    olive: (function(){ var it = C.planItemById("t_olive"); return it ? { stage: it.stage, w: it.w, cat: it.cat, n: it.n, d: it.d, link: it.link, linkLabel: it.linkLabel } : null; })(),
+    oliveWeek35: C.planItemsForWeek(35).map(function(it){ return it.id; }),
     missed24: (function(){ var m = C.planMissedItems(24, {}); var d = {}; m.forEach(function(it){ d[it.id] = 1; }); out.__missed24 = m; return m.length; })(),
     missed24afterDone: (function(){ var m = out.__missed24 || []; var d = {}; m.forEach(function(it){ d[it.id] = 1; }); return C.planMissedItems(24, d).length; })(),
     weekLabel: [C.planWeekLabel(C.planItemById("e1")), C.planWeekLabel(C.planItemById("t35")), C.planWeekLabel(C.planItemById("g17"))],
@@ -691,8 +693,8 @@ def main():
         fail("임신 전 상태 계산: %r" % out["pre"])
 
     plan = out["plan"]
-    if plan["count"] != 49:
-        fail("PLAN_ITEMS 개수(49): %r" % plan["count"])
+    if plan["count"] != 50:
+        fail("PLAN_ITEMS 개수(50): %r" % plan["count"])
     for k in ("stages", "badCat", "badWeek", "noWeekNotPost"):
         if plan[k]:
             fail("PLAN 데이터 오류 %s: %r" % (k, plan[k]))
@@ -770,6 +772,23 @@ def main():
     for private_word in ("나희", "단디", "2027-05-27", "1987"):
         if private_word in json.dumps(nst, ensure_ascii=False):
             fail("태동검사(NST) 공용 항목에 개인 정보(%s) 포함" % private_word)
+    olive = plan.get("olive") or {}
+    if (olive.get("stage"), olive.get("w"), olive.get("cat")) != ("임신 후기", [36, 41], "건강"):
+        fail("산전 올리브습포요법 항목 위치·분류: %r" % (olive,))
+    if olive.get("n") != "산전 올리브습포요법 (36주~ 주 1회)":
+        fail("산전 올리브습포요법 항목명: %r" % (olive.get("n"),))
+    for wd in ("36주부터 주 1회", "화장솜", "올리브 오일", "랩", "30분 뒤 제거", "유륜", "각질", "주치의"):
+        if wd not in (olive.get("d") or ""):
+            fail("산전 올리브습포요법 설명 누락(%s): %r" % (wd, olive.get("d"),))
+    if olive.get("link") != "https://youtube.com/shorts/dAsOawyLVak" or olive.get("linkLabel") != "출처 영상 보기":
+        fail("산전 올리브습포요법 출처 링크: %r" % (olive,))
+    for private_word in ("나희", "단디", "2027-05-27", "1987"):
+        if private_word in json.dumps(olive, ensure_ascii=False):
+            fail("산전 올리브습포요법 공용 항목에 개인 정보(%s) 포함" % private_word)
+    if "t_olive" not in plan["week36"]:
+        fail("36주차 산전 올리브습포요법 누락: %r" % (plan["week36"],))
+    if "t_olive" in plan["oliveWeek35"]:
+        fail("35주차에 산전 올리브습포요법이 미리 노출: %r" % (plan["oliveWeek35"],))
     if plan["missed24"] <= 0 or plan["missed24afterDone"] != 0:
         fail("놓친 항목 계산: %r / %r" % (plan["missed24"], plan["missed24afterDone"]))
     if plan["weekLabel"] != ["11~13주", "임신 기간 내내", "출산 후"]:
@@ -779,7 +798,7 @@ def main():
     for k in ("dup", "dupNames", "aliasBad", "legacyTaskCovered", "legacyGovCovered", "badCat"):
         if integrity[k]:
             fail("데이터 무결성 %s: %r" % (k, integrity[k]))
-    if integrity["counts"]["plan"] != 49 or integrity["counts"]["baby"] != 117:
+    if integrity["counts"]["plan"] != 50 or integrity["counts"]["baby"] != 117:
         fail("항목 수: %r" % integrity["counts"])
 
     mig = out["migrate"]
@@ -791,7 +810,7 @@ def main():
 
     if out["stats"]["total"] != 117 or out["stats"]["done"] != 2:
         fail("준비물 체크 집계: %r" % out["stats"])
-    if out["planStats"]["total"] != 49 or out["planStats"]["done"] != 2:
+    if out["planStats"]["total"] != 50 or out["planStats"]["done"] != 2:
         fail("단계별 체크 집계: %r" % out["planStats"])
 
     for k, v in out["rendered"].items():
