@@ -267,6 +267,8 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 36px}
 .hero-week .num{font-size:46px;font-weight:900;letter-spacing:-.055em;color:var(--sage);line-height:.9}
 .hero-week .unit{font-size:18px;font-weight:800;color:var(--sage-deep);margin-left:2px;letter-spacing:-.02em}
 .hero-week .day{font-size:15px;font-weight:800;color:var(--sage-deep);letter-spacing:-.02em}
+.hero-week .month{font-size:15px;font-weight:800;color:var(--sage-deep);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hero-week .month[hidden]{display:none}
 .stage-pill{
   display:inline-flex;align-items:center;height:24px;padding:0 10px;margin-left:4px;
   border-radius:99px;border:1px solid #bde0d8;background:#ffffff;
@@ -669,6 +671,7 @@ main{max-width:1120px;margin:0 auto;padding:14px 16px 36px}
   .hero-week .num{font-size:40px}
   .hero-week .unit{font-size:16px}
   .hero-week .day{font-size:14px}
+  .hero-week .month{font-size:14px}
   .dday-pill{min-width:48px;height:25px;padding:0 9px;font-size:12px}
   .fruit-svg{width:76px;height:76px}
   .size-bracket{height:58px}

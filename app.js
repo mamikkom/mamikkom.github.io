@@ -1104,6 +1104,18 @@
     return dday > 0 ? "D-" + dday : "D+" + (-dday);
   }
 
+  /* 한국 산부인과 표준 임신 개월: 1~4주 1개월, 5~8주 2개월 … 37주~ 10개월(0주는 1개월) */
+  function monthOfWeek(week) {
+    var w = Number(week) || 0;
+    return Math.max(1, Math.min(10, Math.floor((w - 1) / 4) + 1));
+  }
+  function monthWord(week) { return monthOfWeek(week) + "개월차"; }
+  /* 주수 뒤에 붙는 ' · N개월차' (임신 중에만, 임신 전·출산 후는 빈 문자열) */
+  function monthSuffix(g) {
+    if (!g || !g.ok || g.state === "pre" || g.state === "post") return "";
+    return " · " + monthWord(g.week);
+  }
+
   function weekData(week) {
     if (week < 4) return WEEK_DATA[4];
     if (week > 41) return WEEK_DATA[41];
@@ -1587,7 +1599,7 @@
     } else if (g.state === "post") {
       pill.textContent = "출산 후 " + (g.days - 280) + "일";
     } else {
-      pill.textContent = "임신 " + g.week + "주 " + g.day + "일";
+      pill.textContent = "임신 " + g.week + "주 " + g.day + "일" + monthSuffix(g);
     }
   }
 
@@ -1603,7 +1615,7 @@
       el.hidden = hasHero;
       if (!state.profile || !g || !g.ok) el.textContent = "아직 입력하지 않았어요";
       else if (g.state === "pre") el.textContent = fmtKo(g.due, true) + " · 아직 임신 전 일정이에요";
-      else el.textContent = fmtKo(g.due, true) + " · " + g.week + "주 " + g.day + "일";
+      else el.textContent = fmtKo(g.due, true) + " · " + g.week + "주 " + g.day + "일" + monthSuffix(g);
     }
   }
 
@@ -1656,6 +1668,12 @@
       $("#heroWeek").textContent = String(g.week);
       $("#heroWeekUnit").textContent = "주";
       $("#heroDay").textContent = g.day + "일차";
+    }
+    var monthEl = $("#heroMonth");
+    if (monthEl) {
+      var showMonth = g.state === "pregnant";
+      monthEl.textContent = showMonth ? "· " + monthWord(g.week) : "";
+      monthEl.hidden = !showMonth;
     }
     if (stagePill) {
       var stageKey = isPost ? "" : (currentStageKey(g) || "");
@@ -1747,7 +1765,7 @@
     if (note) {
       note.textContent = isPost
         ? "출산 후 지금 챙길 일만 모았어요."
-        : g.week + "주 " + g.day + "일 차에 해당하는 할 일이에요.";
+        : g.week + "주 " + g.day + "일 차(" + monthWord(g.week) + ")에 해당하는 할 일이에요.";
     }
     var empty = $("#nowEmpty");
     if (!list.length) {
@@ -2412,6 +2430,9 @@
     FALLBACK_EVENTS: FALLBACK_EVENTS,
     gestation: gestation,
     ddayLabel: ddayLabel,
+    monthOfWeek: monthOfWeek,
+    monthWord: monthWord,
+    monthSuffix: monthSuffix,
     weekData: weekData,
     FRUIT_ART: FRUIT_ART,
     FRUIT_ART_KEY: FRUIT_ART_KEY,
